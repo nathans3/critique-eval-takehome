@@ -6,15 +6,34 @@ wrote: the answer key (`answer_key/gold_links.json`) and the rejection rules
 Label them **before** opening the answer key or `results/findings_scored.csv`, which
 contain the answers.
 
-Open each screenshot from the `screenshot` column (for example `screens/s05.png`) when the
-text alone doesn't settle it. Write your answer in the `your_…` column; `your_note` is
-optional. When you're done:
+## The easy way: the labelling page
+
+In Terminal, from the repository folder, run:
+
+```bash
+cd ~/Downloads/takehome
+```
+
+```bash
+python3 -m critique_eval.sheets label
+```
+
+A browser tab opens at `http://127.0.0.1:8765`. It shows one question at a time with the
+screenshot beside it and the planted element outlined. Click an answer (or press
+`S` / `P` / `N`) and it is saved straight into the sheet, then the next question appears.
+Sheet 2 is the second tab. You can stop and come back at any time: it reopens at your first
+unanswered question. The page runs only on your computer and never reads the answer key.
+When everything is answered, press Ctrl+C in Terminal and run:
 
 ```bash
 python3 -m critique_eval.sheets score
 ```
 
-Edit the sheets in any spreadsheet app or text editor and save them as CSV under the same
+## Or: edit the CSVs directly
+
+Open each screenshot from the `screenshot` column (for example `screens/s05.png`) when the
+text alone doesn't settle it. Write your answer in the `your_…` column; `your_note` is
+optional. Edit the sheets in any spreadsheet app or text editor and save them as CSV under the same
 names; Excel's or Numbers' CSV formats (with or without UTF-8, comma or semicolon) all
 work. Keep the `item`, `planted_id` and `finding_id` columns. Answers may be abbreviated:
 `s` / `p` / `n` for links, and `kr-02`, `kr2`, `2` or `none` for rules. A row you leave blank

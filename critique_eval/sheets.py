@@ -259,9 +259,17 @@ def score(out_dir: str = OUT) -> Optional[str]:
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m critique_eval.sheets", description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["make", "score"])
+    ap.add_argument("command", choices=["make", "label", "score"],
+                    help="make: write blank sheets; label: open the click-through labelling page; "
+                         "score: compare the answers with the answer key, matcher and rules")
     ap.add_argument("--dir", default=OUT)
+    ap.add_argument("--port", type=int, default=8765, help="label: local port (the next free one is used if taken)")
+    ap.add_argument("--no-open", action="store_true", help="label: don't open a browser tab")
     args = ap.parse_args(argv)
+    if args.command == "label":
+        from .label_app import serve
+        serve(args.dir, args.port, not args.no_open)
+        return 0
     if args.command == "make":
         for p in make(args.dir):
             print(f"Wrote {os.path.relpath(p)}")

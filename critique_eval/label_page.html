@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labelling: second-labeller sheets</title>
+<style>
+  :root {
+    --ink: #1f2328; --muted: #5b6470; --line: #d9dee4; --bg: #f6f7f9; --card: #fff;
+    --planted: #c2410c; --planted-soft: #fff4ec; --critic: #1d4ed8; --critic-soft: #eef3ff;
+    --ok: #15803d; --bad: #b91c1c; --sel: #111827;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+           padding: 10px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+  header .title { font-weight: 650; margin-right: 8px; }
+  .tab { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 12px; font: inherit;
+         cursor: pointer; color: var(--muted); }
+  .tab[aria-selected="true"] { border-color: var(--sel); color: var(--ink); font-weight: 600; }
+  .tab .prog { font-variant-numeric: tabular-nums; margin-left: 6px; color: var(--muted); font-weight: 400; }
+  .spacer { flex: 1; }
+  .linkbtn { border: none; background: none; color: var(--critic); font: inherit; cursor: pointer; padding: 4px; }
+  #help { max-width: 1100px; margin: 12px auto 0; padding: 14px 18px; background: #fff; border: 1px solid var(--line);
+          border-radius: 10px; }
+  #help h3 { margin: 0 0 6px; font-size: 15px; }
+  #help p, #help ul { margin: 6px 0; }
+  #help .ex { color: var(--muted); }
+  #done { max-width: 1100px; margin: 12px auto 0; padding: 12px 16px; border-radius: 10px; background: #ecfdf3;
+          border: 1px solid #a7e3bd; }
+  main { display: flex; gap: 22px; padding: 16px 18px 40px; max-width: 1500px; margin: 0 auto; align-items: flex-start; }
+  .shot { flex: 1.25; min-width: 0; position: sticky; top: 64px; }
+  .frame { position: relative; display: inline-block; max-width: 100%; border: 1px solid var(--line); background: #fff; overflow: hidden; }
+  .frame img { display: block; max-width: 100%; max-height: calc(100vh - 120px); }
+  .box { position: absolute; pointer-events: none; border: 3px solid; border-radius: 3px; }
+  .box span { position: absolute; top: -22px; left: -3px; font-size: 11px; font-weight: 600; color: #fff;
+              padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+  .box.planted { border-color: var(--planted); box-shadow: 0 0 0 2000px rgba(0,0,0,.08); }
+  .box.planted span { background: var(--planted); }
+  .box.finding { border-color: var(--critic); border-style: dashed; }
+  .box.finding span { background: var(--critic); top: auto; bottom: -22px; }
+  .box.flip-in span { top: 2px; left: 2px; }
+  .box.finding.flip-in span { bottom: 2px; top: auto; }
+  .caption { margin-top: 8px; color: var(--muted); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .caption a { color: var(--critic); }
+  .panel { flex: 1; min-width: 360px; max-width: 620px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 5px solid; border-radius: 10px;
+          padding: 12px 14px; margin-bottom: 10px; }
+  .card.planted { border-left-color: var(--planted); background: var(--planted-soft); }
+  .card.critic { border-left-color: var(--critic); background: var(--critic-soft); }
+  .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; font-weight: 650; color: var(--muted); }
+  .el { font-weight: 650; margin: 4px 0 2px; }
+  .question { font-weight: 650; margin: 16px 0 8px; font-size: 16px; }
+  .answers { display: grid; gap: 8px; }
+  .ans { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; text-align: left;
+         padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; font: inherit; }
+  .ans:hover { border-color: #9aa4b1; }
+  .ans small { grid-column: 1 / -1; color: var(--muted); }
+  .ans[aria-pressed="true"] { border-color: var(--sel); background: var(--sel); color: #fff; }
+  .ans[aria-pressed="true"] small, .ans[aria-pressed="true"] kbd { color: #d1d5db; border-color: #4b5563; }
+  kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 4px; padding: 0 5px; color: var(--muted); background: transparent; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rules .ans { padding: 8px 10px; }
+  .rules .ans b { font-size: 14px; }
+  .rules .ans small { font-size: 12px; }
+  .rules .none { grid-column: 1 / -1; border-style: dashed; }
+  textarea { width: 100%; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  .note { display: block; margin-top: 14px; color: var(--muted); font-size: 13px; }
+  .nav { display: flex; gap: 8px; align-items: center; margin-top: 14px; }
+  .nav button { font: inherit; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .nav button:disabled { opacity: .45; cursor: default; }
+  #status { flex: 1; text-align: center; font-size: 13px; color: var(--muted); }
+  #status.ok { color: var(--ok); } #status.bad { color: var(--bad); }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) { main { flex-direction: column; } .shot { position: static; } .panel { max-width: none; min-width: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Second-labeller sheets</div>
+  <button class="tab" id="tab-links" role="tab">1 · Does the finding address the problem?<span class="prog" id="prog-links"></span></button>
+  <button class="tab" id="tab-rules" role="tab">2 · Known rejections<span class="prog" id="prog-rules"></span></button>
+  <div class="spacer"></div>
+  <button class="linkbtn" id="help-toggle">How to answer</button>
+</header>
+
+<section id="help" hidden>
+  <div id="help-links">
+    <h3>Sheet 1: is the critic describing the planted problem?</h3>
+    <ul>
+      <li><b>Strong</b>: the finding names the planted element (or an obviously equivalent label) <b>and</b> describes its defect, in any wording. "Sits 26px lower" is the same defect as "extra gap above".</li>
+      <li><b>Partial</b>: the defect, but blamed on the neighbouring element ("the row above is too tall"), or without saying which element ("the cards' tops differ").</li>
+      <li><b>None</b>: anything else, including the right element with a different complaint, or a finding that only quotes the element's text while complaining about something else.</li>
+    </ul>
+    <p class="ex">Made-up example. Planted: the "Pay" button is grey, so it doesn't read as the main action. "Pay is pale and looks disabled": strong. "The main action at the bottom doesn't stand out": partial. "Pay doesn't show the total": none.</p>
+    <p class="ex">The orange box marks the planted element. Judge by what the critic's text says; their own boxes are often off, so "where the critic pointed" is hidden unless you turn it on.</p>
+  </div>
+  <div id="help-rules" hidden>
+    <h3>Sheet 2: is the critic complaining about something the designer said is fine?</h3>
+    <p>Pick the rule that applies, or <b>None of these</b>. A rule applies when the finding complains about the thing the designer said is fine, not merely when it mentions that element (a finding about the kebab menu's tiny hit area is not "the kebab is fine").</p>
+  </div>
+  <p class="ex">Keys: <kbd>S</kbd> <kbd>P</kbd> <kbd>N</kbd> to answer sheet 1; <kbd>N</kbd> for none on sheet 2, or type a rule number (e.g. <kbd>1</kbd><kbd>2</kbd> for kr-12); <kbd>←</kbd> <kbd>→</kbd> to move. Answers save as you click. Don't open <code>answer_key/</code> or <code>results/findings_scored.csv</code> until you're done.</p>
+</section>
+
+<div id="done" hidden></div>
+
+<main>
+  <div class="shot">
+    <div class="frame" id="frame">
+      <img id="img" alt="Screenshot of the screen">
+      <div class="box planted" id="box-planted"><span>planted element</span></div>
+      <div class="box finding" id="box-finding"><span>where the critic pointed</span></div>
+    </div>
+    <div class="caption">
+      <span id="screen-name"></span>
+      <a id="full" target="_blank" rel="noopener">open full size</a>
+      <label><input type="checkbox" id="show-finding"> show where the critic pointed</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="meta" id="meta"></div>
+
+    <div id="q-links">
+      <div class="card planted"><div class="kicker">Planted problem</div><div class="el" id="p-el"></div><div id="p-tx"></div></div>
+      <div class="card critic"><div class="kicker">What the critic said</div><div class="el" id="f-el"></div><div id="f-tx"></div></div>
+      <div class="question">Is the critic describing this planted problem?</div>
+      <div class="answers">
+        <button class="ans" data-v="strong"><b>Strong</b><kbd>S</kbd><small>Names the same element and the same defect, in any wording.</small></button>
+        <button class="ans" data-v="partial"><b>Partial</b><kbd>P</kbd><small>The same defect, but on the neighbouring element, or no element named.</small></button>
+        <button class="ans" data-v="none"><b>None</b><kbd>N</kbd><small>Anything else, including the right element with a different complaint.</small></button>
+      </div>
+    </div>
+
+    <div id="q-rules" hidden>
+      <div class="card critic"><div class="kicker">What the critic said</div><div class="el" id="r-el"></div><div id="r-tx"></div></div>
+      <div class="question">Is the critic complaining about something the designer said is fine?</div>
+      <div class="rules" id="rules"></div>
+    </div>
+
+    <label class="note">Note (optional, saved when you leave the box)
+      <textarea id="note" rows="2" placeholder="Why, if it was a hard call"></textarea>
+    </label>
+    <div class="nav">
+      <button id="prev">← Previous</button>
+      <span id="status"></span>
+      <button id="next-open">Next unanswered</button>
+      <button id="next">Next →</button>
+    </div>
+    <div class="hint">Answers are written to <code>labelling/</code> as you click. You can close this tab and come back; it reopens at your first unanswered item.</div>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let data = null, sheet = "links";
+const idx = { links: 0, rules: 0 };
+const showFinding = { links: false, rules: true };
+let digitBuf = "", digitTimer = null;
+
+function rows() { return data.sheets[sheet]; }
+function row() { return rows()[idx[sheet]]; }
+function answered(s) { return data.sheets[s].filter(r => r.answer).length; }
+function firstOpen(s, from) {
+  const rs = data.sheets[s], n = rs.length;
+  for (let k = 0; k < n; k++) { const i = (from + k) % n; if (!rs[i].answer) return i; }
+  return -1;
+}
+
+function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.className = cls || ""; }
+
+function placeBox(el, box, size, visible) {
+  if (!box || !visible) { el.hidden = true; return; }
+  const [x, y, w, h] = box, [W, H] = size;
+  Object.assign(el.style, { left: (100 * x / W) + "%", top: (100 * y / H) + "%",
+                            width: (100 * w / W) + "%", height: (100 * h / H) + "%" });
+  // keep the label on the image: put it inside the box when the box touches the edge it sits on
+  const nearTop = y / H < 0.05, nearBottom = (y + h) / H > 0.95;
+  el.classList.toggle("flip-in", el.classList.contains("finding") ? nearBottom : nearTop);
+  el.hidden = false;
+}
+
+function buildRules() {
+  const grid = $("rules"); grid.innerHTML = "";
+  const none = document.createElement("button");
+  none.className = "ans none"; none.dataset.v = "none";
+  none.innerHTML = "<b>None of these</b><kbd>N</kbd><small>No rule applies: the critic isn't complaining about anything the designer said is fine.</small>";
+  none.addEventListener("click", () => answer("none"));
+  grid.appendChild(none);
+  for (const r of data.rules) {
+    const b = document.createElement("button");
+    b.className = "ans"; b.dataset.v = r.id;
+    const only = r.screens !== "any" ? ` (only on ${r.screens.join(", ")})` : "";
+    b.innerHTML = `<b></b><kbd></kbd><small></small>`;
+    b.querySelector("b").textContent = r.applies_to + only;
+    b.querySelector("kbd").textContent = r.id;
+    b.querySelector("small").textContent = r.words;
+    b.addEventListener("click", () => answer(r.id));
+    grid.appendChild(b);
+  }
+}
+
+function render() {
+  for (const s of ["links", "rules"]) {
+    $("tab-" + s).setAttribute("aria-selected", s === sheet);
+    $("prog-" + s).textContent = `${answered(s)}/${data.sheets[s].length}`;
+  }
+  $("help-links").hidden = sheet !== "links"; $("help-rules").hidden = sheet !== "rules";
+  $("q-links").hidden = sheet !== "links"; $("q-rules").hidden = sheet !== "rules";
+  const r = row(), scr = data.screens[r.screen];
+  $("meta").textContent = `Item ${r.item} · ${idx[sheet] + 1} of ${rows().length} · screen ${r.screen}`;
+  $("screen-name").textContent = `${r.screen} · ${scr.name}`;
+  const src = "/screens/" + r.screen + ".png";
+  if ($("img").getAttribute("src") !== src) $("img").setAttribute("src", src);
+  $("full").href = src;
+  $("show-finding").checked = showFinding[sheet];
+  placeBox($("box-planted"), sheet === "links" ? r.planted_box : null, scr.size, true);
+  placeBox($("box-finding"), r.finding_box, scr.size, showFinding[sheet]);
+  if (sheet === "links") {
+    $("p-el").textContent = r.planted_element; $("p-tx").textContent = r.planted_problem;
+    $("f-el").textContent = r.finding_element; $("f-tx").textContent = r.finding_problem;
+  } else {
+    $("r-el").textContent = r.element; $("r-tx").textContent = r.problem;
+  }
+  const box = sheet === "links" ? $("q-links") : $("q-rules");
+  box.querySelectorAll(".ans").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === r.answer));
+  if (document.activeElement !== $("note")) $("note").value = r.note || "";
+  $("prev").disabled = idx[sheet] === 0;
+  $("next").disabled = idx[sheet] === rows().length - 1;
+  location.replace("#" + sheet + "/" + (idx[sheet] + 1));
+  const total = data.sheets.links.length + data.sheets.rules.length;
+  const done = answered("links") + answered("rules");
+  $("done").hidden = done < total;
+  $("done").innerHTML = `<b>All ${total} answered.</b> Your answers are saved in <code>labelling/</code>. Tell Claude "done", or run <code>python3 -m critique_eval.sheets score</code>. You can still go back and change any answer.`;
+}
+
+async function post(value, note) {
+  const r = row();
+  const res = await fetch("/api/answer", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sheet, item: r.item, value, note }) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "save failed");
+  r.answer = out.value; if (note !== undefined) r.note = note;
+  return out.value;
+}
+
+async function answer(value) {
+  const here = sheet, at = idx[sheet];
+  try {
+    await post(value, $("note").value);
+    setStatus(`Saved ${row().item}: ${value}`, "ok");
+  } catch (e) { setStatus("Couldn't save: " + e.message + ". Is the server still running?", "bad"); return; }
+  render();
+  setTimeout(() => {
+    if (sheet !== here || idx[sheet] !== at) return;
+    const next = firstOpen(sheet, at + 1);
+    if (next >= 0) idx[sheet] = next;
+    else if (sheet === "links" && firstOpen("rules", 0) >= 0) { sheet = "rules"; idx.rules = firstOpen("rules", 0); }
+    else if (at < rows().length - 1) idx[sheet] = at + 1;
+    render();
+  }, 300);
+}
+
+async function saveNote() {
+  const r = row(), v = $("note").value;
+  if ((r.note || "") === v.trim()) return;
+  try { await post(r.answer || "", v); setStatus(`Saved note on ${r.item}`, "ok"); }
+  catch (e) { setStatus("Couldn't save the note: " + e.message, "bad"); }
+}
+
+function go(delta) { const n = idx[sheet] + delta; if (n >= 0 && n < rows().length) { idx[sheet] = n; render(); } }
+function switchTo(s) { sheet = s; render(); }
+
+async function load() {
+  try { data = await (await fetch("/api/items")).json(); }
+  catch (e) { setStatus("Couldn't reach the labelling server. Start it with: python3 -m critique_eval.sheets label", "bad"); return; }
+  buildRules();
+  const m = location.hash.match(/^#(links|rules)\/(\d+)$/);
+  if (m) { sheet = m[1]; idx[sheet] = Math.min(Math.max(+m[2] - 1, 0), data.sheets[sheet].length - 1); }
+  else {
+    const l = firstOpen("links", 0), r = firstOpen("rules", 0);
+    if (l >= 0) { sheet = "links"; idx.links = l; } else if (r >= 0) { sheet = "rules"; idx.rules = r; }
+    if (answered("links") + answered("rules") === 0) $("help").hidden = false;
+  }
+  render();
+}
+
+document.querySelectorAll("#q-links .ans").forEach(b => b.addEventListener("click", () => answer(b.dataset.v)));
+$("tab-links").addEventListener("click", () => switchTo("links"));
+$("tab-rules").addEventListener("click", () => switchTo("rules"));
+$("help-toggle").addEventListener("click", () => { $("help").hidden = !$("help").hidden; });
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+$("next-open").addEventListener("click", () => {
+  const n = firstOpen(sheet, idx[sheet] + 1);
+  if (n >= 0) { idx[sheet] = n; render(); }
+  else { const o = sheet === "links" ? "rules" : "links", k = firstOpen(o, 0);
+         if (k >= 0) { sheet = o; idx[o] = k; render(); } else setStatus("Everything is answered.", "ok"); }
+});
+$("show-finding").addEventListener("change", (e) => { showFinding[sheet] = e.target.checked; render(); });
+$("note").addEventListener("blur", saveNote);
+document.addEventListener("keydown", (e) => {
+  if (!data || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target === $("note")) { if (e.key === "Escape") $("note").blur(); return; }
+  const k = e.key.toLowerCase();
+  if (k === "arrowleft") return go(-1);
+  if (k === "arrowright") return go(1);
+  if (sheet === "links" && ({ s: "strong", p: "partial", n: "none" })[k]) return answer(({ s: "strong", p: "partial", n: "none" })[k]);
+  if (sheet === "rules") {
+    if (k === "n") return answer("none");
+    if (/^[0-9]$/.test(k)) {
+      digitBuf += k; clearTimeout(digitTimer);
+      const fire = () => { const n = +digitBuf; digitBuf = "";
+        if (n >= 1 && n <= data.rules.length) answer(data.rules[n - 1].id); };
+      if (digitBuf.length >= 2 || +digitBuf > 1) fire(); else digitTimer = setTimeout(fire, 700);
+    }
+  }
+});
+load();
+</script>
+</body>
+</html>

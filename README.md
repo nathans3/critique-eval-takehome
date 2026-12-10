@@ -25,7 +25,7 @@ This compares `runs/a` (baseline) with `runs/b` (candidate). It takes about 16 s
 | `label_conflicts.csv` | Every place the label sources disagree |
 | `review_queue.csv` | Findings no designer verdict covers, grouped into distinct complaints, most frequent first: the list to send the designer |
 
-Run the tests with the command below. There are 85, and they take about 25 seconds.
+Run the tests with the command below. There are 94, and they take about 27 seconds.
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -116,6 +116,7 @@ On the run-1 lists it was tuned on, it gets every link (one strength differs). I
 
 **A second person** (`labelling/`). Every label above was written by one labeller.
 - `python3 -m critique_eval.sheets make` generated two blind sheets: 50 link pairs and 30 rejection calls.
+- `python3 -m critique_eval.sheets label` opens a local click-through page for filling them in, with the screenshot beside each question. It never reads the answer key.
 - `python3 -m critique_eval.sheets score` reports Cohen's κ against the key, the matcher and the rules, and the summary picks it up.
 - **The sheets have not been filled in yet.**
 

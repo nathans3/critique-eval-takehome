@@ -9,6 +9,7 @@ from typing import Dict, List, Optional, Tuple
 
 from .classify import KNOWN_REJECTION, OTHER, PLANTED, RejectRate, Scored, wilson
 from .gold import INDEPENDENT, pool
+from .noise import source_counts, theme_table
 from .load import DataQuality, Labels, PromptRuns
 from .metrics import METRICS
 from .stats import Result
@@ -153,27 +154,7 @@ def write_summary(path: str, ev, cfg: dict, labels: Labels, dq: DataQuality, ctx
         w(f"| {rid} | {k.get('applies_to', '')} | {counts[b][rid]} | {counts[c][rid]} |")
     w("")
 
-    w("## Calibrating 'likely rejected' with the designer review\n")
-    w(f"The designer reviewed {sum(1 for rows in scored.values() for s in rows if s.review)} findings. Of the reviewed "
-      f"findings that are neither planted nor a known rejection, they rejected {rr.rejected} of {rr.reviewed} "
-      f"= {100 * rr.rate:.0f}% (Wilson 95%: {100 * rr.low:.0f}–{100 * rr.high:.0f}%). `est_rejected` applies that "
-      f"rate to every prompt's 'other' findings. Range per run with the low/high rate:\n")
-    for p in (b, c):
-        tot = pooled[(p, "all")]
-        lo = tot["kr_hits"] + tot["other"] * rr.low
-        hi = tot["kr_hits"] + tot["other"] * rr.high
-        w(f"- `{p}`: {fmt(tot['est_rejected'], 'count')} per run (range {lo:.0f}–{hi:.0f}; "
-          f"if none of the 'other' findings were rejected: {tot['kr_hits']:.0f}; if all were: "
-          f"{tot['kr_hits'] + tot['other']:.0f})")
-    reviewed_runs = sorted({k for k, rows in scored.items() if any(s.review for s in rows)})
-    for key in reviewed_runs:
-        rows = scored[key]
-        actual = sum(1 for s in rows if s.review and s.review.verdict == "rejected")
-        est = sum(1 for s in rows if s.label == KNOWN_REJECTION) + sum(1 for s in rows if s.label == OTHER) * rr.rate
-        w(f"- Check on `{key[0]}` run {key[1]}, which the designer reviewed: estimate {est:.0f}, actual {actual}. "
-          f"(The rate was fitted on this run, so this checks the bookkeeping, not the estimate.)")
-    w(f"\nCaveat: the rate comes from `{b}`-style findings only. If the candidate's extra findings are of a "
-      f"different kind, its true rate could differ; the if-none/if-all bounds above are the honest limits.\n")
+    _noise_section(w, ev, ctx)
 
     w("## Label conflicts\n")
     conflicts = Counter(cf for rows in scored.values() for s in rows for cf in s.conflicts)
@@ -198,6 +179,81 @@ def write_summary(path: str, ev, cfg: dict, labels: Labels, dq: DataQuality, ctx
         w("")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
+
+
+def _noise_section(w, ev, ctx: dict) -> None:
+    """How 'likely rejected' is estimated, how well that holds up, and its bounds."""
+    ne, rr, b, c = ev.noise, ev.reject_rate, ev.base.name, ev.cand.name
+    w("## How many findings the designer would likely reject\n")
+    w(f"Only `{b}` run 1 was reviewed. Each finding that is neither a planted problem nor a known rejection gets a "
+      f"chance of rejection: the designer's own verdict if they reviewed it; otherwise the verdict of a reviewed "
+      f"finding on the same screen about the same element with the same theme (*transfer*); otherwise a rate "
+      f"from a *model* fitted on the review. Known rejections count 1, planted findings 0.\n")
+    w("Which model: each was fitted on the reviewed run with one screen left out, then scored on that screen "
+      "(lower is better). The lowest Brier score is used; ties go to the flat rate.\n")
+    w("| Model | Groups | Brier score | Mean error per screen (rejections) |")
+    w("|---|---|---|---|")
+    for kind, v in ne.validations.items():
+        groups = {"flat": "one rate", "theme": "6 complaint themes", "screen_type": "screens with / without planted problems"}[kind]
+        mark = " **(used)**" if kind == ne.model.kind else ""
+        w(f"| {kind}{mark} | {groups} | {v.brier:.3f} | {v.abs_error:.2f} |")
+    w("")
+    w(f"Rates in the `{ne.model.kind}` model (shrunk toward the overall {100 * ne.model.overall:.0f}% with "
+      f"{ctx.get('prior_weight', 10)} pseudo-observations): " + "; ".join(
+        f"{g} {r}/{n} → {100 * ne.model.rates[g]:.0f}%" for g, (r, n) in sorted(ne.model.counts.items())) + ".\n")
+    tt = theme_table(ev.scored)
+    w("Reject rate by theme in the reviewed run (themes did not predict better than one flat rate, so they are used "
+      "only to decide whether two findings make the same complaint): " + "; ".join(
+        f"{t} {r}/{n}" for t, (r, n) in sorted(tt.items(), key=lambda kv: -kv[1][1])) + ".\n")
+    w(f"| Per run | {b} | {c} |")
+    w("|---|---|---|")
+    rows = {}
+    for p, pr in ((b, ev.base), (c, ev.cand)):
+        runs = len(pr.run_ids())
+        allrows = [s for (q, _r), lst in ev.scored.items() if q == p for s in lst]
+        sc = source_counts(allrows)
+        kr = sum(1 for s in allrows if s.label == KNOWN_REJECTION) / runs
+        rows[p] = (runs, sc, kr, allrows)
+    def cell(p, src):
+        runs, sc, _kr, _ = rows[p]
+        n, e = sc.get(src, (0, 0.0))
+        return f"{n / runs:.1f} findings → {e / runs:.1f} rejected" if n else "–"
+    w(f"| Known rejections (count 1) | {rows[b][2]:.1f} | {rows[c][2]:.1f} |")
+    w(f"| Reviewed by the designer | {cell(b, 'designer')} | {cell(c, 'designer')} |")
+    w(f"| Verdict transferred from a reviewed finding | {cell(b, 'transfer')} | {cell(c, 'transfer')} |")
+    w(f"| Rate from the `{ne.model.kind}` model | {cell(b, 'model')} | {cell(c, 'model')} |")
+    est = {p: ev.pooled[(p, "all")]["est_rejected"] for p in (b, c)}
+    w(f"| **Likely rejected** | **{est[b]:.1f}** | **{est[c]:.1f}** |")
+    bounds = {}
+    for p in (b, c):
+        runs, sc, kr, _ = rows[p]
+        fixed = kr + (sc.get("designer", (0, 0))[1] + sc.get("transfer", (0, 0))[1]) / runs
+        n_model = sc.get("model", (0, 0))[0] / runs
+        bounds[p] = (fixed, fixed + n_model)
+    w(f"| If no modelled finding were rejected / if all were | {bounds[b][0]:.1f} / {bounds[b][1]:.1f} | "
+      f"{bounds[c][0]:.1f} / {bounds[c][1]:.1f} |")
+    w(f"| With the v1 flat rate ({100 * rr.rate:.0f}% of every 'other' finding) | "
+      f"{ev.pooled[(b, 'all')]['est_rejected_flat']:.1f} | {ev.pooled[(c, 'all')]['est_rejected_flat']:.1f} |")
+    w("")
+    audit = ctx.get("rule_audit")
+    if audit:
+        from collections import Counter as _C
+        by_p = _C(i["finding"].split("-")[0].rstrip("0123456789") for i in audit["items"])
+        hits = [i for i in audit["items"] if i.get("rule")]
+        lo, hi = wilson(len(hits), len(audit["items"]))
+        w(f"Do the rules miss known rejections? In a hand-checked random sample of {len(audit['items'])} 'other' "
+          f"findings ({', '.join(f'{n} from `{q}`' for q, n in sorted(by_p.items()))}), {len(hits)} should have "
+          f"matched a known rejection (95% upper bound {100 * hi:.0f}%). Details: `answer_key/rule_recall_sample.json`.\n")
+    recur = ctx.get("recurring_rejections") or []
+    if recur:
+        w("Candidate rules to put to the designer: the reviewed findings they rejected as \"Not an issue on this "
+          "screen\" that come back most often in other runs (counted by verdict transfer). Turning one into a rule "
+          "would remove that many findings per 5 runs. Recommendations only; not used for scoring.\n")
+        w(f"| Rejected finding | What it says | repeats in `{b}` | repeats in `{c}` |")
+        w("|---|---|---|---|")
+        for fid, text, na, nb in recur:
+            w(f"| {fid} | {text} | {na} | {nb} |")
+        w("")
 
 
 def _pct(k: int, n: int) -> str:

@@ -67,6 +67,12 @@ def has_phrase(text_norm: str, phrase: str) -> bool:
     return _pattern(phrase).search(text_norm) is not None
 
 
+def phrase_pos(text_norm: str, phrase: str) -> Optional[int]:
+    """Character position of the first match of `phrase` in `text_norm`, or None."""
+    m = _pattern(phrase).search(text_norm)
+    return m.start() if m else None
+
+
 def first_phrase(text_norm: str, phrases: Iterable[str]) -> Optional[str]:
     """The first phrase from `phrases` found in `text_norm`, or None."""
     for p in phrases:

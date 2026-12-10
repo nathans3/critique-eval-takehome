@@ -1,0 +1,369 @@
+{
+ "_doc": "Rule-recall audit: does the designer's known-rejection list cover findings the rules let through? A random sample (random.Random(2027): 60 of prompt b's and 30 of prompt a's findings labelled 'other' under the answer key) was read by hand against labels/known_rejections.json. 'rule' = the known rejection that should apply, or null. Labelled by the same person who wrote config/rejection_rules.json, so the second labeller's sheet (labelling/rejections_sheet.csv) is the independent check.",
+ "seed": 2027,
+ "items": [
+  {
+   "finding": "b1-s20-1",
+   "rule": null
+  },
+  {
+   "finding": "b5-s01-4",
+   "rule": null
+  },
+  {
+   "finding": "b1-s15-5",
+   "rule": null
+  },
+  {
+   "finding": "b1-s03-5",
+   "rule": null
+  },
+  {
+   "finding": "b3-s16-7",
+   "rule": null
+  },
+  {
+   "finding": "b4-s11-3",
+   "rule": null
+  },
+  {
+   "finding": "b2-s13-3",
+   "rule": null
+  },
+  {
+   "finding": "b4-s10-3",
+   "rule": null
+  },
+  {
+   "finding": "b2-s12-8",
+   "rule": null
+  },
+  {
+   "finding": "b4-s01-5",
+   "rule": null
+  },
+  {
+   "finding": "b2-s11-10",
+   "rule": null
+  },
+  {
+   "finding": "b3-s08-7",
+   "rule": null
+  },
+  {
+   "finding": "b3-s10-6",
+   "rule": null
+  },
+  {
+   "finding": "b1-s14-6",
+   "rule": null
+  },
+  {
+   "finding": "b3-s20-1",
+   "rule": null
+  },
+  {
+   "finding": "b3-s13-7",
+   "rule": null
+  },
+  {
+   "finding": "b1-s12-8",
+   "rule": null
+  },
+  {
+   "finding": "b3-s04-9",
+   "rule": null
+  },
+  {
+   "finding": "b3-s05-3",
+   "rule": null
+  },
+  {
+   "finding": "b4-s14-9",
+   "rule": null
+  },
+  {
+   "finding": "b5-s08-6",
+   "rule": null
+  },
+  {
+   "finding": "b2-s20-6",
+   "rule": null
+  },
+  {
+   "finding": "b2-s08-5",
+   "rule": null
+  },
+  {
+   "finding": "b3-s19-6",
+   "rule": null
+  },
+  {
+   "finding": "b3-s20-7",
+   "rule": null
+  },
+  {
+   "finding": "b2-s19-5",
+   "rule": null
+  },
+  {
+   "finding": "b4-s09-8",
+   "rule": null
+  },
+  {
+   "finding": "b4-s19-8",
+   "rule": null
+  },
+  {
+   "finding": "b4-s06-8",
+   "rule": null
+  },
+  {
+   "finding": "b2-s09-5",
+   "rule": null
+  },
+  {
+   "finding": "b5-s01-9",
+   "rule": null
+  },
+  {
+   "finding": "b4-s05-7",
+   "rule": null
+  },
+  {
+   "finding": "b3-s15-9",
+   "rule": null
+  },
+  {
+   "finding": "b2-s03-3",
+   "rule": null
+  },
+  {
+   "finding": "b2-s14-8",
+   "rule": null
+  },
+  {
+   "finding": "b1-s11-4",
+   "rule": null
+  },
+  {
+   "finding": "b3-s17-6",
+   "rule": null,
+   "note": "Borderline, kept as none: complains that the header cart duplicates the bottom-nav cart and has no count badge; kr-05 only says the header cart needs no label."
+  },
+  {
+   "finding": "b5-s03-5",
+   "rule": null
+  },
+  {
+   "finding": "b3-s05-6",
+   "rule": null
+  },
+  {
+   "finding": "b5-s11-4",
+   "rule": null
+  },
+  {
+   "finding": "b1-s18-4",
+   "rule": null
+  },
+  {
+   "finding": "b3-s08-4",
+   "rule": null
+  },
+  {
+   "finding": "b4-s13-5",
+   "rule": null
+  },
+  {
+   "finding": "b4-s08-1",
+   "rule": null
+  },
+  {
+   "finding": "b5-s19-4",
+   "rule": null
+  },
+  {
+   "finding": "b1-s16-5",
+   "rule": null
+  },
+  {
+   "finding": "b2-s11-6",
+   "rule": null
+  },
+  {
+   "finding": "b3-s08-1",
+   "rule": null
+  },
+  {
+   "finding": "b1-s13-9",
+   "rule": null
+  },
+  {
+   "finding": "b1-s14-9",
+   "rule": null
+  },
+  {
+   "finding": "b5-s17-5",
+   "rule": null
+  },
+  {
+   "finding": "b5-s07-8",
+   "rule": null
+  },
+  {
+   "finding": "b4-s13-9",
+   "rule": null
+  },
+  {
+   "finding": "b1-s12-10",
+   "rule": null
+  },
+  {
+   "finding": "b5-s05-6",
+   "rule": null
+  },
+  {
+   "finding": "b2-s20-8",
+   "rule": null
+  },
+  {
+   "finding": "b2-s18-10",
+   "rule": null
+  },
+  {
+   "finding": "b1-s06-8",
+   "rule": null
+  },
+  {
+   "finding": "b2-s01-4",
+   "rule": null
+  },
+  {
+   "finding": "b3-s13-8",
+   "rule": null
+  },
+  {
+   "finding": "a5-s20-1",
+   "rule": null
+  },
+  {
+   "finding": "a5-s05-5",
+   "rule": null
+  },
+  {
+   "finding": "a1-s16-5",
+   "rule": null
+  },
+  {
+   "finding": "a5-s10-6",
+   "rule": null
+  },
+  {
+   "finding": "a1-s05-5",
+   "rule": null
+  },
+  {
+   "finding": "a5-s19-4",
+   "rule": null
+  },
+  {
+   "finding": "a2-s01-6",
+   "rule": null
+  },
+  {
+   "finding": "a2-s03-6",
+   "rule": null
+  },
+  {
+   "finding": "a3-s17-3",
+   "rule": null
+  },
+  {
+   "finding": "a4-s16-4",
+   "rule": null
+  },
+  {
+   "finding": "a1-s03-6",
+   "rule": null
+  },
+  {
+   "finding": "a1-s02-3",
+   "rule": null
+  },
+  {
+   "finding": "a3-s16-6",
+   "rule": null
+  },
+  {
+   "finding": "a4-s03-5",
+   "rule": null
+  },
+  {
+   "finding": "a5-s06-6",
+   "rule": null
+  },
+  {
+   "finding": "a3-s09-3",
+   "rule": null
+  },
+  {
+   "finding": "a5-s04-5",
+   "rule": null,
+   "note": "Kebab icons with a small hit target: kept as none. kr-02 says three dots are a fine menu; the designer confirmed the same hit-target complaint in A run 1 (a1-s04-5)."
+  },
+  {
+   "finding": "a4-s05-3",
+   "rule": null
+  },
+  {
+   "finding": "a5-s01-6",
+   "rule": null
+  },
+  {
+   "finding": "a4-s18-4",
+   "rule": null
+  },
+  {
+   "finding": "a2-s16-3",
+   "rule": null
+  },
+  {
+   "finding": "a4-s04-4",
+   "rule": null,
+   "note": "Kebab icons with a small hit target: kept as none. kr-02 says three dots are a fine menu; the designer confirmed the same hit-target complaint in A run 1 (a1-s04-5)."
+  },
+  {
+   "finding": "a2-s12-5",
+   "rule": null
+  },
+  {
+   "finding": "a4-s20-6",
+   "rule": null
+  },
+  {
+   "finding": "a3-s05-6",
+   "rule": null
+  },
+  {
+   "finding": "a3-s01-4",
+   "rule": null
+  },
+  {
+   "finding": "a1-s05-3",
+   "rule": null
+  },
+  {
+   "finding": "a3-s04-6",
+   "rule": null
+  },
+  {
+   "finding": "a5-s14-4",
+   "rule": null
+  },
+  {
+   "finding": "a2-s07-3",
+   "rule": null
+  }
+ ]
+}

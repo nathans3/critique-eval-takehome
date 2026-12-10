@@ -20,13 +20,13 @@ from .load import Labels, PromptRuns
 COMPONENTS = [
     "present", "issues", "weight", "p0", "n", "kr", "other", "planted_findings", "clean",
     "found_s", "found_l", "wfound_s", "wfound_l", "p0_found_s", "p0_top3",
-    "rank_sum", "rank_n", "rank_sum_p0", "rank_n_p0", "prio_ok", "p0_undercall",
+    "rank_sum", "rank_n", "rank_sum_p0", "rank_n_p0", "prio_ok", "p0_undercall", "p_rej",
 ]
 
 # name: (formula, kind). kind "count" = per run; "rate" = share; "rank" = mean position.
 METRICS = {
     "findings": "count", "kr_hits": "count", "other": "count", "est_rejected": "count",
-    "kr_share": "rate", "est_rejected_share": "rate",
+    "est_rejected_flat": "count", "kr_share": "rate", "est_rejected_share": "rate",
     "clean_findings": "count", "issues_found_strict": "count", "issues_found_lenient": "count",
     "recall_strict": "rate", "recall_lenient": "rate",
     "sev_recall_strict": "rate", "sev_recall_lenient": "rate",
@@ -52,6 +52,7 @@ def screen_components(rows: Optional[List[Scored]], screen, k: Optional[int],
     c["other"] = sum(1 for s in rows if s.label == OTHER)
     c["planted_findings"] = sum(1 for s in rows if s.label == PLANTED)
     c["clean"] = len(rows) if not issues else 0
+    c["p_rej"] = sum(s.p_reject for s in rows if s.label == OTHER)
 
     first_strong, lenient = {}, set()
     for s in rows:                                     # rows are in rank order
@@ -89,9 +90,10 @@ def metric_values(c: Dict[str, float], n_screens: int, reject_rate: float) -> Di
         "findings": c["n"] * per_run,
         "kr_hits": c["kr"] * per_run,
         "other": c["other"] * per_run,
-        "est_rejected": (c["kr"] + c["other"] * reject_rate) * per_run,
+        "est_rejected": (c["kr"] + c["p_rej"]) * per_run,
+        "est_rejected_flat": (c["kr"] + c["other"] * reject_rate) * per_run,
         "kr_share": _div(c["kr"], c["n"]),
-        "est_rejected_share": _div(c["kr"] + c["other"] * reject_rate, c["n"]),
+        "est_rejected_share": _div(c["kr"] + c["p_rej"], c["n"]),
         "clean_findings": c["clean"] * per_run,
         "issues_found_strict": c["found_s"] * per_run,
         "issues_found_lenient": c["found_l"] * per_run,

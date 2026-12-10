@@ -15,9 +15,10 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 from .classify import RejectRate, classify_all, reject_rate
-from .gold import Gold, GoldMatcher, compare as compare_with_gold, load_gold
+from .gold import Gold, GoldMatcher, compare as compare_with_gold, data_name, load_gold
 from .load import DataQuality, Labels, PromptRuns, load_labels, load_prompt_runs
 from .match import Matcher
+from .noise import NoiseEstimate, Themes, annotate, recurring_rejections
 from .metrics import Table, issue_detection, pooled
 from .rejections import RejectionRules
 from .report import write_conflicts_csv, write_detection_csv, write_findings_csv, write_summary
@@ -53,6 +54,7 @@ class Evaluation:
     detection: dict
     reject_rate: RejectRate
     table: Table
+    noise: NoiseEstimate
     link_source: str = "matcher"
 
 
@@ -82,6 +84,7 @@ def evaluate(base: PromptRuns, cand: PromptRuns, labels: Labels, cfg: dict, conf
     matcher = linker or Matcher(os.path.join(config_dir, "kinds.json"))
     rules = RejectionRules(os.path.join(config_dir, "rejection_rules.json"), labels.rejections, dq)
     scored = classify_all([base, cand], labels, matcher, rules)
+    noise = annotate(scored, labels, Themes(os.path.join(config_dir, "themes.json")), cfg.get("noise", {}))
     rr = reject_rate(scored)
     rate = rr.rate if rr.reviewed else 0.0
 
@@ -122,7 +125,7 @@ def evaluate(base: PromptRuns, cand: PromptRuns, labels: Labels, cfg: dict, conf
     results.sort(key=lambda r: order.get((r.criterion.metric, "all" if r.criterion.scope == "all" else "budget"), 99))
     detection = issue_detection([base, cand], scored, labels)
     return Evaluation(base, cand, budget, results, overall(results), per_run, pooled_vals, scored,
-                      detection, rr, table, link_source)
+                      detection, rr, table, noise, link_source)
 
 
 def run(args: argparse.Namespace) -> str:
@@ -137,7 +140,13 @@ def run(args: argparse.Namespace) -> str:
     gold = None if args.no_gold else load_gold(args.gold)
     linker, source, reason = choose_links(gold, [base, cand], labels, args.config, dq)
     ev = evaluate(base, cand, labels, cfg, args.config, dq, linker, source)
-    ctx = {"link_reason": reason}
+    ctx = {"link_reason": reason, "prior_weight": cfg.get("noise", {}).get("prior_weight", 10)}
+    audit_path = os.path.join(os.path.dirname(args.gold), "rule_recall_sample.json")
+    if os.path.exists(audit_path):
+        with open(audit_path, encoding="utf-8") as fh:
+            ctx["rule_audit"] = json.load(fh)
+    ctx["recurring_rejections"] = recurring_rejections(
+        ev.scored, ev.noise.transfers, (data_name(base), data_name(cand)))
     if gold is not None:
         matcher = Matcher(os.path.join(args.config, "kinds.json"))
         ctx["agreement"] = compare_with_gold(gold, [base, cand], labels, matcher)

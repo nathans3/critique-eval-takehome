@@ -32,6 +32,9 @@ class Scored:
     rejections: List[RejectionHit] = field(default_factory=list)
     review: Optional[Review] = None
     conflicts: List[str] = field(default_factory=list)
+    theme: str = ""                 # set by noise.annotate
+    p_reject: float = 0.0           # chance the designer rejects it (noise.annotate)
+    p_source: str = ""              # designer | transfer | model
 
     @property
     def tier(self) -> Optional[str]:

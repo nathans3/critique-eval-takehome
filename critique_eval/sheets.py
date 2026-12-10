@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import os
 import random
 import sys
@@ -65,11 +66,29 @@ def _gold_links(gold, runs, labels) -> Dict[Tuple[str, str], str]:
     return out
 
 
+def _read_rows(path: str) -> List[Dict[str, str]]:
+    """A sheet's rows however a spreadsheet app saved it: UTF-8 with or without a byte-order
+    mark (Excel's "CSV UTF-8") or a legacy Windows/Mac encoding; comma, semicolon or tab
+    separated. Only the answer columns and the ids need to survive; they are plain ASCII."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    text = ""
+    for enc in ("utf-8-sig", "cp1252", "mac_roman"):      # mac_roman decodes any bytes: the last resort
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    header = text.split("\n", 1)[0]
+    delim = max(",;\t", key=header.count)
+    return [{k.strip(): (v or "") for k, v in row.items() if isinstance(k, str)}
+            for row in csv.DictReader(io.StringIO(text, newline=""), delimiter=delim)]
+
+
 def _has_answers(path: str, col: str) -> bool:
     if not os.path.exists(path):
         return False
-    with open(path, encoding="utf-8") as fh:
-        return any((row.get(col) or "").strip() for row in csv.DictReader(fh))
+    return any((row.get(col) or "").strip() for row in _read_rows(path))
 
 
 def make(out_dir: str = OUT, seed: int = 2028) -> List[str]:
@@ -156,8 +175,10 @@ def _norm_label(v: str) -> Optional[str]:
 
 def _norm_rule(v: str) -> Optional[str]:
     v = (v or "").strip().casefold().replace(" ", "")
-    if v in ("none", "no", "n", "-"):
+    if v in ("none", "no", "n", "-", "0"):
         return "none"
+    if v.isdigit():                                      # "2" for kr-02
+        return f"kr-{int(v):02d}"
     if v.startswith("kr-") or v.startswith("kr"):
         digits = "".join(ch for ch in v if ch.isdigit())
         return f"kr-{int(digits):02d}" if digits else None
@@ -175,13 +196,15 @@ def score(out_dir: str = OUT) -> Optional[str]:
     out = ["## Agreement with a second labeller\n"]
 
     if _has_answers(links_path, "your_label"):
-        with open(links_path, encoding="utf-8") as fh:
-            rows = list(csv.DictReader(fh))
-        ours, theirs, mine, bad, dis = [], [], [], [], []
+        rows = _read_rows(links_path)
+        ours, theirs, mine, bad, blank, dis = [], [], [], [], [], []
         for r in rows:
+            if not r.get("your_label", "").strip():
+                blank.append(r["item"])
+                continue
             t = _norm_label(r["your_label"])
             if t is None:
-                bad.append(r["item"])
+                bad.append(f"{r['item']} ({r['your_label'].strip()!r})")
                 continue
             iid = r["planted_id"]
             o = links.get((iid, r["finding_id"]), "none")
@@ -194,6 +217,7 @@ def score(out_dir: str = OUT) -> Optional[str]:
         n = len(ours)
         bin_ = lambda xs: ["link" if x != "none" else "none" for x in xs]
         out.append(f"Planted-problem links ({n} pairs answered"
+                   + (f"; left blank: {', '.join(blank)}" if blank else "")
                    + (f"; unreadable answers skipped: {', '.join(bad)}" if bad else "") + "):\n")
         out.append("| Compared | Exact agreement | Cohen's κ (strong/partial/none) | κ (link / no link) |")
         out.append("|---|---|---|---|")
@@ -204,13 +228,15 @@ def score(out_dir: str = OUT) -> Optional[str]:
         out.append("\nDisagreements with the answer key: " + ("; ".join(dis) if dis else "none") + ".\n")
 
     if _has_answers(rej_path, "your_rule"):
-        with open(rej_path, encoding="utf-8") as fh:
-            rows = list(csv.DictReader(fh))
-        ours, theirs, bad, dis = [], [], [], []
+        rows = _read_rows(rej_path)
+        ours, theirs, bad, blank, dis = [], [], [], [], []
         for r in rows:
+            if not r.get("your_rule", "").strip():
+                blank.append(r["item"])
+                continue
             t = _norm_rule(r["your_rule"])
             if t is None:
-                bad.append(r["item"])
+                bad.append(f"{r['item']} ({r['your_rule'].strip()!r})")
                 continue
             hits = rules.check(findings[r["finding_id"]])
             o = hits[0].rule_id if hits else "none"
@@ -222,6 +248,7 @@ def score(out_dir: str = OUT) -> Optional[str]:
         bin_ = lambda xs: ["rejection" if x != "none" else "none" for x in xs]
         same_any = sum(x == y for x, y in zip(bin_(ours), bin_(theirs)))
         out.append(f"Known rejections ({n} findings answered"
+                   + (f"; left blank: {', '.join(blank)}" if blank else "")
                    + (f"; unreadable answers skipped: {', '.join(bad)}" if bad else "") + "): the rules and the second "
                    f"labeller agree on whether any known rejection applies for {same_any}/{n} "
                    f"(κ {kappa(bin_(ours), bin_(theirs)):.2f}) and on the exact rule for "

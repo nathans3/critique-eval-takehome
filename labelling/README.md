@@ -14,6 +14,12 @@ optional. When you're done:
 python3 -m critique_eval.sheets score
 ```
 
+Edit the sheets in any spreadsheet app or text editor and save them as CSV under the same
+names; Excel's or Numbers' CSV formats (with or without UTF-8, comma or semicolon) all
+work. Keep the `item`, `planted_id` and `finding_id` columns. Answers may be abbreviated:
+`s` / `p` / `n` for links, and `kr-02`, `kr2`, `2` or `none` for rules. A row you leave blank
+is reported as blank, not counted.
+
 This prints the agreement and writes `labelling/agreement.md`. The next
 `python3 -m critique_eval` run includes it in `results/summary.md`.
 
@@ -55,7 +61,9 @@ the designer said is fine, not merely when it mentions that element.
 | kr-13 | small uppercase table headers (house style, not a hierarchy or contrast problem) |
 | kr-14 | a magnifying-glass icon in a search field |
 
-## How the rows were chosen
+## After you finish: how the rows were chosen
+
+(Read this only after labelling: knowing the mix of answers can bias your calls.)
 
 `python3 -m critique_eval.sheets make` (seeded, so it is reproducible) picked:
 

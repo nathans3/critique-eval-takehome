@@ -1,5 +1,5 @@
 {
- "_doc": "Rule-recall audit: does the designer's known-rejection list cover findings the rules let through? A random sample (random.Random(2027): 60 of prompt b's and 30 of prompt a's findings labelled 'other' under the answer key) was read by hand against labels/known_rejections.json. 'rule' = the known rejection that should apply, or null. Labelled by the same person who wrote config/rejection_rules.json, so the second labeller's sheet (labelling/rejections_sheet.csv) is the independent check.",
+ "_doc": "Rule-recall audit: does the designer's known-rejection list cover findings the rules let through? A random sample (random.Random(2027): 60 of prompt b's and 30 of prompt a's findings labelled 'other' under the answer key) was read by hand against labels/known_rejections.json. 'rule' = the known rejection that should apply, or null. Labelled by the same person who wrote config/rejection_rules.json, so the second labeller's sheet (answer_key/second_labeller/rejections_sheet.csv) is the independent check.",
  "seed": 2027,
  "items": [
   {

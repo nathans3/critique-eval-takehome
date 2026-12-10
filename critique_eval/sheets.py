@@ -1,13 +1,13 @@
-"""Blind labelling sheets for a second labeller, and how well their answers agree with ours.
+"""Blind sheets for a second labeller, and how well their answers agree with the answer key.
 
-    python3 -m critique_eval.sheets make     # writes labelling/links_sheet.csv and rejections_sheet.csv
-    python3 -m critique_eval.sheets score    # compares the filled-in sheets with the answer key and the rules
+    python3 -m critique_eval.sheets make     # writes blank sheets to answer_key/second_labeller/
+    python3 -m critique_eval.sheets score    # compares the answers with the key, the matcher and the rules
 
-The answer key (answer_key/gold_links.json) and the rejection rules were written by one
-labeller. These sheets measure how far a second person agrees, on the cases that matter:
+The answer key and the rejection rules were written by one labeller. The sheets measure how far
+a second person agrees, on the cases that matter:
   links_sheet.csv       50 (planted problem, finding) pairs: 20 the key calls strong, 10 partial,
-                        20 hard negatives (same screen, and the matcher links them or the finding
-                        names the planted element). Answer strong / partial / none.
+                        10 only the matcher links, and 10 near-misses (the finding names the
+                        planted element but nothing links them). Answer strong / partial / none.
   rejections_sheet.csv  30 findings: 15 a rejection rule caught, 15 'other' findings about the
                         kinds of elements the rules cover. Answer the known rejection that applies
                         (kr-01 ... kr-14) or none.
@@ -36,7 +36,7 @@ from .rejections import RejectionRules
 from .text import element_keys, norm
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "labelling")
+OUT = os.path.join(ROOT, "answer_key", "second_labeller")
 LINKS, REJECTIONS = "links_sheet.csv", "rejections_sheet.csv"
 LINK_COLS = ["item", "screen", "screenshot", "planted_id", "planted_element", "planted_problem", "finding_id",
              "finding_element", "finding_problem", "your_label", "your_note"]
@@ -469,17 +469,10 @@ def near_miss_gold(gold: Gold, prompts, labels, matcher) -> Tuple[Gold, int]:
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m critique_eval.sheets", description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["make", "label", "score"],
-                    help="make: write blank sheets; label: open the click-through labelling page; "
-                         "score: compare the answers with the answer key, matcher and rules")
+    ap.add_argument("command", choices=["make", "score"],
+                    help="make: write blank sheets; score: compare the answers with the key, matcher and rules")
     ap.add_argument("--dir", default=OUT)
-    ap.add_argument("--port", type=int, default=8765, help="label: local port (the next free one is used if taken)")
-    ap.add_argument("--no-open", action="store_true", help="label: don't open a browser tab")
     args = ap.parse_args(argv)
-    if args.command == "label":
-        from .label_app import serve
-        serve(args.dir, args.port, not args.no_open)
-        return 0
     if args.command == "make":
         for p in make(args.dir):
             print(f"Wrote {os.path.relpath(p)}")

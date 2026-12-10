@@ -209,7 +209,7 @@ class Checks:
         for k in (4, 8, 10):
             rows.append((f"Equal budget of {k} instead of the smaller cap", self.run(b, c, cfg=dict(cfg, budget=k))))
         noise = cfg.get("noise", {})
-        rows.append(("'Likely rejected' from the v1 flat rate, no transfer",
+        rows.append(("'Likely rejected' from a single flat rate, no transfer",
                      self.run(b, c, cfg=dict(cfg, noise=dict(noise, model="flat", transfer=False)))))
         rows.append(("'Likely rejected' from theme rates",
                      self.run(b, c, cfg=dict(cfg, noise=dict(noise, model="theme")))))

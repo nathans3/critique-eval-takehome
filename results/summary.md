@@ -34,7 +34,7 @@ The comparison re-run under other reasonable choices (1000 resamples each). Cell
 | Equal budget of 4 instead of the smaller cap | · (+0.6 pts) | · (-4.7 pts) | · (+0.0 pts) | worse (+12.2) | worse (+28.7) | · (+4.6) | keep baseline |
 | Equal budget of 8 instead of the smaller cap | · (+0.6 pts) | · (-2.6 pts) | · (+0.0 pts) | worse (+12.2) | worse (+28.7) | · (+4.6) | keep baseline |
 | Equal budget of 10 instead of the smaller cap | · (+0.6 pts) | · (+0.6 pts) | · (+0.0 pts) | worse (+12.2) | worse (+28.7) | · (+4.6) | keep baseline |
-| 'Likely rejected' from the v1 flat rate, no transfer | · (+0.6 pts) | worse (-4.1 pts) | · (+0.0 pts) | worse (+12.2) | worse (+31.3) | · (+4.6) | keep baseline |
+| 'Likely rejected' from a single flat rate, no transfer | · (+0.6 pts) | worse (-4.1 pts) | · (+0.0 pts) | worse (+12.2) | worse (+31.3) | · (+4.6) | keep baseline |
 | 'Likely rejected' from theme rates | · (+0.6 pts) | worse (-4.1 pts) | · (+0.0 pts) | worse (+12.2) | worse (+32.4) | · (+4.6) | keep baseline |
 | Without the empty-space rule (kr-12) | · (+0.6 pts) | worse (-4.1 pts) | · (+0.0 pts) | worse (+8.8) | worse (+31.8) | · (+4.6) | keep baseline |
 | Without the icon-heavy screens s12 and s17 | · (+0.7 pts) | worse (-4.0 pts) | · (+0.0 pts) | worse (+6.2) | worse (+22.0) | · (+4.6) | keep baseline |
@@ -67,7 +67,7 @@ Reject rate by theme in the reviewed run (themes did not predict better than one
 | Rate from the `screen_type` model | 19.2 findings → 6.2 rejected | 85.4 findings → 25.3 rejected |
 | **Likely rejected** | **33.0** | **61.7** |
 | If no modelled finding were rejected / if all were | 26.8 / 46.0 | 36.4 / 121.8 |
-| With the v1 flat rate (33% of every 'other' finding) | 33.6 | 64.9 |
+| With a single flat rate (33% of every 'other' finding) | 33.6 | 64.9 |
 
 Do the rules miss known rejections? In a hand-checked random sample of 90 'other' findings (30 from `a`, 60 from `b`), 0 should have matched a known rejection (95% upper bound 4%). Details: `answer_key/rule_recall_sample.json`.
 
@@ -241,7 +241,7 @@ How precise each criterion is: half the 95% interval, and roughly how many scree
 
 What `b`'s findings after position 6 add, per run: 70.8 findings, of which +2.8 planted problems found (strict; +2.8 lenient), 12.8 known rejections and 54.8 other.
 
-Strict = the finding names the planted element and its defect; lenient also counts partial matches (right defect on the neighbouring element, or the element left unnamed). Severity weights: P0 = 3, P1 = 2, hygiene = 1. `mean_rank` is the list position of the first finding that addresses each found problem. `priority_match` is the share of found problems where that finding's priority equals the planted severity; `p0_undercalls` counts P0 problems found but not labelled P0. `other` = neither a planted problem nor a known rejection. `est_rejected` = known rejections + each 'other' finding's chance of rejection (see 'likely rejected'); `est_rejected_flat` uses the v1 flat 33% instead.
+Strict = the finding names the planted element and its defect; lenient also counts partial matches (right defect on the neighbouring element, or the element left unnamed). Severity weights: P0 = 3, P1 = 2, hygiene = 1. `mean_rank` is the list position of the first finding that addresses each found problem. `priority_match` is the share of found problems where that finding's priority equals the planted severity; `p0_undercalls` counts P0 problems found but not labelled P0. `other` = neither a planted problem nor a known rejection. `est_rejected` = known rejections + each 'other' finding's chance of rejection (see 'likely rejected'); `est_rejected_flat` uses a single flat 33% instead.
 
 # Label quality
 

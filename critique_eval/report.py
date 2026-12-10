@@ -87,8 +87,8 @@ def write_summary(path: str, ev, cfg: dict, labels: Labels, dq: DataQuality, ctx
     if ctx.get("second_labeller"):
         w(ctx["second_labeller"])
     else:
-        w("Second labeller: the blind sheets in `labelling/` have not been filled in yet, so there is no agreement "
-          "figure for the answer key or the rejection rules (see `labelling/README.md`).\n")
+        w("Second labeller: the blind sheets in `answer_key/second_labeller/` have no answers yet, so there is no "
+          "agreement figure for the answer key or the rejection rules.\n")
     _rules_section(w, ev, labels)
     _dq_section(w, dq)
     with open(path, "w", encoding="utf-8") as fh:
@@ -348,7 +348,7 @@ def _metrics_section(w, ev, cfg: dict) -> None:
       "`priority_match` is the share of found problems where that finding's priority equals the planted "
       "severity; `p0_undercalls` counts P0 problems found but not labelled P0. `other` = neither a planted "
       "problem nor a known rejection. `est_rejected` = known rejections + each 'other' finding's chance of "
-      f"rejection (see 'likely rejected'); `est_rejected_flat` uses the v1 flat {100 * ev.reject_rate.rate:.0f}% "
+      f"rejection (see 'likely rejected'); `est_rejected_flat` uses a single flat {100 * ev.reject_rate.rate:.0f}% "
       "instead.\n")
 
 
@@ -442,7 +442,7 @@ def _noise_section(w, ev, ctx: dict) -> None:
         bounds[p] = (fixed, fixed + n_model)
     w(f"| If no modelled finding were rejected / if all were | {bounds[b][0]:.1f} / {bounds[b][1]:.1f} | "
       f"{bounds[c][0]:.1f} / {bounds[c][1]:.1f} |")
-    w(f"| With the v1 flat rate ({100 * rr.rate:.0f}% of every 'other' finding) | "
+    w(f"| With a single flat rate ({100 * rr.rate:.0f}% of every 'other' finding) | "
       f"{ev.pooled[(b, 'all')]['est_rejected_flat']:.1f} | {ev.pooled[(c, 'all')]['est_rejected_flat']:.1f} |")
     w("")
     audit = ctx.get("rule_audit")

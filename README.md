@@ -1,249 +1,202 @@
-# critique_eval: is the new critic prompt better, or just different?
+# Critic prompt evaluation
 
-This tool compares two critic prompts on the same screens. It asks three questions:
-- does the candidate find more of the real problems?
-- does it add noise the designer has already rejected?
-- is any difference bigger than the run-to-run noise?
+This tool compares two versions of the design critic on the same 20 screens. It answers one question: is the new prompt actually better, or just different?
 
-The answer for A vs B is in [REPORT.md](REPORT.md). The assignment is in [TASK.md](TASK.md).
+**Where to start:**
+1. [REPORT.md](REPORT.md) has the answer for prompt A vs prompt B, on one page.
+2. This README explains how to run the tool, how it works, the decisions behind it, and how to extend it.
+3. [results/summary.md](results/summary.md) has every number behind the report.
 
-## Run it
+The original brief, the README from the zip, is in [TASK.md](TASK.md). The data it describes (`screens/`, `prompts/`, `runs/`, `labels/` and `notes/`) is unchanged. Everything else is mine:
 
-You need Python 3.9 or newer. There is nothing to install: the tool uses only the standard library. Run every command from the repository root.
+| Folder | What's in it |
+|---|---|
+| `critique_eval/` | The tool |
+| `config/` | Settings and rules the tool reads: criteria, matching vocabulary, rejection rules, complaint themes |
+| `answer_key/` | My hand labels and the checks on them |
+| `results/` | The tool's output for A vs B |
+| `tests/` | Unit and end-to-end tests, including a deliberately messy prompt C |
+
+## Running it
+
+You need Python 3.9 or newer. The tool uses only the standard library, so there is nothing to install. Run this from the repo root:
 
 ```bash
 python3 -m critique_eval
 ```
 
-This compares `runs/a` (baseline) with `runs/b` (candidate). It takes about 17 seconds; add `--no-checks` to skip the robustness re-runs and finish in about 5. The results are committed, so you can read them without running anything.
+This compares `runs/a` (the baseline) with `runs/b` (the candidate) and writes `results/`. It takes about 17 seconds, or about 5 with `--no-checks`, which skips the robustness re-runs. The results are committed, so you can read them without running anything.
 
-| File in `results/` | What it holds |
+| File | What's in it |
 |---|---|
-| `summary.md` | Everything behind REPORT.md, in this order: the verdict table; whether it holds; the "likely rejected" estimate; where in the list quality drops; what-if filters; problem by problem; run 1 only; all metrics; label quality; data quality |
-| `findings_scored.csv` | One row per finding: its label and the evidence for it |
-| `issue_detection.csv` | Per planted problem: how many runs of each prompt found it, at which positions and priorities |
-| `label_conflicts.csv` | Every place the label sources disagree |
-| `review_queue.csv` | Findings no designer verdict covers, grouped into distinct complaints, most frequent first: the list to send the designer |
+| `results/summary.md` | Everything behind the report: the verdict table, the robustness checks, the noise estimate, per-problem detail, label quality and data warnings |
+| `results/findings_scored.csv` | Every finding, with its label and the evidence for it |
+| `results/issue_detection.csv` | For each planted problem: how often each prompt found it, at what position and with what priority |
+| `results/label_conflicts.csv` | Every place where the label sources disagree |
+| `results/review_queue.csv` | Findings no designer verdict covers, grouped by complaint. This is the list to send the designer next. |
 
-Run the tests with the command below. There are 98, and they take about 30 seconds.
+To run the tests (91 of them, about 30 seconds):
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests
 ```
 
-To evaluate next week's prompt:
-1. Put its runs in `runs/c/run_<n>/<screen>.json` and its prompt in `prompts/prompt_c.md`. The tool reads the cap from the prompt's "at most N".
-2. Run:
+The part I'd least want to get wrong is the matcher: it decides which planted problem a finding has found, and next week's prompt C will be scored by it alone. `test_match.py` pins it to the hand-labelled answer key, including 136 lists it was never tuned on.
+
+| Test file | What it guards |
+|---|---|
+| `test_match.py` | Finding-to-problem matching, against the answer key and the traps found in the data |
+| `test_rejections.py` | The known-rejection rules catch what the designer rejected and nothing they accepted |
+| `test_stats.py` | No invented differences: a prompt compared with itself comes out as noise, and results reproduce exactly |
+| `test_gold.py` | The answer key is used only when it covers both prompts and the findings haven't changed |
+| `test_load.py` | Messy critic output is loaded, repaired and reported |
+| `test_noise.py` | The parts of the "likely rejected" estimate |
+| `test_analysis.py` | Exact statistics on known values, and that the analyses add up to the headline numbers |
+| `test_sheets.py` | The second-labeller sheets and the agreement maths |
+
+### Evaluating prompt C next week
+
+1. Put its runs in `runs/c/run_<n>/<screen>.json`.
+2. Put the prompt in `prompts/prompt_c.md`. The tool reads the finding cap from its "at most N".
+3. Run:
 
 ```bash
 python3 -m critique_eval --candidate runs/c
 ```
 
-Options:
-- `--baseline runs/b` compares C with B instead of A.
-- `--baseline-runs 1,2` and `--candidate-runs 3,4,5` use only some runs.
+Optional flags:
+- `--baseline runs/b` changes the baseline.
+- `--baseline-runs 1,2` and `--candidate-runs 3,4,5` choose which runs to use.
 - `--no-gold` ignores the answer key.
 
-Prompts can have different numbers of runs. The answer key won't cover C, so the tool will use the matcher for *both* prompts and say so in the summary (see "The answer key" below).
+The prompts don't need the same number of runs.
+
+C won't be in the answer key, so the tool scores *both* prompts with the keyword matcher and says so in the summary. That keeps the comparison fair, but the matcher misses some real links (see below). Label C's lists before trusting a small difference in what each prompt finds.
 
 ## How it works
 
-The pipeline runs `load` → links → `rejections` → `classify` → `noise` → `metrics` → `stats` → `analysis` → `report`. All of it is in `critique_eval/`, and `__main__.py` holds the orchestration.
+The code is in `critique_eval/`. `__main__.py` runs these steps in order:
 
-1. **Load** (`load.py`). Reads and validates every run file. Anything odd is normalised and logged as a warning, never dropped silently. A missing screen file counts as *missing*, not as "no findings". The loader also warns when a finding quotes on-screen text that isn't in the screen's HTML (none do in A or B).
-2. **Links: which findings address which planted problem.** This comes from the hand-labelled answer key (`gold.py`) when it covers every list of both prompts. Otherwise it comes from the matcher (`match.py`, vocabulary in `config/kinds.json`).
-   - A finding counts only if it points at the right element **and** describes the right defect.
-   - **Strong:** names the element and its defect. Strict metrics use strong links only.
-   - **Partial:** the same defect blamed on the neighbouring element, or a closely related defect. Lenient metrics add partial links.
-3. **Known rejections** (`rejections.py`, rules in `config/rejection_rules.json`). Each of the designer's 14 "don't flag this" notes is a small rule. The subject must appear in the finding's element, and the complaint must be the one the designer refused. So a finding that *mentions* a label doesn't fire "don't ask for a label".
-4. **Classify** (`classify.py`). Each finding gets one label, in this precedence: **planted > known rejection > other**.
-5. **"Likely rejected"** (`noise.py`, themes in `config/themes.json`). Only A run 1 was reviewed, so each "other" finding gets a chance of rejection from the first source that applies:
-   - the designer's own verdict;
-   - **transfer:** the verdict on a reviewed finding with the same screen, the same element (a shared quoted label, or box overlap ≥ 0.5) and the same complaint theme;
-   - **a rate:** one rate, per theme, or per screen type, shrunk toward the overall 33% with 10 pseudo-observations. Which one is chosen by leave-one-screen-out Brier score on the reviewed run.
-
-   Known rejections count 1 and planted findings 0. The summary shows each source's share and if-none / if-all bounds.
-6. **Metrics** (`metrics.py`). Each metric is computed per run and pooled over runs, in two scopes:
-   - **all findings**;
-   - **the first k findings**, where k is the smaller cap (6). This stops B winning just by being allowed 10.
-7. **Stats** (`stats.py`).
-   - **Two-level paired bootstrap:** resample screens (paired across prompts), then runs within each prompt; 10,000 resamples, seed 0.
-   - **The decision rule:** a criterion is *better* or *worse* only if its 95% interval excludes zero. Criteria and their direction are in `config/eval.json`.
-   - **Shown next to it, as checks:** bootstrap p-values with Holm adjustment, and the largest gap between two runs of the same prompt.
-8. **Analysis and checks** (`analysis.py`, `Checks` in `__main__.py`).
-   - Where in the list quality drops, and what each extra rejected finding buys.
-   - Fisher tests per planted problem, detection per kind, the priority confusion matrix, run-to-run consistency, and the precision of each criterion.
-   - The comparison re-run under 10 alternative choices and with each screen left out.
-   - A calibration over every 2-vs-3 split of each prompt's own runs, where any "difference" is a false alarm.
-   - What-if variants that filter rule-flagged findings.
-9. **Report** (`report.py`). Output is deterministic: two runs give byte-identical results.
+1. **Load** (`load.py`). Reads and validates every run file. Anything odd is normalised and logged as a warning, never silently dropped.
+2. **Link findings to planted problems.** A finding counts only if it names the right element *and* the right defect.
+   - A *strong* link names both.
+   - A *partial* link has the right defect, but on the neighbouring element.
+   - The headline numbers use strong links only.
+   - Links come from the hand-labelled answer key (`gold.py`, `answer_key/gold_links.json`) when it covers every list of both prompts. Otherwise they come from a keyword matcher (`match.py`, `config/kinds.json`).
+3. **Known rejections** (`rejections.py`, `config/rejection_rules.json`). Each of the designer's 14 "don't flag this" notes is a rule. A rule fires only when the finding has the same subject *and* makes the complaint the designer refused. A finding that only mentions a hamburger icon doesn't count.
+4. **Classify** (`classify.py`). Each finding becomes planted, known rejection or other, in that order of precedence.
+5. **Likely rejected** (`noise.py`). The designer reviewed only A's run 1. Each other "other" finding gets a chance of rejection from the first of these that applies:
+   - the designer's own verdict on it;
+   - the verdict on a reviewed finding with the same screen, element and type of complaint;
+   - a rate learned from the reviewed run: flat, per complaint type or per screen type, whichever predicts held-out screens best.
+6. **Metrics** (`metrics.py`). Computed per run, over all findings and over the first 6 only (A's cap). The first-6 view stops B from winning just because it may list 10.
+7. **Stats** (`stats.py`). A paired bootstrap resamples screens, then runs within each prompt (10,000 resamples, fixed seed). A criterion counts as better or worse only if its 95% interval excludes zero. The criteria are in `config/eval.json`.
+8. **Checks** (`analysis.py`, and `Checks` in `__main__.py`).
+   - The comparison is re-run under 12 alternative choices, and again with each screen left out.
+   - A calibration splits each prompt's own runs 2 vs 3, every possible way. Any difference found there is a false alarm; there were none in 20 comparisons.
+   - Where in the list quality drops.
+   - A Fisher test for each planted problem.
+9. **Report** (`report.py`). The output is deterministic: two runs give identical files.
 
 ## How far to trust the labels
 
-Every number rests on labels, so each kind of label is checked, and every check is in the repo.
+Every number depends on labels, so each kind was checked, and the checks are in the repo.
 
-**The answer key** (`answer_key/gold_links.json`) links findings to planted problems for all 180 lists (5 runs × 18 screens × 2 prompts, 463 links). Its `sources` field says how each list was labelled:
-
-| Source | Lists | How |
-|---|---|---|
-| `tuned` | 36 | Run 1 of both prompts. The matcher was tuned on these, and I decided the hard calls. Not an independent check. |
-| `heldout` | 8 | A seeded random sample from runs 2–5, labelled after the matcher was frozen, without looking at its output. |
-| `blind` | 136 | The rest of runs 2–5, labelled by Claude Code under the same rule without the matcher's output, then compared. All 34 disagreements were re-read; 1 label was changed and is logged in `adjudicated`. |
-
-The key is only used when it is safe:
-- **Coverage:** it must cover every list of *both* prompts. Otherwise one prompt would be scored by hand and the other by the matcher, and the matcher's errors would become a difference between prompts.
-- **Freshness:** each list carries a fingerprint of its findings. If the findings change, that list's labels are not used, and the summary says so.
-
-**The matcher**, measured against the key on the 144 lists it was not tuned on:
-
-| Prompt | Recall | Precision | Same found / not-found call |
-|---|---|---|---|
-| A | 97.8% | 96.8% | 98% |
-| B | 96.8% | 93.3% | 98% |
-
-On the run-1 lists it was tuned on, it gets every link (one strength differs). Its misses are listed in the summary. Two of them were behind a wrong claim in my first report (s17). Against my own blind labels (below), weighted to all pairs, it makes only 80% of the links I would: fine when both prompts use it, but it undercounts what a prompt finds.
-
-**Rejection rules** (`tests/test_rejections.py`):
-- They catch all 14 known-rejection notes in the designer review.
-- Among findings the designer confirmed, they fire only on the two that contradict the designer's own list.
-- Every firing in runs 2–5 was checked by hand.
-- For misses: in a seeded sample of 90 "other" findings (`answer_key/rule_recall_sample.json`), none should have matched (95% upper bound 4%).
-
-**The noise estimate** (`answer_key/spot_checks.json`, seeded samples of 40):
-- Verdict transfers make the same complaint in 36/40, close in 2 and different in 2. Both different ones come from one whole-card box match on s20, worth about 0.3 findings per run.
-- The theme tag is right in 30/40. Themes only gate transfer, so the transfer check is the one that matters.
-- A test fails if a change to the themes or the transfer rule alters any sampled item, so the stored judgments can't silently go stale.
-
-**A second person** (`labelling/`). After everything above was done, I labelled a blind sample myself:
-- `python3 -m critique_eval.sheets make` drew two sheets with a fixed seed. One has 50 link pairs: 20 of the key's strong links, 10 partial, 10 the matcher alone links, and 10 near-misses (the finding names the planted element, but nothing links them). The other has 30 findings: 15 a rule flags, and 15 "other" findings about the kinds of element the rules cover.
-- `python3 -m critique_eval.sheets label` opens a local click-through page with the screenshot beside each question. It never reads the answer key.
-- `python3 -m critique_eval.sheets score` writes `labelling/agreement.md`, and the summary picks the same section up.
+- **The answer key** covers all 180 lists (463 links). I decided the hard cases on run 1, which is the run the matcher was tuned on. Claude Code labelled runs 2–5 under the same rule without seeing the matcher's output. All 34 disagreements with the matcher were re-read, and one label was changed (logged in the file). Each list stores a fingerprint of its findings, so a changed run is never scored with old labels.
+- **The matcher**, on the 144 lists it wasn't tuned on:
+  - finds 97.8% of the key's links for A and 96.8% for B;
+  - 96.8% and 93.3% of its links are right.
+- **The rejection rules** catch all 14 known-rejection notes in the designer's review. Every rule hit in runs 2–5 was checked by hand. A random sample of 90 "other" findings turned up no rejection the rules missed (95% upper bound: 4%).
+- **The noise estimate.** In a random sample of 40 borrowed verdicts, 36 were about the same complaint (`answer_key/spot_checks.json`).
+- **My own blind check** (`answer_key/second_labeller/`). I labelled a random sample, weighted toward hard cases: 50 links and 30 rejection calls. To compare my answers with the key, run `python3 -m critique_eval.sheets score`.
 
 | Check | Result |
 |---|---|
-| Links, as sampled (50 pairs, hard cases over-weighted) | Agree with the key on 37/50; κ 0.60 (0.63 counting each repeated case once) |
-| Links, weighted back to all pairs | Answer key: precision 0.99, recall 0.84 (roughly 0.76–0.92). Matcher: 0.96 and 0.80 |
-| Rules (30 findings) | Agree on whether a known rejection applies for 26/30 (κ 0.73); I confirmed 13/15 rule hits and flagged 2/15 near-misses |
+| Links (50 pairs) | I agree with the key on 37 (κ 0.60) |
+| Links, weighted back to all pairs | Of the key's links, 99% are ones I'd make, and it has 84% of mine. The matcher: 96% and 80%. |
+| Rejections (30 findings) | We agree on whether a known rejection applies for 26 (κ 0.73) |
 
-What it changes:
-- **The key is strict, not wrong.** When it links, I agree; I'd add links on near-misses (about 544 to its 463). Two robustness rows bound this: my answers in place of the key's on the 50 pairs, and every near-miss counted as found (225 pairs). Both leave recall a tie and the verdict unchanged, and both remove the "first 6 findings" difference.
-- **The known-rejection gap's size is not confirmed.** My two extra rejection calls were A findings: `a5-s15-6` (kebab icons too small to hit) and `a5-s03-5` (totals misaligned, with empty space below). With each prompt's own rates the gap falls from 12.2 to 1.0 per run; with pooled rates it is 13.9. The per-prompt rates rest on 4 to 11 rows. For both calls, the designer confirmed a near-identical run-1 finding as a real problem (`a1-s04-5`, `a1-s03-4`). So REPORT.md keeps the rules' count but rests the decision on "likely rejected", whose gap is 20.8–30.0 on my answers.
-- **Repeated cases.** The critic says nearly the same thing about a problem in every run, so random sampling drew one s15 problem 8 times; 14 rows fall in 3 such cases. I gave the same answer across all copies in 1 of the 3, so `score` also reports κ with each case counted once.
+The key is strict rather than wrong. When it links something I agree, but I would also link some near-misses. Counting every near-miss as found still leaves recall a tie and doesn't change the verdict.
 
-## Messy data and how it's handled
+On rejections, my two extra calls were both A findings: a kebab icon too small to tap, and misaligned totals above empty space. Using each prompt's own rates from my sample, the known-rejection gap shrinks from 12.2 to 1.0 per run. Those rates rest on only 4 to 11 rows, though. For both calls, the designer had accepted a near-identical run-1 finding as a real problem (`a1-s04-5`, `a1-s03-4`). That's why the report rests on "likely rejected" rather than the rule count.
 
-The files themselves are clean: all 200 parse, and every field is valid. The loader is still built for messier input. It normalises:
-- priority case, whitespace and aliases;
-- unknown categories;
-- bad boxes;
+## Messy data
+
+The 200 run files turned out to be clean: they all parse, and every field is valid. The loader still handles mess:
+- priority case and aliases, and unknown categories;
+- bad or missing boxes;
 - missing or duplicate ids;
-- metadata that doesn't match the path;
-- unparseable or missing files;
-- lists longer than the cap.
+- metadata that disagrees with the file path;
+- unreadable or missing files, and lists longer than the cap.
 
-`tests/fixtures/messy_c` exercises all of these end to end.
+A missing file counts as missing, not as "no findings". `tests/fixtures/messy_c` exercises all of this.
 
-The real mess is in meaning and labels:
+The real mess was in what findings mean:
 
-| Trap | Example | What the tool does |
+| Problem | Example | How it's handled |
 |---|---|---|
 | Right element, wrong problem | a1-s08-4 says "Skip for now" competes with the primary button; the planted problem is its shape | requires the defect, not just the element |
 | Right problem, wrong box | a1-s10-1 names the row exactly, but its box overlaps the planted one by 1% | matches the element's text |
 | Truncated or odd text | `Partiall...`, `…` vs `...`, curly quotes, non-breaking hyphens | normalises text and matches truncated prefixes |
 | Same defect, different framing | s09-p2 is an "extra gap above Time zone"; A says "Time zone sits 26px lower" | related-kind vocabulary, and the answer key's "any wording" rule |
 | Keyword traps for rejections | an "empty area below the table" finding that is really about missing pagination | rules check the complaint, with veto phrases |
-| Labels contradict each other | the designer rejected 3 findings that are planted problems and confirmed 2 their own list forbids | precedence rule plus `label_conflicts.csv`; nothing is silently resolved |
-| A whole-card box overlaps everything | s20's order-summary card | transfer also requires the same complaint theme; the one remaining miss is measured (above) |
+| Labels contradict each other | the designer rejected 3 findings that are planted problems and confirmed 2 their own list forbids | precedence rule plus `results/label_conflicts.csv`; nothing is silently resolved |
+| A whole-card box overlaps everything | s20's order-summary card | transfer also requires the same complaint theme; the one remaining miss is measured in the spot-checks |
 
-## Decisions made, and what I rejected
+## Decisions, and what I rejected
 
-- **A hand-labelled answer key for every list, but only when it covers both prompts.** Rejected: matcher-only, which has 2–7% error per link; and mixing hand and matcher labels across prompts.
-- **Verdict transfer needs the same screen, element and complaint theme.** Rejected: transferring on the element alone, since a different complaint about the same button is a different finding.
-- **A screen-type reject rate, chosen out of sample.** Rejected: v1's single 33% for everything.
-  - Caveat: I added the screen-type split after seeing that findings on clean screens were rejected more often. The flat and theme versions are kept as robustness rows, and the verdict is the same under both.
-- **The decision rule stayed fixed.** A 95% interval must exclude zero. P-values, Holm adjustment and Fisher tests were added as checks, not as new ways to win.
-- **Per-problem claims only with a significance test.** v1 reported per-problem differences without one. None is significant, and the report now says so.
-- **Calibration over all 20 same-prompt splits,** rather than assuming the bootstrap is right. No false alarms. The summary still lists the nearest misses, because they show how big a real difference must be to show up.
-- **Spot-check samples are drawn after the method is fixed, and never tuned on.** The theme check scored worse than an earlier, unstored one (30/40 vs 33/40). The stored one is reported.
-- **Kept from v1:**
-  - all 5 runs, paired by screen;
-  - element + defect matching;
-  - an equal budget as well as all findings;
-  - noise as counts per run, not rates;
-  - the designer review as audit and calibration, not ground truth (it covers one prompt and contradicts the other sources 5 times);
-  - two-level bootstrap;
-  - rules and vocabulary in JSON;
-  - standard library only.
-- **Rejected:** an LLM or embedding judge. It isn't deterministic, needs a live model, and would need this answer key to validate it anyway.
+- **The answer key over the matcher, but only when it covers both prompts.** The matcher gets 2–7% of links wrong. Hand labels for one prompt and matcher labels for the other would turn the matcher's errors into a difference between prompts.
+- **An equal budget as well as all findings.** B may list 10 findings to A's 6, so I also compare the first 6.
+- **Noise as findings per run, not as a rate.** B's rejection *rate* looks like A's because B's lists are longer. A reader still has to get through every finding.
+- **A borrowed verdict needs the same complaint, not just the same element.** A different complaint about the same button is a different finding.
+- **A per-screen-type rejection rate instead of one 33% for everything.** Findings on screens with no planted problem were rejected far more often (54% vs 26%). I noticed that split after seeing the data, so the flat rate stays as a robustness row. The verdict is the same under both.
+- **A fixed decision rule.** An interval has to exclude zero. P-values, Holm adjustment and per-problem Fisher tests are shown as checks only. No per-problem difference is significant, and the report says so.
+- **The designer's review as an audit, not ground truth.** It covers one run of one prompt, and it contradicts the other label sources 5 times. Those conflicts are listed in `results/label_conflicts.csv`, not quietly resolved.
+- **Rules and vocabulary live in JSON,** so a new rejection or problem type needs no code change.
+- **Rejected: an LLM or embedding judge.** It needs live model calls, isn't deterministic, and would need this answer key to validate it anyway.
 
 ## Extending it
 
-| To | Do |
+| To | Do this |
 |---|---|
-| Compare a new prompt | `--candidate runs/c` (and `--baseline` if needed); add `prompts/prompt_c.md` so the cap is known |
-| Score it with the answer key | label every list of C in `answer_key/gold_links.json`: `matches`, `sources`, and a `fingerprints` entry from `critique_eval.gold.fingerprint`. Until then both prompts use the matcher. |
-| Add designer reviews | add `labels/reviewed_<name>.jsonl`, one `{"finding_id", "verdict", "note"}` per line. Verdicts feed the audit, transfer and the rate model. The review queue's `example_finding_id` column is the one to ask about. |
-| Add a known rejection | add it to `labels/known_rejections.json` **and** a rule to `config/rejection_rules.json` (the summary warns if you forget); add a case to `tests/test_rejections.py` |
-| Add a planted problem kind | add its vocabulary to `config/kinds.json`; run `tests/test_match.py` |
-| Change themes | edit `config/themes.json`; if `SpotChecksStillApply` fails, re-check the sampled items |
-| Change what decides | `criteria`, `severity_weights`, `noise` and `check_iterations` in `config/eval.json` |
+| Compare a new prompt | Use `--candidate runs/c`, and `--baseline` if needed. Add `prompts/prompt_c.md` so the tool knows the cap. |
+| Score it with the answer key | Label every list of C in `answer_key/gold_links.json`, with a fingerprint from `critique_eval.gold.fingerprint`. Until then both prompts use the matcher. |
+| Add designer reviews | Add `labels/reviewed_<name>.jsonl` with one `{"finding_id", "verdict", "note"}` per line. They feed the audit and the noise estimate. |
+| Add a known rejection | Add it to `labels/known_rejections.json` and a rule to `config/rejection_rules.json` (the summary warns if you forget the rule). Add a case to `tests/test_rejections.py`. |
+| Add a kind of planted problem | Add its vocabulary to `config/kinds.json`, then run `tests/test_match.py`. |
+| Change what decides | Edit `criteria`, `severity_weights` and `noise` in `config/eval.json`. |
 
 ## Limitations
 
-- **20 synthetic screens.** Most planted problems are found by both prompts in every run, so recall differences are hard to detect. The summary estimates how many screens a difference of the observed size would need.
-- **Mostly one labeller.** The answer key, the rule checks and the spot-checks are Claude Code's judgment under my rules, not the designer's. My blind check covers a sample of 80 items, not the whole key, and its per-prompt rule rates rest on a handful of rows.
-- **"Likely rejected" rests on one reviewed run of A.** About 85 of B's 119 "other" findings per run get only a modelled rate, so B's bounds are wide (36–122 per run).
-- **Five runs per prompt is coarse.** With 2–3 runs in a calibration split, interval ends often land exactly on 0.
+- **20 synthetic screens.** Both prompts find most planted problems in every run, so differences in recall are hard to detect.
+- **The labels are mostly one labeller's.** The answer key, the rule checks and the spot-checks are Claude Code's judgment under my rules, not the designer's. My blind check covers 80 items, not the whole key.
+- **"Likely rejected" rests on one reviewed run of A.** Most of B's unreviewed findings get only a modelled rate, so B's bounds are wide.
+- **Five runs per prompt is coarse.**
 
 ## With another week
 
-1. **Designer verdicts** on the top of `review_queue.csv`, the candidate rules and the 6 label conflicts. This narrows the biggest estimate in the report.
-2. **Adjudicate my check's disagreements** (13 links, 5 rule calls) and have a second person label a full run.
-3. **Run prompt C** through the tool.
-4. **More screens, and more problems of each kind.** At the size observed, the recall difference would need on the order of a thousand screens to show up (the summary's precision table), and each kind has only 3–9 planted problems.
-5. **An LLM judge for links and themes,** calibrated against the answer key, with `test_match.py` and the spot-checks as its regression guard.
-6. **Make priority calibration a criterion.** Both prompts call three P0s P1 in every run.
-7. **Measure outcomes:** did the rebuilt screen actually fix the problem?
+1. **Get designer verdicts.** Send the top of `results/review_queue.csv`, the 6 label conflicts, and the calls where my check and the key disagree. This narrows the biggest estimate in the report.
+2. **Run prompt C,** and label its lists.
+3. **Add more screens, with more problems of each kind.** At the size observed, a recall difference would need far more than 20 screens to show up.
+4. **Make priority a criterion.** Both prompts call three P0s P1 in every run.
+5. **Try an LLM judge** for links, calibrated against the answer key.
 
 ## How I used AI
 
 I used Claude Code (Claude Opus) as a pair programmer for the whole build. It wrote the code, tests and first drafts of these documents. I made the calls that shape the answer: the plan and timebox, the strong/partial matching rule, the hard gold-set cases, and the recommendation.
 
-Places where its first attempt was wrong and was corrected:
-- The first keyword prototype counted "bold text" as the formatting-toolbar rejection.
-- Box-only matching credited right-element, wrong-problem findings.
-- The first matcher matched generic words ("small", "different", a lone "Pro") on unrelated elements.
-- The first bootstrap ignored run-to-run noise. The A/A test caught it.
-- Several rejection rules first fired on the wrong things. They were checked by hand and fixed.
-- It first misreported how long v1 took. The log below uses commit times.
-- v1 claimed A missed the s17 "+" tap target in 2 runs. The full answer key showed the matcher had missed those links.
-- The rank profile counted a finding that found two problems once. A bookkeeping test caught it.
-- The first calibration test demanded zero false alarms, which one same-prompt split crosses at low resample counts. It now checks the nominal 5%, and the summary lists the near misses.
-- The second-labeller sheet sampled pairs at random without merging near-identical findings from different runs, so one problem filled 8 of 50 rows. Scoring now also counts each repeated case once.
+Where it needed correcting:
+- The first matcher matched generic words ("small", a lone "Pro") on unrelated elements, and matching by box alone credited findings about the right element but the wrong problem.
+- The first bootstrap ignored run-to-run noise. A test comparing A with itself caught it.
+- Several rejection rules first fired on the wrong findings. Every hit was then checked by hand and the rules fixed.
+- My first report said A missed the s17 "+" tap target twice. The full answer key showed the matcher had missed those links.
 
-Facts about who labelled what:
-- The blind answer key for runs 2–5 (136 lists) was labelled by Claude Code without seeing the matcher's output. I did not re-check each of those links.
-- The spot-checks and the rule-miss sample were also Claude Code's.
-- I labelled the 80 second-labeller items blind, on the labelling page, without seeing the answer key.
+Who labelled what: Claude Code labelled runs 2–5 of the answer key, checked the rule hits by hand and did the spot-checks. I didn't re-check each of those links. I did the 80-item blind check myself.
 
-## Time log and where I stopped
+## Where I stopped
 
-These are real times, from commit timestamps (for my labelling, from when the page saved my answers). The work was done with Claude Code, which writes and runs code far faster than the 6-hour brief assumes.
+Everything I planned is built and checked. Two things are left, and both need people:
+- designer verdicts on the findings nobody has reviewed;
+- settling where my blind check disagrees with the key (13 links and 5 rejection calls).
 
-| Real time | What |
-|---|---|
-| 21:25–22:06 | reading the brief, exploring the data, planning |
-| 22:06–22:39 | v1: loader, matcher + run-1 answer key, rejection rules, metrics, bootstrap, report, REPORT.md, README.md |
-| 22:40–22:53 | v2 plan: an audit of v1's weak spots, my decisions on scope, the plan |
-| 22:53–23:10 | v2: honesty fixes, blind answer key for runs 2–5, key in the tool, the new "likely rejected" estimate |
-| 23:10–23:24 | second-labeller sheets, analysis, robustness and calibration re-runs, review queue |
-| 23:24–23:35 | stored spot-checks, REPORT.md and README.md rewrite, verification (fresh clone reproduces `results/` byte for byte) |
-| 23:39–00:01 | private GitHub repo; a click-through labelling page for the sheets |
-| 00:02–00:46 | my blind labelling as the second labeller (links sheet done at 00:28, rejections at 00:46) |
-| 00:46–01:07 | scoring my labels against the conclusion, two new robustness rows, REPORT.md and README.md update |
-
-In all, 21:25–01:07: about 3 hours 40 minutes, inside the 6-hour timebox.
-
-**Where I stopped:** everything in the v2 plan is built, and my blind check is done. Not done:
-- **Adjudicating my check's disagreements** with the answer key (13 links) and the rules (5 calls).
-- **Designer verdicts on B.** These need the designer.
+In all, this took about 5 hours, including my own labelling and a final review.

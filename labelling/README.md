@@ -1,5 +1,8 @@
 # Second-labeller sheets (about 45 minutes)
 
+**Done (2026-12-10).** The sheets hold my answers, and `agreement.md` has the scores
+(also in `results/summary.md`, "Agreement with a second labeller").
+
 Every "found" and "known rejection" number in the evaluation rests on labels one person
 wrote: the answer key (`answer_key/gold_links.json`) and the rejection rules
 (`config/rejection_rules.json`). These two sheets measure how far a second person agrees.

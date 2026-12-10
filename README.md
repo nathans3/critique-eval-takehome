@@ -15,7 +15,7 @@ You need Python 3.9 or newer. There is nothing to install: the tool uses only th
 python3 -m critique_eval
 ```
 
-This compares `runs/a` (baseline) with `runs/b` (candidate). It takes about 16 seconds; add `--no-checks` to skip the robustness re-runs and finish in about 5. The results are committed, so you can read them without running anything.
+This compares `runs/a` (baseline) with `runs/b` (candidate). It takes about 17 seconds; add `--no-checks` to skip the robustness re-runs and finish in about 5. The results are committed, so you can read them without running anything.
 
 | File in `results/` | What it holds |
 |---|---|
@@ -25,7 +25,7 @@ This compares `runs/a` (baseline) with `runs/b` (candidate). It takes about 16 s
 | `label_conflicts.csv` | Every place the label sources disagree |
 | `review_queue.csv` | Findings no designer verdict covers, grouped into distinct complaints, most frequent first: the list to send the designer |
 
-Run the tests with the command below. There are 94, and they take about 27 seconds.
+Run the tests with the command below. There are 98, and they take about 30 seconds.
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -101,7 +101,7 @@ The key is only used when it is safe:
 | A | 97.8% | 96.8% | 98% |
 | B | 96.8% | 93.3% | 98% |
 
-On the run-1 lists it was tuned on, it gets every link (one strength differs). Its misses are listed in the summary. Two of them were behind a wrong claim in my first report (s17).
+On the run-1 lists it was tuned on, it gets every link (one strength differs). Its misses are listed in the summary. Two of them were behind a wrong claim in my first report (s17). Against my own blind labels (below), weighted to all pairs, it makes only 80% of the links I would: fine when both prompts use it, but it undercounts what a prompt finds.
 
 **Rejection rules** (`tests/test_rejections.py`):
 - They catch all 14 known-rejection notes in the designer review.
@@ -114,11 +114,21 @@ On the run-1 lists it was tuned on, it gets every link (one strength differs). I
 - The theme tag is right in 30/40. Themes only gate transfer, so the transfer check is the one that matters.
 - A test fails if a change to the themes or the transfer rule alters any sampled item, so the stored judgments can't silently go stale.
 
-**A second person** (`labelling/`). Every label above was written by one labeller.
-- `python3 -m critique_eval.sheets make` generated two blind sheets: 50 link pairs and 30 rejection calls.
-- `python3 -m critique_eval.sheets label` opens a local click-through page for filling them in, with the screenshot beside each question. It never reads the answer key.
-- `python3 -m critique_eval.sheets score` reports Cohen's κ against the key, the matcher and the rules, and the summary picks it up.
-- **The sheets have not been filled in yet.**
+**A second person** (`labelling/`). After everything above was done, I labelled a blind sample myself:
+- `python3 -m critique_eval.sheets make` drew two sheets with a fixed seed. One has 50 link pairs: 20 of the key's strong links, 10 partial, 10 the matcher alone links, and 10 near-misses (the finding names the planted element, but nothing links them). The other has 30 findings: 15 a rule flags, and 15 "other" findings about the kinds of element the rules cover.
+- `python3 -m critique_eval.sheets label` opens a local click-through page with the screenshot beside each question. It never reads the answer key.
+- `python3 -m critique_eval.sheets score` writes `labelling/agreement.md`, and the summary picks the same section up.
+
+| Check | Result |
+|---|---|
+| Links, as sampled (50 pairs, hard cases over-weighted) | Agree with the key on 37/50; κ 0.60 (0.63 counting each repeated case once) |
+| Links, weighted back to all pairs | Answer key: precision 0.99, recall 0.84 (roughly 0.76–0.92). Matcher: 0.96 and 0.80 |
+| Rules (30 findings) | Agree on whether a known rejection applies for 26/30 (κ 0.73); I confirmed 13/15 rule hits and flagged 2/15 near-misses |
+
+What it changes:
+- **The key is strict, not wrong.** When it links, I agree; I'd add links on near-misses (about 544 to its 463). Two robustness rows bound this: my answers in place of the key's on the 50 pairs, and every near-miss counted as found (225 pairs). Both leave recall a tie and the verdict unchanged, and both remove the "first 6 findings" difference.
+- **The known-rejection gap's size is not confirmed.** My two extra rejection calls were A findings: `a5-s15-6` (kebab icons too small to hit) and `a5-s03-5` (totals misaligned, with empty space below). With each prompt's own rates the gap falls from 12.2 to 1.0 per run; with pooled rates it is 13.9. The per-prompt rates rest on 4 to 11 rows. For both calls, the designer confirmed a near-identical run-1 finding as a real problem (`a1-s04-5`, `a1-s03-4`). So REPORT.md keeps the rules' count but rests the decision on "likely rejected", whose gap is 20.8–30.0 on my answers.
+- **Repeated cases.** The critic says nearly the same thing about a problem in every run, so random sampling drew one s15 problem 8 times; 14 rows fall in 3 such cases. I gave the same answer across all copies in 1 of the 3, so `score` also reports κ with each case counted once.
 
 ## Messy data and how it's handled
 
@@ -181,14 +191,14 @@ The real mess is in meaning and labels:
 ## Limitations
 
 - **20 synthetic screens.** Most planted problems are found by both prompts in every run, so recall differences are hard to detect. The summary estimates how many screens a difference of the observed size would need.
-- **One labeller.** The answer key, the rule checks and the spot-checks are all Claude Code's judgment under my rules, not the designer's, and no second person has checked them yet.
+- **Mostly one labeller.** The answer key, the rule checks and the spot-checks are Claude Code's judgment under my rules, not the designer's. My blind check covers a sample of 80 items, not the whole key, and its per-prompt rule rates rest on a handful of rows.
 - **"Likely rejected" rests on one reviewed run of A.** About 85 of B's 119 "other" findings per run get only a modelled rate, so B's bounds are wide (36–122 per run).
 - **Five runs per prompt is coarse.** With 2–3 runs in a calibration split, interval ends often land exactly on 0.
 
 ## With another week
 
 1. **Designer verdicts** on the top of `review_queue.csv`, the candidate rules and the 6 label conflicts. This narrows the biggest estimate in the report.
-2. **The second-labeller sheets,** then a second person on a full run.
+2. **Adjudicate my check's disagreements** (13 links, 5 rule calls) and have a second person label a full run.
 3. **Run prompt C** through the tool.
 4. **More screens, and more problems of each kind.** At the size observed, the recall difference would need on the order of a thousand screens to show up (the summary's precision table), and each kind has only 3–9 planted problems.
 5. **An LLM judge for links and themes,** calibrated against the answer key, with `test_match.py` and the spot-checks as its regression guard.
@@ -209,14 +219,16 @@ Places where its first attempt was wrong and was corrected:
 - v1 claimed A missed the s17 "+" tap target in 2 runs. The full answer key showed the matcher had missed those links.
 - The rank profile counted a finding that found two problems once. A bookkeeping test caught it.
 - The first calibration test demanded zero false alarms, which one same-prompt split crosses at low resample counts. It now checks the nominal 5%, and the summary lists the near misses.
+- The second-labeller sheet sampled pairs at random without merging near-identical findings from different runs, so one problem filled 8 of 50 rows. Scoring now also counts each repeated case once.
 
 Facts about who labelled what:
 - The blind answer key for runs 2–5 (136 lists) was labelled by Claude Code without seeing the matcher's output. I did not re-check each of those links.
 - The spot-checks and the rule-miss sample were also Claude Code's.
+- I labelled the 80 second-labeller items blind, on the labelling page, without seeing the answer key.
 
 ## Time log and where I stopped
 
-These are real times, from commit timestamps. The work was done with Claude Code, which writes and runs code far faster than the 6-hour brief assumes.
+These are real times, from commit timestamps (for my labelling, from when the page saved my answers). The work was done with Claude Code, which writes and runs code far faster than the 6-hour brief assumes.
 
 | Real time | What |
 |---|---|
@@ -226,7 +238,12 @@ These are real times, from commit timestamps. The work was done with Claude Code
 | 22:53–23:10 | v2: honesty fixes, blind answer key for runs 2–5, key in the tool, the new "likely rejected" estimate |
 | 23:10–23:24 | second-labeller sheets, analysis, robustness and calibration re-runs, review queue |
 | 23:24–23:35 | stored spot-checks, REPORT.md and README.md rewrite, verification (fresh clone reproduces `results/` byte for byte) |
+| 23:39–00:01 | private GitHub repo; a click-through labelling page for the sheets |
+| 00:02–00:46 | my blind labelling as the second labeller (links sheet done at 00:28, rejections at 00:46) |
+| 00:46–01:07 | scoring my labels against the conclusion, two new robustness rows, REPORT.md and README.md update |
 
-**Where I stopped:** everything in the v2 plan is built. Not done:
-- **The second-person labelling.** The sheets are ready in `labelling/`.
+In all, 21:25–01:07: about 3 hours 40 minutes, inside the 6-hour timebox.
+
+**Where I stopped:** everything in the v2 plan is built, and my blind check is done. Not done:
+- **Adjudicating my check's disagreements** with the answer key (13 links) and the rules (5 calls).
 - **Designer verdicts on B.** These need the designer.

@@ -22,6 +22,7 @@ from .noise import NoiseEstimate, Themes, annotate, recurring_rejections
 from . import analysis as an
 from .metrics import Table, issue_detection, pooled
 from .rejections import RejectionRules
+from .sheets import near_miss_gold, second_labeller_gold
 from .sheets import score as score_sheets
 from .report import (review_groups, write_conflicts_csv, write_detection_csv, write_findings_csv,
                      write_review_queue, write_summary)
@@ -177,9 +178,9 @@ def _pick_runs(pr: PromptRuns, spec: Optional[str]) -> PromptRuns:
 class Checks:
     """Re-run the comparison under other reasonable choices (fewer bootstrap resamples, for speed)."""
 
-    def __init__(self, base, cand, labels, cfg, config_dir, linker, source, rules):
+    def __init__(self, base, cand, labels, cfg, config_dir, linker, source, rules, gold=None):
         self.base, self.cand, self.labels, self.config_dir = base, cand, labels, config_dir
-        self.linker, self.source, self.rules = linker, source, rules
+        self.linker, self.source, self.rules, self.gold = linker, source, rules, gold
         self.cfg = dict(cfg, bootstrap=dict(cfg["bootstrap"], iterations=cfg.get("check_iterations", 1000)))
         self.matcher = Matcher(os.path.join(config_dir, "kinds.json"))
 
@@ -192,6 +193,14 @@ class Checks:
         rows = [("As reported", self.run(b, c))]
         if self.source == "answer key":
             rows.append(("Matcher's links instead of the answer key", self.run(b, c, linker=self.matcher, source="matcher")))
+            if self.gold is not None:
+                g, n = second_labeller_gold(self.gold, [b, c])
+                if n:
+                    rows.append((f"Second labeller's answers in place of the key's on the {n} pairs they labelled",
+                                 self.run(b, c, linker=GoldMatcher(g))))
+                g, n = near_miss_gold(self.gold, [b, c], self.labels, self.matcher)
+                rows.append((f"Every near-miss counted as found ({n} pairs the key leaves out)",
+                             self.run(b, c, linker=GoldMatcher(g))))
         lenient = dict(cfg, criteria=[dict(x, metric="sev_recall_lenient") if x["metric"] == "sev_recall_strict" else x
                                       for x in cfg["criteria"]])
         rows.append(("Partial links count as found (lenient)", self.run(b, c, cfg=lenient)))
@@ -254,7 +263,7 @@ def run(args: argparse.Namespace) -> str:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
                 ctx[key] = json.load(fh)
-    ctx["second_labeller"] = score_sheets()
+    ctx["second_labeller"] = score_sheets(scored=ev.scored)
     ctx["recurring_rejections"] = recurring_rejections(
         ev.scored, ev.noise.transfers, (data_name(base), data_name(cand)))
     if gold is not None:
@@ -268,7 +277,7 @@ def run(args: argparse.Namespace) -> str:
         "per_problem": an.per_problem_tests(ev), "kinds": an.kind_detection(ev), "detectable": an.detectable(ev),
         "priorities": an.priority_matrix(ev), "consistency": an.consistency(ev)}
     if not args.no_checks:
-        checks = Checks(base, cand, labels, cfg, args.config, linker, source, rules)
+        checks = Checks(base, cand, labels, cfg, args.config, linker, source, rules, gold)
         ctx["calibration"] = an.calibrate(checks.run, base, cand)
         ctx["robustness"], ctx["loso"] = checks.robustness()
         ctx["variants"] = checks.variants()

@@ -1,0 +1,18 @@
+{
+  "screen": "s99",
+  "prompt": "messy_c",
+  "run": 1,
+  "findings": [
+    {"finding_id": "c1-s01-1", "priority": "p0 ", "element": "the “Export” button", "bbox": null,
+     "category": "hierarchy", "problem": "Export is a filled primary button competing with New invoice.", "fix": "Make Export secondary.", "why": "Two primaries."},
+    {"finding_id": "c1-s01-2", "priority": "Hygiene", "element": "Outstanding card", "bbox": [844, 115, 272, 119],
+     "category": "layout", "problem": "The card sits 9px lower than the others.", "fix": "Align it.", "why": "Looks broken."},
+    {"finding_id": "c1-s01-3", "priority": "urgent", "element": "Revenue heading", "bbox": [1, 2, 3],
+     "category": "hierarchy", "problem": "Heading weight.", "fix": "x", "why": "y"},
+    {"finding_id": "c1-s01-3", "priority": "P1", "element": "", "bbox": [10, 10, 0, 40],
+     "category": "spacing", "problem": "Duplicate id and empty element.", "fix": "x", "why": "y"},
+    "this finding is not an object",
+    {"priority": "P1", "element": "Footer", "bbox": [0, 880, 1600, 40],
+     "category": "spacing", "problem": "No finding_id and a bbox wider than the image.", "fix": "x", "why": "y"}
+  ]
+}

@@ -1,0 +1,4 @@
+{"screen": "s01", "prompt": "messy_c", "run": 2, "findings": [
+  {"finding_id": "c2-s01-1", "priority": "P0", "element": "\"Export\" button", "bbox": [1163, 28, 96, 36],
+   "category": "hierarchy", "problem": "Export is styled as a filled primary next to New invoice, so the two compete.", "fix": "Outline it.", "why": "One primary per screen."}
+]}

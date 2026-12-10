@@ -1,0 +1,22 @@
+{
+  "_doc": "Problem vocabulary per planted issue kind. A finding 'describes' a kind if any phrase appears in its element or problem text (word-boundary match after normalising; hyphens count as spaces; a trailing * makes a prefix). 'compatible': the issue kind on the left also earns PARTIAL credit from the vocabulary of the kinds on the right (same defect seen from another angle, e.g. an extra gap above a field shows up as that field sitting lower than its neighbour). 'near_ok': kinds where a finding on the adjacent element still earns partial credit (critics often blame the row next to an extra gap). Keep phrases specific: generic words like 'small' or 'different' match too many unrelated findings.",
+  "kinds": {
+    "competing_primary": ["primary", "compet*", "filled", "solid", "same weight", "equal weight", "same visual weight", "as heavy", "heavy as", "emphasis", "prominen*", "brand colo*", "two main", "styled as", "both buttons", "identical"],
+    "misaligned": ["misalign*", "not aligned", "out of alignment", "align*", "offset*", "lower than", "higher than", "px lower", "px higher", "sits lower", "sit lower", "sits higher", "shifted", "shift*", "indent*", "staggered", "out of line", "off grid", "nudged", "drops below"],
+    "weak_hierarchy": ["hierarch*", "body size", "body text", "body weight", "body copy", "regular weight", "normal weight", "same size", "smaller than", "weak*", "not bold", "plain text", "lacks emphasis", "stand out", "stands out", "reads as body", "de emphasi*", "understated", "underweight", "lighter weight"],
+    "inconsistent_button": ["pill*", "taller", "height*", "shape*", "radius", "rounded", "corner*"],
+    "truncated_label": ["truncat*", "cut off", "clipped", "ellipsis", "...", "cropped"],
+    "low_contrast": ["contrast", "pale", "faint", "light grey", "light gray", "hard to read", "washed", "legib*", "barely visible", "illegible", "too light", "light text", "low visibility"],
+    "spacing_rhythm": ["gap", "extra space", "extra spacing", "spacing", "rhythm", "tall", "taller", "height*", "padding", "uneven", "more space", "empty band", "space above", "lower than", "px lower", "sits lower", "sit lower", "vertical offset*"],
+    "inconsistent_radius": ["square*", "corner*", "radius", "radii", "sharp", "rounded"],
+    "detached_label": ["detached", "floats", "floating", "far from", "far above", "gap between", "distance", "spacing", "separated", "disconnected", "too far", "above its", "px above", "gap"],
+    "tiny_tap_target": ["tap target", "touch target", "hit area", "hit target", "tap area", "touch area", "tiny", "small", "smaller", "narrow*", "44*", "22px", "too small", "undersized"]
+  },
+  "compatible": {
+    "spacing_rhythm": ["misaligned"],
+    "detached_label": ["misaligned"],
+    "inconsistent_button": ["inconsistent_radius", "tiny_tap_target"],
+    "tiny_tap_target": ["inconsistent_button"]
+  },
+  "near_ok": ["spacing_rhythm", "misaligned", "detached_label"]
+}

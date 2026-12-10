@@ -1,0 +1,48 @@
+{
+  "_doc": "Held-out answer key: 8 screen-lists drawn at random (random.Random(2026)) from runs 2-5, 4 per prompt, labelled by hand WITHOUT looking at the matcher's output, after the matcher was frozen on gold_run1.json. Same rule as gold_run1.json: strong = names the planted element and describes its defect; partial = the defect on the neighbouring element or an unnamed element.",
+  "_rule": "strong = names the planted element (or an obviously equivalent label) AND describes its defect, in any wording. partial = describes the defect but on the neighbouring element, or without saying which element.",
+  "matches": {
+    "a2": {
+      "s08-p1": {"a2-s08-2": "strong"},
+      "s08-p2": {"a2-s08-1": "strong"},
+      "s08-p3": {},
+      "s11-p1": {"a2-s11-3": "strong"},
+      "s11-p2": {},
+      "s11-p3": {"a2-s11-1": "strong"}
+    },
+    "a5": {
+      "s15-p1": {"a5-s15-3": "partial"},
+      "s15-p2": {"a5-s15-2": "strong"},
+      "s15-p3": {"a5-s15-1": "strong"},
+      "s19-p1": {"a5-s19-2": "strong"},
+      "s19-p2": {"a5-s19-3": "strong"},
+      "s19-p3": {"a5-s19-1": "strong"}
+    },
+    "b2": {
+      "s04-p1": {},
+      "s04-p2": {"b2-s04-7": "strong"},
+      "s04-p3": {"b2-s04-5": "strong"}
+    },
+    "b3": {
+      "s01-p1": {},
+      "s01-p2": {"b3-s01-3": "strong"},
+      "s01-p3": {"b3-s01-5": "strong"}
+    },
+    "b4": {
+      "s04-p1": {},
+      "s04-p2": {"b4-s04-9": "strong"},
+      "s04-p3": {"b4-s04-4": "strong"}
+    },
+    "b5": {
+      "s01-p1": {},
+      "s01-p2": {"b5-s01-3": "strong"},
+      "s01-p3": {"b5-s01-5": "strong"}
+    }
+  },
+  "notes": {
+    "a2-s08-4": "s08-p3 none: says 'Skip for now' is nearly as heavy as the primary; the planted issue is its different shape.",
+    "a2-s11-4": "s11-p2 none: about card structure and padding, not corners.",
+    "a5-s15-3": "s15-p1 partial: blames the dashboard-app row above api-gateway.",
+    "b5-s01-4": "s01-p3 none: about the table rows, not the heading."
+  }
+}

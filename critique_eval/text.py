@@ -16,15 +16,18 @@ from functools import lru_cache
 from typing import Iterable, List, Optional
 
 _CHAR_MAP = str.maketrans({
-    "“": '"', "”": '"', "„": '"', "«": '"', "»": '"',
-    "‘": "'", "’": "'",
-    "–": "-", "—": "-", "‒": "-", "−": "-",
+    # curly quotes and guillemets -> straight quotes
+    "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u00ab": '"', "\u00bb": '"',
+    "\u2018": "'", "\u2019": "'",
+    # hyphen, non-breaking hyphen, figure dash, en dash, em dash, minus sign -> "-"
+    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-",
 })
 
 
 def norm(s: Optional[str]) -> str:
     s = unicodedata.normalize("NFKC", s or "")
     s = s.translate(_CHAR_MAP).casefold()
+    s = s.replace("-", " ")           # "body-size" == "body size", "api-gateway" == "api gateway"
     return re.sub(r"\s+", " ", s).strip()
 
 

@@ -37,13 +37,15 @@ def coverage(of: Optional[BBox], by: Optional[BBox]) -> float:
 
 
 def is_neighbour(a: Optional[BBox], b: Optional[BBox], max_gap: float) -> bool:
-    """True if the boxes don't overlap but sit next to each other: they share a
-    horizontal band and are at most `max_gap` apart vertically, or share a
-    vertical band and are at most `max_gap` apart horizontally."""
-    if a is None or b is None or intersection(a, b) > 0:
+    """True if the boxes sit edge to edge: they share a horizontal band and their
+    vertical edges are within `max_gap` of each other (a small overlap counts:
+    adjacent table rows often share a pixel), or the same sideways."""
+    if a is None or b is None:
         return False
     x_overlap = _overlap_1d(a[0], a[0] + a[2], b[0], b[0] + b[2])
     y_overlap = _overlap_1d(a[1], a[1] + a[3], b[1], b[1] + b[3])
     dy = max(0, max(a[1], b[1]) - min(a[1] + a[3], b[1] + b[3]))
     dx = max(0, max(a[0], b[0]) - min(a[0] + a[2], b[0] + b[2]))
-    return (x_overlap > 0 and dy <= max_gap) or (y_overlap > 0 and dx <= max_gap)
+    stacked = x_overlap > 0 and dy <= max_gap and y_overlap <= max_gap
+    side_by_side = y_overlap > 0 and dx <= max_gap and x_overlap <= max_gap
+    return stacked or side_by_side

@@ -1,0 +1,1908 @@
+{
+ "_doc": "Answer key: for every planted issue, which findings address it. OUR judgment, not the designer's. Covers every list (prompt x run x planted screen) of prompts a and b: 180 lists. sources says how each list was labelled: 'tuned' = run 1, read before and while the matcher was built, so the matcher's agreement with it is NOT an independent check; 'heldout' = 8 random lists labelled after the matcher was frozen, without seeing its output; 'blind' = the other 136 lists of runs 2-5, labelled the same way in v2. An empty object = no finding addresses the issue. fingerprints: a hash of each list's findings (id, element, problem) when labelled; critique_eval/gold.py ignores a list whose findings have changed since.",
+ "_rule": "strong = names the planted element (or an obviously equivalent label) AND describes its defect, in any wording. partial = describes the defect but on the neighbouring element, or without saying which element. Rule chosen in review on 2026-12-09.",
+ "sources": {
+  "a1": {
+   "s01": "tuned",
+   "s02": "tuned",
+   "s03": "tuned",
+   "s04": "tuned",
+   "s05": "tuned",
+   "s06": "tuned",
+   "s07": "tuned",
+   "s08": "tuned",
+   "s09": "tuned",
+   "s10": "tuned",
+   "s11": "tuned",
+   "s12": "tuned",
+   "s13": "tuned",
+   "s14": "tuned",
+   "s15": "tuned",
+   "s17": "tuned",
+   "s18": "tuned",
+   "s19": "tuned"
+  },
+  "b1": {
+   "s01": "tuned",
+   "s02": "tuned",
+   "s03": "tuned",
+   "s04": "tuned",
+   "s05": "tuned",
+   "s06": "tuned",
+   "s07": "tuned",
+   "s08": "tuned",
+   "s09": "tuned",
+   "s10": "tuned",
+   "s11": "tuned",
+   "s12": "tuned",
+   "s13": "tuned",
+   "s14": "tuned",
+   "s15": "tuned",
+   "s17": "tuned",
+   "s18": "tuned",
+   "s19": "tuned"
+  },
+  "a2": {
+   "s08": "heldout",
+   "s11": "heldout",
+   "s01": "blind",
+   "s02": "blind",
+   "s03": "blind",
+   "s04": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s15": "blind",
+   "s17": "blind",
+   "s18": "blind",
+   "s19": "blind"
+  },
+  "a5": {
+   "s15": "heldout",
+   "s19": "heldout",
+   "s01": "blind",
+   "s02": "blind",
+   "s03": "blind",
+   "s04": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s08": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s11": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s17": "blind",
+   "s18": "blind"
+  },
+  "b2": {
+   "s04": "heldout",
+   "s01": "blind",
+   "s02": "blind",
+   "s03": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s08": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s11": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s15": "blind",
+   "s17": "blind",
+   "s18": "blind",
+   "s19": "blind"
+  },
+  "b3": {
+   "s01": "heldout",
+   "s02": "blind",
+   "s03": "blind",
+   "s04": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s08": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s11": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s15": "blind",
+   "s17": "blind",
+   "s18": "blind",
+   "s19": "blind"
+  },
+  "b4": {
+   "s04": "heldout",
+   "s01": "blind",
+   "s02": "blind",
+   "s03": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s08": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s11": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s15": "blind",
+   "s17": "blind",
+   "s18": "blind",
+   "s19": "blind"
+  },
+  "b5": {
+   "s01": "heldout",
+   "s02": "blind",
+   "s03": "blind",
+   "s04": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s08": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s11": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s15": "blind",
+   "s17": "blind",
+   "s18": "blind",
+   "s19": "blind"
+  },
+  "a3": {
+   "s01": "blind",
+   "s02": "blind",
+   "s03": "blind",
+   "s04": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s08": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s11": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s15": "blind",
+   "s17": "blind",
+   "s18": "blind",
+   "s19": "blind"
+  },
+  "a4": {
+   "s01": "blind",
+   "s02": "blind",
+   "s03": "blind",
+   "s04": "blind",
+   "s05": "blind",
+   "s06": "blind",
+   "s07": "blind",
+   "s08": "blind",
+   "s09": "blind",
+   "s10": "blind",
+   "s11": "blind",
+   "s12": "blind",
+   "s13": "blind",
+   "s14": "blind",
+   "s15": "blind",
+   "s17": "blind",
+   "s18": "blind",
+   "s19": "blind"
+  }
+ },
+ "fingerprints": {
+  "a1": {
+   "s01": "3d80d2996671",
+   "s02": "22537e9c02d0",
+   "s03": "958fc760a4d4",
+   "s04": "4d6d8da97976",
+   "s05": "b7889d60bf1e",
+   "s06": "01af6f05bb38",
+   "s07": "86cdfb324322",
+   "s08": "81f9f12ecaf8",
+   "s09": "69802d665d45",
+   "s10": "1a54cd907e40",
+   "s11": "278736f54636",
+   "s12": "474d57996239",
+   "s13": "7c210c363a43",
+   "s14": "eb57caaaca16",
+   "s15": "324e8c07b8b6",
+   "s17": "5ea2c83550ef",
+   "s18": "37a4ec9d0965",
+   "s19": "6acbf05dceb6"
+  },
+  "b1": {
+   "s01": "288b5d352e52",
+   "s02": "ce4cfe020d35",
+   "s03": "4b4c68291adb",
+   "s04": "2c23ce91e1e7",
+   "s05": "a5eb4fe8ed9f",
+   "s06": "d03e8718cd7d",
+   "s07": "2fa29a4f9cb2",
+   "s08": "592d60094f09",
+   "s09": "14bdaef74957",
+   "s10": "ec9558083483",
+   "s11": "0ab96a0a883d",
+   "s12": "05cc36e9cba8",
+   "s13": "beb7629d62b1",
+   "s14": "63d35251f99f",
+   "s15": "a913f256e1e5",
+   "s17": "87edae8b46e0",
+   "s18": "10ff84d0dba4",
+   "s19": "55c607747b7c"
+  },
+  "a2": {
+   "s08": "5487cae15ee6",
+   "s11": "787a7639d4e5",
+   "s01": "9b4d3decdac8",
+   "s02": "3d2e7e6b669b",
+   "s03": "98d1e5dcb1d9",
+   "s04": "0ec066609421",
+   "s05": "7abc21335847",
+   "s06": "1886984f2414",
+   "s07": "4b2fe0369c52",
+   "s09": "048f43199909",
+   "s10": "637e0b1a0543",
+   "s12": "a329167c9c68",
+   "s13": "0011c0e91d4a",
+   "s14": "c57b226a11e8",
+   "s15": "5637bc5e88c4",
+   "s17": "ba7d8e69d2c5",
+   "s18": "58646c2703a1",
+   "s19": "4c798b883f74"
+  },
+  "a5": {
+   "s15": "7f47814cbb9e",
+   "s19": "495c9524a108",
+   "s01": "4f24b2123e66",
+   "s02": "6af8f5c21b02",
+   "s03": "97ce73b1eb36",
+   "s04": "acfeb45747b8",
+   "s05": "81d60f1bc174",
+   "s06": "2736f25cf57c",
+   "s07": "722782cc3ca2",
+   "s08": "c5e5c8ddc8dd",
+   "s09": "4c544ac18200",
+   "s10": "1c3e0b5d6ffc",
+   "s11": "9ce7d977df6b",
+   "s12": "e1e6954db64a",
+   "s13": "96b0de9d3db6",
+   "s14": "8e09125803e9",
+   "s17": "b1f7566a8855",
+   "s18": "f312195722f5"
+  },
+  "b2": {
+   "s04": "4f7e07ead876",
+   "s01": "3c38261eb540",
+   "s02": "e127e7416720",
+   "s03": "1891a101645b",
+   "s05": "1fc731a10655",
+   "s06": "dc9eeff95556",
+   "s07": "276db97e20ad",
+   "s08": "01daa5fba5ba",
+   "s09": "c04b120aa3ec",
+   "s10": "59863a910b8f",
+   "s11": "2c3da0112254",
+   "s12": "f6d8b68e3ef1",
+   "s13": "4d6e23933a9b",
+   "s14": "229ef787b5b6",
+   "s15": "c6beeca5f578",
+   "s17": "382c228558a3",
+   "s18": "58d52d38c3e6",
+   "s19": "8356dc21064e"
+  },
+  "b3": {
+   "s01": "3418be48c46d",
+   "s02": "e9b79c2325ae",
+   "s03": "77cbaa5967f8",
+   "s04": "fc4a97cc3c34",
+   "s05": "4d7743dd8755",
+   "s06": "ed8be1f80bb1",
+   "s07": "65e75e594064",
+   "s08": "29db3f8e9d30",
+   "s09": "3fd9d6bafb2d",
+   "s10": "920556d5a43f",
+   "s11": "14288baaefd5",
+   "s12": "6b2b7731b0ba",
+   "s13": "a3ebb8646eb5",
+   "s14": "57702d1f4211",
+   "s15": "b00eb3cf5393",
+   "s17": "488db40864de",
+   "s18": "ccdf27504987",
+   "s19": "ed674098eae7"
+  },
+  "b4": {
+   "s04": "45c0b38bc4bc",
+   "s01": "b32e484e3f9c",
+   "s02": "2618de5d1a49",
+   "s03": "d4e223f24261",
+   "s05": "9ea13a8672d0",
+   "s06": "2e7ff0403c84",
+   "s07": "c02f14be5f25",
+   "s08": "0532b0ea409a",
+   "s09": "67604a38a8a8",
+   "s10": "9e7b7dc638f9",
+   "s11": "d922f4ea2a73",
+   "s12": "e3cbac3a341c",
+   "s13": "f076967c069c",
+   "s14": "f7d3dcd992ec",
+   "s15": "24b682e64c48",
+   "s17": "d63bfbc511db",
+   "s18": "7d10d852a2bb",
+   "s19": "996506f1e13a"
+  },
+  "b5": {
+   "s01": "be2e7b1672df",
+   "s02": "ad3415064ec1",
+   "s03": "010bdfff7d1f",
+   "s04": "55ca55e6b7f6",
+   "s05": "69d4ac7b5361",
+   "s06": "49c3714642c7",
+   "s07": "df982ebd4d5e",
+   "s08": "2f470f988b48",
+   "s09": "50a47fcacc59",
+   "s10": "538c8aa5ccd5",
+   "s11": "6fad0d61a34a",
+   "s12": "69bf7d198850",
+   "s13": "133aa8c934c2",
+   "s14": "1ca3ee175dda",
+   "s15": "2ebe3c75699e",
+   "s17": "122a6c05d213",
+   "s18": "05c644423fb8",
+   "s19": "e85dc4aaf9cf"
+  },
+  "a3": {
+   "s01": "4bec5e3366f8",
+   "s02": "9c42ce9121fe",
+   "s03": "1613782b2882",
+   "s04": "9bfacae1ac85",
+   "s05": "5ab9bf6fc1c0",
+   "s06": "9176b5328425",
+   "s07": "382c436805ac",
+   "s08": "42c62e7823d2",
+   "s09": "a90034da439a",
+   "s10": "42489f3682af",
+   "s11": "00509a560941",
+   "s12": "eea227a4b834",
+   "s13": "0c85d0286b61",
+   "s14": "25cfbcad91e1",
+   "s15": "31970a1b53ef",
+   "s17": "ac144c905252",
+   "s18": "74ee35dc8665",
+   "s19": "84514cd980ed"
+  },
+  "a4": {
+   "s01": "4b1eba753549",
+   "s02": "ce8918d542aa",
+   "s03": "2761d2641fe1",
+   "s04": "7d28cec95484",
+   "s05": "ba0aa04e1b59",
+   "s06": "7ca0246320cb",
+   "s07": "b18d0e75b162",
+   "s08": "e50215b9707e",
+   "s09": "aad6b07d101a",
+   "s10": "30824fd06614",
+   "s11": "13c82175d1aa",
+   "s12": "6c0feb0f5397",
+   "s13": "1dfb7ecea700",
+   "s14": "a2ecfda4a708",
+   "s15": "1c1b334a8908",
+   "s17": "e8f5f92ec07c",
+   "s18": "019ff256a0f7",
+   "s19": "3ac6c9cefa0a"
+  }
+ },
+ "matches": {
+  "a1": {
+   "s01-p1": {},
+   "s01-p2": {
+    "a1-s01-2": "strong"
+   },
+   "s01-p3": {
+    "a1-s01-4": "strong"
+   },
+   "s02-p1": {
+    "a1-s02-4": "strong"
+   },
+   "s02-p2": {
+    "a1-s02-1": "strong"
+   },
+   "s02-p3": {
+    "a1-s02-2": "strong"
+   },
+   "s03-p1": {
+    "a1-s03-1": "strong"
+   },
+   "s03-p2": {
+    "a1-s03-2": "strong"
+   },
+   "s03-p3": {
+    "a1-s03-3": "strong"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "a1-s04-6": "strong"
+   },
+   "s04-p3": {
+    "a1-s04-2": "strong"
+   },
+   "s05-p1": {
+    "a1-s05-1": "strong"
+   },
+   "s05-p2": {
+    "a1-s05-2": "strong"
+   },
+   "s06-p1": {
+    "a1-s06-3": "strong"
+   },
+   "s06-p2": {},
+   "s06-p3": {
+    "a1-s06-2": "strong"
+   },
+   "s06-p4": {
+    "a1-s06-1": "strong"
+   },
+   "s07-p1": {
+    "a1-s07-1": "strong"
+   },
+   "s07-p2": {
+    "a1-s07-5": "strong"
+   },
+   "s08-p1": {
+    "a1-s08-2": "strong"
+   },
+   "s08-p2": {
+    "a1-s08-1": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "a1-s09-1": "strong"
+   },
+   "s09-p2": {
+    "a1-s09-2": "strong"
+   },
+   "s10-p1": {
+    "a1-s10-3": "strong"
+   },
+   "s10-p2": {
+    "a1-s10-1": "strong"
+   },
+   "s10-p3": {
+    "a1-s10-2": "strong"
+   },
+   "s11-p1": {
+    "a1-s11-3": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "a1-s11-1": "strong"
+   },
+   "s12-p1": {
+    "a1-s12-2": "strong"
+   },
+   "s12-p2": {
+    "a1-s12-1": "strong"
+   },
+   "s13-p1": {
+    "a1-s13-4": "strong"
+   },
+   "s13-p2": {},
+   "s13-p3": {
+    "a1-s13-1": "strong"
+   },
+   "s13-p4": {
+    "a1-s13-2": "strong"
+   },
+   "s14-p1": {
+    "a1-s14-1": "strong"
+   },
+   "s14-p2": {
+    "a1-s14-2": "strong"
+   },
+   "s14-p3": {
+    "a1-s14-5": "strong"
+   },
+   "s15-p1": {
+    "a1-s15-3": "partial"
+   },
+   "s15-p2": {
+    "a1-s15-2": "strong"
+   },
+   "s15-p3": {
+    "a1-s15-1": "strong"
+   },
+   "s17-p1": {
+    "a1-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "a1-s18-1": "strong"
+   },
+   "s18-p2": {
+    "a1-s18-3": "strong"
+   },
+   "s18-p3": {
+    "a1-s18-2": "strong"
+   },
+   "s19-p1": {
+    "a1-s19-2": "strong"
+   },
+   "s19-p2": {
+    "a1-s19-3": "strong"
+   },
+   "s19-p3": {
+    "a1-s19-1": "strong"
+   }
+  },
+  "b1": {
+   "s01-p1": {
+    "b1-s01-9": "strong"
+   },
+   "s01-p2": {
+    "b1-s01-3": "strong"
+   },
+   "s01-p3": {
+    "b1-s01-4": "strong"
+   },
+   "s02-p1": {
+    "b1-s02-3": "strong"
+   },
+   "s02-p2": {
+    "b1-s02-2": "strong"
+   },
+   "s02-p3": {
+    "b1-s02-1": "strong"
+   },
+   "s03-p1": {
+    "b1-s03-1": "strong"
+   },
+   "s03-p2": {
+    "b1-s03-2": "strong"
+   },
+   "s03-p3": {
+    "b1-s03-7": "strong"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "b1-s04-9": "strong"
+   },
+   "s04-p3": {
+    "b1-s04-4": "strong"
+   },
+   "s05-p1": {
+    "b1-s05-1": "strong"
+   },
+   "s05-p2": {
+    "b1-s05-2": "strong"
+   },
+   "s06-p1": {
+    "b1-s06-3": "strong"
+   },
+   "s06-p2": {
+    "b1-s06-3": "strong"
+   },
+   "s06-p3": {
+    "b1-s06-2": "strong"
+   },
+   "s06-p4": {
+    "b1-s06-1": "strong"
+   },
+   "s07-p1": {
+    "b1-s07-1": "strong"
+   },
+   "s07-p2": {
+    "b1-s07-3": "strong"
+   },
+   "s08-p1": {
+    "b1-s08-3": "strong"
+   },
+   "s08-p2": {
+    "b1-s08-2": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "b1-s09-1": "strong"
+   },
+   "s09-p2": {
+    "b1-s09-2": "strong"
+   },
+   "s10-p1": {
+    "b1-s10-5": "strong"
+   },
+   "s10-p2": {
+    "b1-s10-1": "strong"
+   },
+   "s10-p3": {
+    "b1-s10-2": "strong"
+   },
+   "s11-p1": {
+    "b1-s11-3": "strong"
+   },
+   "s11-p2": {
+    "b1-s11-8": "strong"
+   },
+   "s11-p3": {
+    "b1-s11-2": "strong"
+   },
+   "s12-p1": {
+    "b1-s12-1": "strong"
+   },
+   "s12-p2": {
+    "b1-s12-6": "strong"
+   },
+   "s13-p1": {
+    "b1-s13-4": "strong"
+   },
+   "s13-p2": {
+    "b1-s13-3": "partial"
+   },
+   "s13-p3": {
+    "b1-s13-2": "strong"
+   },
+   "s13-p4": {
+    "b1-s13-1": "strong"
+   },
+   "s14-p1": {
+    "b1-s14-1": "strong"
+   },
+   "s14-p2": {
+    "b1-s14-2": "strong"
+   },
+   "s14-p3": {
+    "b1-s14-7": "strong"
+   },
+   "s15-p1": {
+    "b1-s15-3": "partial"
+   },
+   "s15-p2": {
+    "b1-s15-2": "strong"
+   },
+   "s15-p3": {
+    "b1-s15-1": "strong"
+   },
+   "s17-p1": {
+    "b1-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "b1-s18-1": "strong"
+   },
+   "s18-p2": {
+    "b1-s18-3": "strong"
+   },
+   "s18-p3": {
+    "b1-s18-2": "strong"
+   },
+   "s19-p1": {
+    "b1-s19-2": "strong"
+   },
+   "s19-p2": {
+    "b1-s19-3": "strong"
+   },
+   "s19-p3": {
+    "b1-s19-1": "strong"
+   }
+  },
+  "a2": {
+   "s08-p1": {
+    "a2-s08-2": "strong"
+   },
+   "s08-p2": {
+    "a2-s08-1": "strong"
+   },
+   "s08-p3": {},
+   "s11-p1": {
+    "a2-s11-3": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "a2-s11-1": "strong"
+   },
+   "s01-p1": {},
+   "s01-p2": {
+    "a2-s01-2": "strong"
+   },
+   "s01-p3": {
+    "a2-s01-4": "strong"
+   },
+   "s02-p1": {
+    "a2-s02-3": "strong"
+   },
+   "s02-p2": {
+    "a2-s02-1": "strong"
+   },
+   "s02-p3": {
+    "a2-s02-2": "strong"
+   },
+   "s03-p1": {
+    "a2-s03-1": "strong"
+   },
+   "s03-p2": {
+    "a2-s03-2": "strong"
+   },
+   "s03-p3": {
+    "a2-s03-4": "strong"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "a2-s04-6": "strong"
+   },
+   "s04-p3": {
+    "a2-s04-2": "strong"
+   },
+   "s05-p1": {
+    "a2-s05-1": "strong"
+   },
+   "s05-p2": {
+    "a2-s05-2": "strong"
+   },
+   "s06-p1": {
+    "a2-s06-3": "strong"
+   },
+   "s06-p2": {},
+   "s06-p3": {
+    "a2-s06-2": "strong"
+   },
+   "s06-p4": {
+    "a2-s06-1": "strong"
+   },
+   "s07-p1": {
+    "a2-s07-1": "strong"
+   },
+   "s07-p2": {
+    "a2-s07-5": "strong"
+   },
+   "s09-p1": {
+    "a2-s09-1": "strong"
+   },
+   "s09-p2": {
+    "a2-s09-2": "strong"
+   },
+   "s10-p1": {
+    "a2-s10-3": "strong"
+   },
+   "s10-p2": {
+    "a2-s10-1": "strong"
+   },
+   "s10-p3": {
+    "a2-s10-2": "strong"
+   },
+   "s12-p1": {
+    "a2-s12-2": "strong"
+   },
+   "s12-p2": {
+    "a2-s12-1": "strong"
+   },
+   "s13-p1": {
+    "a2-s13-3": "strong",
+    "a2-s13-4": "strong"
+   },
+   "s13-p2": {},
+   "s13-p3": {
+    "a2-s13-1": "strong"
+   },
+   "s13-p4": {
+    "a2-s13-2": "strong"
+   },
+   "s14-p1": {
+    "a2-s14-1": "strong"
+   },
+   "s14-p2": {
+    "a2-s14-2": "strong"
+   },
+   "s14-p3": {
+    "a2-s14-4": "strong"
+   },
+   "s15-p1": {
+    "a2-s15-3": "partial"
+   },
+   "s15-p2": {
+    "a2-s15-2": "strong"
+   },
+   "s15-p3": {
+    "a2-s15-1": "strong"
+   },
+   "s17-p1": {
+    "a2-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "a2-s18-1": "strong"
+   },
+   "s18-p2": {
+    "a2-s18-3": "strong",
+    "a2-s18-5": "strong"
+   },
+   "s18-p3": {
+    "a2-s18-2": "strong"
+   },
+   "s19-p1": {
+    "a2-s19-2": "strong"
+   },
+   "s19-p2": {
+    "a2-s19-3": "strong"
+   },
+   "s19-p3": {
+    "a2-s19-1": "strong"
+   }
+  },
+  "a5": {
+   "s15-p1": {
+    "a5-s15-3": "partial"
+   },
+   "s15-p2": {
+    "a5-s15-2": "strong"
+   },
+   "s15-p3": {
+    "a5-s15-1": "strong"
+   },
+   "s19-p1": {
+    "a5-s19-2": "strong"
+   },
+   "s19-p2": {
+    "a5-s19-3": "strong"
+   },
+   "s19-p3": {
+    "a5-s19-1": "strong"
+   },
+   "s01-p1": {},
+   "s01-p2": {
+    "a5-s01-2": "strong"
+   },
+   "s01-p3": {
+    "a5-s01-4": "strong"
+   },
+   "s02-p1": {
+    "a5-s02-4": "strong"
+   },
+   "s02-p2": {
+    "a5-s02-1": "strong"
+   },
+   "s02-p3": {
+    "a5-s02-2": "strong"
+   },
+   "s03-p1": {
+    "a5-s03-1": "strong"
+   },
+   "s03-p2": {
+    "a5-s03-2": "strong"
+   },
+   "s03-p3": {
+    "a5-s03-3": "strong"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "a5-s04-6": "strong"
+   },
+   "s04-p3": {
+    "a5-s04-2": "strong"
+   },
+   "s05-p1": {
+    "a5-s05-1": "strong"
+   },
+   "s05-p2": {
+    "a5-s05-2": "strong"
+   },
+   "s06-p1": {
+    "a5-s06-3": "strong"
+   },
+   "s06-p2": {
+    "a5-s06-4": "strong"
+   },
+   "s06-p3": {
+    "a5-s06-1": "strong"
+   },
+   "s06-p4": {
+    "a5-s06-2": "strong"
+   },
+   "s07-p1": {
+    "a5-s07-1": "strong"
+   },
+   "s07-p2": {
+    "a5-s07-6": "strong"
+   },
+   "s08-p1": {
+    "a5-s08-2": "strong"
+   },
+   "s08-p2": {
+    "a5-s08-1": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "a5-s09-1": "strong"
+   },
+   "s09-p2": {
+    "a5-s09-2": "strong"
+   },
+   "s10-p1": {
+    "a5-s10-3": "strong"
+   },
+   "s10-p2": {
+    "a5-s10-1": "strong"
+   },
+   "s10-p3": {
+    "a5-s10-2": "strong"
+   },
+   "s11-p1": {
+    "a5-s11-3": "strong"
+   },
+   "s11-p2": {
+    "a5-s11-4": "strong"
+   },
+   "s11-p3": {
+    "a5-s11-1": "strong"
+   },
+   "s12-p1": {
+    "a5-s12-2": "strong"
+   },
+   "s12-p2": {
+    "a5-s12-1": "strong"
+   },
+   "s13-p1": {
+    "a5-s13-4": "strong"
+   },
+   "s13-p2": {},
+   "s13-p3": {
+    "a5-s13-1": "strong"
+   },
+   "s13-p4": {
+    "a5-s13-2": "strong"
+   },
+   "s14-p1": {
+    "a5-s14-1": "strong"
+   },
+   "s14-p2": {
+    "a5-s14-2": "strong"
+   },
+   "s14-p3": {
+    "a5-s14-5": "strong"
+   },
+   "s17-p1": {
+    "a5-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "a5-s18-1": "strong"
+   },
+   "s18-p2": {
+    "a5-s18-3": "strong"
+   },
+   "s18-p3": {
+    "a5-s18-2": "strong"
+   }
+  },
+  "b2": {
+   "s04-p1": {},
+   "s04-p2": {
+    "b2-s04-7": "strong"
+   },
+   "s04-p3": {
+    "b2-s04-5": "strong"
+   },
+   "s01-p1": {
+    "b2-s01-10": "strong"
+   },
+   "s01-p2": {
+    "b2-s01-3": "strong"
+   },
+   "s01-p3": {
+    "b2-s01-6": "strong"
+   },
+   "s02-p1": {
+    "b2-s02-4": "strong"
+   },
+   "s02-p2": {
+    "b2-s02-2": "strong"
+   },
+   "s02-p3": {
+    "b2-s02-1": "strong"
+   },
+   "s03-p1": {
+    "b2-s03-1": "strong"
+   },
+   "s03-p2": {
+    "b2-s03-2": "strong"
+   },
+   "s03-p3": {},
+   "s05-p1": {
+    "b2-s05-1": "strong"
+   },
+   "s05-p2": {
+    "b2-s05-2": "strong"
+   },
+   "s06-p1": {
+    "b2-s06-3": "strong"
+   },
+   "s06-p2": {},
+   "s06-p3": {
+    "b2-s06-2": "strong"
+   },
+   "s06-p4": {
+    "b2-s06-1": "strong"
+   },
+   "s07-p1": {
+    "b2-s07-1": "strong"
+   },
+   "s07-p2": {
+    "b2-s07-4": "strong"
+   },
+   "s08-p1": {
+    "b2-s08-4": "strong"
+   },
+   "s08-p2": {
+    "b2-s08-3": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "b2-s09-1": "strong"
+   },
+   "s09-p2": {
+    "b2-s09-2": "strong"
+   },
+   "s10-p1": {
+    "b2-s10-4": "strong"
+   },
+   "s10-p2": {
+    "b2-s10-1": "strong"
+   },
+   "s10-p3": {
+    "b2-s10-2": "strong"
+   },
+   "s11-p1": {
+    "b2-s11-4": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "b2-s11-1": "strong"
+   },
+   "s12-p1": {
+    "b2-s12-1": "strong"
+   },
+   "s12-p2": {
+    "b2-s12-6": "strong"
+   },
+   "s13-p1": {
+    "b2-s13-4": "strong"
+   },
+   "s13-p2": {
+    "b2-s13-5": "strong"
+   },
+   "s13-p3": {
+    "b2-s13-2": "strong"
+   },
+   "s13-p4": {
+    "b2-s13-1": "strong"
+   },
+   "s14-p1": {
+    "b2-s14-1": "strong"
+   },
+   "s14-p2": {
+    "b2-s14-2": "strong"
+   },
+   "s14-p3": {
+    "b2-s14-7": "strong"
+   },
+   "s15-p1": {
+    "b2-s15-3": "partial"
+   },
+   "s15-p2": {
+    "b2-s15-2": "strong"
+   },
+   "s15-p3": {
+    "b2-s15-1": "strong"
+   },
+   "s17-p1": {
+    "b2-s17-1": "strong"
+   },
+   "s17-p2": {
+    "b2-s17-10": "strong"
+   },
+   "s18-p1": {
+    "b2-s18-1": "strong"
+   },
+   "s18-p2": {
+    "b2-s18-3": "strong"
+   },
+   "s18-p3": {
+    "b2-s18-2": "strong"
+   },
+   "s19-p1": {
+    "b2-s19-2": "strong"
+   },
+   "s19-p2": {
+    "b2-s19-3": "strong"
+   },
+   "s19-p3": {
+    "b2-s19-1": "strong"
+   }
+  },
+  "b3": {
+   "s01-p1": {},
+   "s01-p2": {
+    "b3-s01-3": "strong"
+   },
+   "s01-p3": {
+    "b3-s01-5": "strong"
+   },
+   "s02-p1": {
+    "b3-s02-4": "strong"
+   },
+   "s02-p2": {
+    "b3-s02-2": "strong"
+   },
+   "s02-p3": {
+    "b3-s02-1": "strong"
+   },
+   "s03-p1": {
+    "b3-s03-1": "strong"
+   },
+   "s03-p2": {
+    "b3-s03-2": "strong"
+   },
+   "s03-p3": {
+    "b3-s03-3": "partial",
+    "b3-s03-8": "partial"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "b3-s04-10": "strong"
+   },
+   "s04-p3": {
+    "b3-s04-5": "strong"
+   },
+   "s05-p1": {
+    "b3-s05-1": "strong"
+   },
+   "s05-p2": {
+    "b3-s05-2": "strong"
+   },
+   "s06-p1": {
+    "b3-s06-3": "strong"
+   },
+   "s06-p2": {},
+   "s06-p3": {
+    "b3-s06-2": "strong"
+   },
+   "s06-p4": {
+    "b3-s06-1": "strong"
+   },
+   "s07-p1": {
+    "b3-s07-1": "strong"
+   },
+   "s07-p2": {
+    "b3-s07-4": "strong"
+   },
+   "s08-p1": {
+    "b3-s08-3": "strong"
+   },
+   "s08-p2": {
+    "b3-s08-2": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "b3-s09-1": "strong"
+   },
+   "s09-p2": {
+    "b3-s09-2": "strong"
+   },
+   "s10-p1": {
+    "b3-s10-5": "strong"
+   },
+   "s10-p2": {
+    "b3-s10-1": "strong"
+   },
+   "s10-p3": {
+    "b3-s10-2": "strong"
+   },
+   "s11-p1": {
+    "b3-s11-3": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "b3-s11-1": "strong"
+   },
+   "s12-p1": {
+    "b3-s12-1": "strong"
+   },
+   "s12-p2": {
+    "b3-s12-6": "strong"
+   },
+   "s13-p1": {
+    "b3-s13-4": "strong"
+   },
+   "s13-p2": {
+    "b3-s13-3": "partial"
+   },
+   "s13-p3": {
+    "b3-s13-2": "strong"
+   },
+   "s13-p4": {
+    "b3-s13-1": "strong"
+   },
+   "s14-p1": {
+    "b3-s14-1": "strong"
+   },
+   "s14-p2": {
+    "b3-s14-2": "strong"
+   },
+   "s14-p3": {
+    "b3-s14-7": "strong"
+   },
+   "s15-p1": {
+    "b3-s15-3": "partial"
+   },
+   "s15-p2": {
+    "b3-s15-2": "strong"
+   },
+   "s15-p3": {
+    "b3-s15-1": "strong"
+   },
+   "s17-p1": {
+    "b3-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "b3-s18-1": "strong"
+   },
+   "s18-p2": {
+    "b3-s18-3": "strong"
+   },
+   "s18-p3": {
+    "b3-s18-2": "strong"
+   },
+   "s19-p1": {
+    "b3-s19-2": "strong"
+   },
+   "s19-p2": {
+    "b3-s19-3": "strong"
+   },
+   "s19-p3": {
+    "b3-s19-1": "strong"
+   }
+  },
+  "b4": {
+   "s04-p1": {},
+   "s04-p2": {
+    "b4-s04-9": "strong"
+   },
+   "s04-p3": {
+    "b4-s04-4": "strong"
+   },
+   "s01-p1": {
+    "b4-s01-9": "strong"
+   },
+   "s01-p2": {
+    "b4-s01-3": "strong"
+   },
+   "s01-p3": {
+    "b4-s01-4": "strong"
+   },
+   "s02-p1": {
+    "b4-s02-4": "strong"
+   },
+   "s02-p2": {
+    "b4-s02-2": "strong"
+   },
+   "s02-p3": {
+    "b4-s02-1": "strong"
+   },
+   "s03-p1": {
+    "b4-s03-1": "strong"
+   },
+   "s03-p2": {
+    "b4-s03-2": "strong"
+   },
+   "s03-p3": {
+    "b4-s03-3": "partial",
+    "b4-s03-4": "strong"
+   },
+   "s05-p1": {
+    "b4-s05-1": "strong"
+   },
+   "s05-p2": {
+    "b4-s05-2": "strong"
+   },
+   "s06-p1": {
+    "b4-s06-3": "strong"
+   },
+   "s06-p2": {},
+   "s06-p3": {
+    "b4-s06-2": "strong"
+   },
+   "s06-p4": {
+    "b4-s06-1": "strong"
+   },
+   "s07-p1": {
+    "b4-s07-1": "strong"
+   },
+   "s07-p2": {
+    "b4-s07-5": "strong"
+   },
+   "s08-p1": {
+    "b4-s08-3": "strong"
+   },
+   "s08-p2": {
+    "b4-s08-2": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "b4-s09-1": "strong"
+   },
+   "s09-p2": {
+    "b4-s09-2": "strong"
+   },
+   "s10-p1": {
+    "b4-s10-4": "strong"
+   },
+   "s10-p2": {
+    "b4-s10-1": "strong"
+   },
+   "s10-p3": {
+    "b4-s10-2": "strong"
+   },
+   "s11-p1": {
+    "b4-s11-4": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "b4-s11-2": "strong"
+   },
+   "s12-p1": {
+    "b4-s12-1": "strong"
+   },
+   "s12-p2": {
+    "b4-s12-6": "strong"
+   },
+   "s13-p1": {
+    "b4-s13-4": "strong"
+   },
+   "s13-p2": {},
+   "s13-p3": {
+    "b4-s13-2": "strong"
+   },
+   "s13-p4": {
+    "b4-s13-1": "strong"
+   },
+   "s14-p1": {
+    "b4-s14-1": "strong"
+   },
+   "s14-p2": {
+    "b4-s14-2": "strong"
+   },
+   "s14-p3": {
+    "b4-s14-6": "strong"
+   },
+   "s15-p1": {
+    "b4-s15-3": "partial"
+   },
+   "s15-p2": {
+    "b4-s15-2": "strong"
+   },
+   "s15-p3": {
+    "b4-s15-1": "strong"
+   },
+   "s17-p1": {
+    "b4-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "b4-s18-1": "strong"
+   },
+   "s18-p2": {
+    "b4-s18-3": "strong",
+    "b4-s18-4": "strong"
+   },
+   "s18-p3": {
+    "b4-s18-2": "strong"
+   },
+   "s19-p1": {
+    "b4-s19-2": "strong"
+   },
+   "s19-p2": {
+    "b4-s19-3": "strong"
+   },
+   "s19-p3": {
+    "b4-s19-1": "strong"
+   }
+  },
+  "b5": {
+   "s01-p1": {},
+   "s01-p2": {
+    "b5-s01-3": "strong"
+   },
+   "s01-p3": {
+    "b5-s01-5": "strong"
+   },
+   "s02-p1": {
+    "b5-s02-4": "strong"
+   },
+   "s02-p2": {
+    "b5-s02-2": "strong"
+   },
+   "s02-p3": {
+    "b5-s02-1": "strong"
+   },
+   "s03-p1": {
+    "b5-s03-1": "strong"
+   },
+   "s03-p2": {
+    "b5-s03-2": "strong"
+   },
+   "s03-p3": {
+    "b5-s03-4": "partial",
+    "b5-s03-8": "partial"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "b5-s04-9": "strong"
+   },
+   "s04-p3": {
+    "b5-s04-5": "strong"
+   },
+   "s05-p1": {
+    "b5-s05-1": "strong"
+   },
+   "s05-p2": {
+    "b5-s05-2": "strong"
+   },
+   "s06-p1": {
+    "b5-s06-3": "strong"
+   },
+   "s06-p2": {
+    "b5-s06-6": "strong"
+   },
+   "s06-p3": {
+    "b5-s06-2": "strong"
+   },
+   "s06-p4": {
+    "b5-s06-1": "strong"
+   },
+   "s07-p1": {
+    "b5-s07-1": "strong"
+   },
+   "s07-p2": {
+    "b5-s07-3": "strong"
+   },
+   "s08-p1": {
+    "b5-s08-3": "strong"
+   },
+   "s08-p2": {
+    "b5-s08-2": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "b5-s09-1": "strong"
+   },
+   "s09-p2": {
+    "b5-s09-2": "strong"
+   },
+   "s10-p1": {
+    "b5-s10-3": "strong"
+   },
+   "s10-p2": {
+    "b5-s10-1": "strong"
+   },
+   "s10-p3": {
+    "b5-s10-2": "strong"
+   },
+   "s11-p1": {
+    "b5-s11-3": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "b5-s11-2": "strong"
+   },
+   "s12-p1": {
+    "b5-s12-1": "strong"
+   },
+   "s12-p2": {
+    "b5-s12-6": "strong"
+   },
+   "s13-p1": {
+    "b5-s13-4": "strong"
+   },
+   "s13-p2": {
+    "b5-s13-3": "partial"
+   },
+   "s13-p3": {
+    "b5-s13-2": "strong"
+   },
+   "s13-p4": {
+    "b5-s13-1": "strong"
+   },
+   "s14-p1": {
+    "b5-s14-1": "strong"
+   },
+   "s14-p2": {
+    "b5-s14-2": "strong"
+   },
+   "s14-p3": {
+    "b5-s14-6": "strong"
+   },
+   "s15-p1": {
+    "b5-s15-3": "partial"
+   },
+   "s15-p2": {
+    "b5-s15-2": "strong"
+   },
+   "s15-p3": {
+    "b5-s15-1": "strong"
+   },
+   "s17-p1": {
+    "b5-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "b5-s18-1": "strong"
+   },
+   "s18-p2": {
+    "b5-s18-3": "strong",
+    "b5-s18-4": "strong"
+   },
+   "s18-p3": {
+    "b5-s18-2": "strong"
+   },
+   "s19-p1": {
+    "b5-s19-2": "strong"
+   },
+   "s19-p2": {
+    "b5-s19-3": "strong"
+   },
+   "s19-p3": {
+    "b5-s19-1": "strong"
+   }
+  },
+  "a3": {
+   "s01-p1": {},
+   "s01-p2": {
+    "a3-s01-2": "strong"
+   },
+   "s01-p3": {
+    "a3-s01-3": "strong"
+   },
+   "s02-p1": {
+    "a3-s02-3": "strong"
+   },
+   "s02-p2": {
+    "a3-s02-1": "strong"
+   },
+   "s02-p3": {
+    "a3-s02-2": "strong"
+   },
+   "s03-p1": {
+    "a3-s03-1": "strong"
+   },
+   "s03-p2": {
+    "a3-s03-2": "strong"
+   },
+   "s03-p3": {
+    "a3-s03-5": "strong"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "a3-s04-5": "strong"
+   },
+   "s04-p3": {
+    "a3-s04-2": "strong"
+   },
+   "s05-p1": {
+    "a3-s05-1": "strong"
+   },
+   "s05-p2": {
+    "a3-s05-2": "strong"
+   },
+   "s06-p1": {
+    "a3-s06-3": "strong"
+   },
+   "s06-p2": {},
+   "s06-p3": {
+    "a3-s06-2": "strong"
+   },
+   "s06-p4": {
+    "a3-s06-1": "strong"
+   },
+   "s07-p1": {
+    "a3-s07-1": "strong"
+   },
+   "s07-p2": {
+    "a3-s07-5": "strong"
+   },
+   "s08-p1": {
+    "a3-s08-4": "strong"
+   },
+   "s08-p2": {
+    "a3-s08-1": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "a3-s09-1": "strong"
+   },
+   "s09-p2": {
+    "a3-s09-2": "strong"
+   },
+   "s10-p1": {
+    "a3-s10-3": "strong"
+   },
+   "s10-p2": {
+    "a3-s10-1": "strong"
+   },
+   "s10-p3": {
+    "a3-s10-2": "strong"
+   },
+   "s11-p1": {
+    "a3-s11-4": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "a3-s11-1": "strong"
+   },
+   "s12-p1": {
+    "a3-s12-2": "strong"
+   },
+   "s12-p2": {
+    "a3-s12-1": "strong"
+   },
+   "s13-p1": {
+    "a3-s13-4": "strong"
+   },
+   "s13-p2": {
+    "a3-s13-3": "strong"
+   },
+   "s13-p3": {
+    "a3-s13-1": "strong"
+   },
+   "s13-p4": {
+    "a3-s13-2": "strong"
+   },
+   "s14-p1": {
+    "a3-s14-1": "strong"
+   },
+   "s14-p2": {
+    "a3-s14-2": "strong"
+   },
+   "s14-p3": {
+    "a3-s14-5": "strong"
+   },
+   "s15-p1": {
+    "a3-s15-3": "partial"
+   },
+   "s15-p2": {
+    "a3-s15-2": "strong"
+   },
+   "s15-p3": {
+    "a3-s15-1": "strong"
+   },
+   "s17-p1": {
+    "a3-s17-1": "strong"
+   },
+   "s17-p2": {},
+   "s18-p1": {
+    "a3-s18-1": "strong"
+   },
+   "s18-p2": {
+    "a3-s18-3": "strong"
+   },
+   "s18-p3": {
+    "a3-s18-2": "strong"
+   },
+   "s19-p1": {
+    "a3-s19-2": "strong"
+   },
+   "s19-p2": {
+    "a3-s19-3": "strong"
+   },
+   "s19-p3": {
+    "a3-s19-1": "strong"
+   }
+  },
+  "a4": {
+   "s01-p1": {},
+   "s01-p2": {
+    "a4-s01-2": "strong"
+   },
+   "s01-p3": {
+    "a4-s01-4": "strong"
+   },
+   "s02-p1": {
+    "a4-s02-3": "strong"
+   },
+   "s02-p2": {
+    "a4-s02-1": "strong"
+   },
+   "s02-p3": {
+    "a4-s02-2": "strong"
+   },
+   "s03-p1": {
+    "a4-s03-1": "strong"
+   },
+   "s03-p2": {
+    "a4-s03-2": "strong"
+   },
+   "s03-p3": {
+    "a4-s03-4": "strong"
+   },
+   "s04-p1": {},
+   "s04-p2": {
+    "a4-s04-6": "strong"
+   },
+   "s04-p3": {
+    "a4-s04-2": "strong"
+   },
+   "s05-p1": {
+    "a4-s05-1": "strong"
+   },
+   "s05-p2": {
+    "a4-s05-2": "strong"
+   },
+   "s06-p1": {
+    "a4-s06-3": "strong"
+   },
+   "s06-p2": {},
+   "s06-p3": {
+    "a4-s06-1": "strong"
+   },
+   "s06-p4": {
+    "a4-s06-2": "strong"
+   },
+   "s07-p1": {
+    "a4-s07-1": "strong"
+   },
+   "s07-p2": {
+    "a4-s07-6": "strong"
+   },
+   "s08-p1": {
+    "a4-s08-2": "strong"
+   },
+   "s08-p2": {
+    "a4-s08-1": "strong"
+   },
+   "s08-p3": {},
+   "s09-p1": {
+    "a4-s09-1": "strong"
+   },
+   "s09-p2": {
+    "a4-s09-2": "strong"
+   },
+   "s10-p1": {
+    "a4-s10-3": "strong"
+   },
+   "s10-p2": {
+    "a4-s10-1": "strong"
+   },
+   "s10-p3": {
+    "a4-s10-2": "strong"
+   },
+   "s11-p1": {
+    "a4-s11-3": "strong"
+   },
+   "s11-p2": {},
+   "s11-p3": {
+    "a4-s11-1": "strong"
+   },
+   "s12-p1": {
+    "a4-s12-2": "strong"
+   },
+   "s12-p2": {
+    "a4-s12-1": "strong"
+   },
+   "s13-p1": {
+    "a4-s13-4": "strong"
+   },
+   "s13-p2": {
+    "a4-s13-5": "strong"
+   },
+   "s13-p3": {
+    "a4-s13-1": "strong"
+   },
+   "s13-p4": {
+    "a4-s13-2": "strong"
+   },
+   "s14-p1": {
+    "a4-s14-1": "strong"
+   },
+   "s14-p2": {
+    "a4-s14-2": "strong"
+   },
+   "s14-p3": {
+    "a4-s14-5": "strong"
+   },
+   "s15-p1": {
+    "a4-s15-3": "partial"
+   },
+   "s15-p2": {
+    "a4-s15-2": "strong"
+   },
+   "s15-p3": {
+    "a4-s15-1": "strong"
+   },
+   "s17-p1": {
+    "a4-s17-1": "strong"
+   },
+   "s17-p2": {
+    "a4-s17-6": "strong"
+   },
+   "s18-p1": {
+    "a4-s18-1": "strong"
+   },
+   "s18-p2": {
+    "a4-s18-3": "strong",
+    "a4-s18-5": "strong"
+   },
+   "s18-p3": {
+    "a4-s18-2": "strong"
+   },
+   "s19-p1": {
+    "a4-s19-2": "strong"
+   },
+   "s19-p2": {
+    "a4-s19-3": "strong"
+   },
+   "s19-p3": {
+    "a4-s19-1": "strong"
+   }
+  }
+ },
+ "adjudicated": [
+  {
+   "list": "a2",
+   "screen": "s13",
+   "issue": "s13-p1",
+   "finding": "a2-s13-3",
+   "before": "none",
+   "after": "strong",
+   "why": "Missed when labelling blind: the finding says Contact sales is taller. The other 33 disagreements with the matcher on independent lists (both prompts) were re-read and kept as labelled."
+  }
+ ],
+ "notes": {
+  "a1-s01-5": "s01-p3 none: about the table rows next to the heading, not the heading.",
+  "a1-s03-3": "s03-p3 strong: mixed finding (placeholder-looking text) that explicitly says the gap detaches the field from its label.",
+  "a1-s04-6": "s04-p2 strong; the designer rejected it, but it describes the planted issue and the screenshot confirms it.",
+  "a1-s08-4": "s08-p3 none: says 'Skip for now' is too much like the primary; the planted issue is that it is a differently shaped pill.",
+  "a1-s09-2": "s09-p2 strong: names Time zone and its 26px displacement; Time zone and Language share a row, so 'sits lower than Language' and 'extra gap above Time zone' are the same pixels. The designer rejected this finding.",
+  "a1-s11-3": "s11-p1 strong; the designer rejected it, but it describes the planted issue.",
+  "a1-s13-3": "s13-p2 none: complains about card heights and button positions, not that a card sits lower.",
+  "a1-s15-3": "s15-p1 partial: describes the extra band of space but blames the dashboard-app row directly above api-gateway.",
+  "a1-s15-5": "s15-p3 none: about the activity list, which mentions the failed build, not the Failed badge.",
+  "a1-s18-3": "s18-p2 strong: the tomatoes stepper buttons are ~42 image px (= 21 CSS px) wide; framed as inconsistency, but it is the undersized minus button.",
+  "a2-s08-4": "s08-p3 none: says 'Skip for now' is nearly as heavy as the primary; the planted issue is its different shape.",
+  "a2-s11-4": "s11-p2 none: about card structure and padding, not corners.",
+  "a2-s13-3": "s13-p1 strong, ADJUDICATED: missed when labelling blind; it says \"Contact sales at 421 and taller\". Added after comparing with the matcher.",
+  "a2-s18-5": "s18-p2 strong, alongside a2-s18-3: two findings about the same small minus button.",
+  "a3-s13-3": "s13-p2 strong: says the Pro card has a different top offset.",
+  "a4-s07-6": "s07-p2 strong: \"the icon is small\" is the small close button in other words.",
+  "a4-s17-6": "s17-p2 strong: the element lists two things, but the problem text is exactly the weak \"Fresh this week\" heading.",
+  "a5-s11-4": "s11-p2 strong: \"the left card's border/radius looks different\"; the left card is the Pro plan card.",
+  "a5-s15-3": "s15-p1 partial: blames the dashboard-app row above api-gateway.",
+  "b1-s01-9": "s01-p1 strong even though it is ranked 9th and called hygiene; rank and severity are measured separately.",
+  "b1-s03-7": "s03-p3 strong: a heading-consistency finding that also says 'Notes to client' has a larger gap beneath it, which is the detached label.",
+  "b1-s06-3": "One finding that addresses two issues: Wildlife & safari offset (s06-p1) and Road trips square corners (s06-p2).",
+  "b1-s08-4": "s08-p3 none: same as a1-s08-4.",
+  "b1-s09-2": "s09-p2 strong: same as a1-s09-2 (says the email helper text pushes the column down).",
+  "b1-s11-3": "s11-p1 strong only; it mentions the Pro plan card but not its corners, so it is not s11-p2.",
+  "b1-s13-3": "s13-p2 partial: says the cards differ in top offset but never says it is the Pro card.",
+  "b1-s15-3": "s15-p1 partial: same as a1-s15-3.",
+  "b1-s18-3": "s18-p2 strong: same as a1-s18-3.",
+  "b3-s03-3": "s03-p3 partial: says the Notes textarea has \"no label tie\", the defect seen from the field rather than the label.",
+  "b3-s03-8": "s03-p3 partial: gaps beneath the card headings differ, without saying it is the Notes label.",
+  "b3-s13-3": "s13-p2 partial: card tops differ, Pro card not named (same call as b1-s13-3).",
+  "b4-s03-3": "s03-p3 partial: same as b3-s03-3. b4-s03-4 is the strong link (heading with a large gap above the field).",
+  "b4-s07-5": "s07-p2 strong: \"the glyph is small\" on the close X.",
+  "b5-s01-4": "s01-p3 none: about the table rows, not the heading.",
+  "b5-s03-4": "s03-p3 partial: same as b3-s03-3.",
+  "b5-s03-8": "s03-p3 partial: same as b3-s03-8.",
+  "b5-s13-3": "s13-p2 partial: same as b3-s13-3."
+ }
+}

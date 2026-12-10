@@ -1,0 +1,7 @@
+finding_id,conflict,planted_issues,known_rejections,designer_verdict,designer_note,element,problem
+a1-s01-6,designer_confirmed_known_rejection,,kr-12,confirmed,,Large empty area below the cards,"The content ends at about 535px, leaving the bottom 40% of the screen empty."
+a1-s04-6,designer_rejected_planted,s04-p2,,rejected,Not an issue on this screen.,Invite a teammate card,"The card has square corners and a different border treatment, while the Members and Pending cards have rounded corners."
+a1-s09-2,designer_rejected_planted,s09-p2,,rejected,Not an issue on this screen.,Time zone and Language row (selects),"The Time zone label and select sit about 26px lower than the Language label and select, so the two fields in the row are misaligned."
+a1-s11-3,designer_rejected_planted,s11-p1,,rejected,Not an issue on this screen.,Pro plan and Payment method cards,"The card titles differ: ""Pro plan"" is bold at about 17px, while ""Payment method"" is regular weight and smaller. The cards also differ in internal structure and padding."
+a1-s17-5,designer_confirmed_known_rejection,,kr-06;kr-09,confirmed,,"Inactive bottom nav labels (""Search"", ""Saved"", ""Cart"") and carousel dots","Inactive tabs are light grey and small, and the pagination dots are very pale."
+b4-s15-3,planted_and_known_rejection,s15-p1,kr-12,,,dashboard-app row (extra blank space),"This row is about 94px tall with an empty band beneath the text, while other rows are about 68px."

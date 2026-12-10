@@ -86,6 +86,34 @@ class Scope(unittest.TestCase):
         self.assertEqual(rules_for("b1-s12-4"), {"kr-08"})            # collaborator avatars
 
 
+class Classification(unittest.TestCase):
+    """Precedence and the label-conflict audit (critique_eval/classify.py)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from critique_eval.classify import classify_all, reject_rate
+        from critique_eval.match import Matcher
+        matcher = Matcher(os.path.join(ROOT, "config", "kinds.json"))
+        cls.scored = classify_all(list(RUNS.values()), LABELS, matcher, RULES)
+        cls.by_id = {s.finding.finding_id: s for rows in cls.scored.values() for s in rows}
+        cls.rate = reject_rate(cls.scored)
+
+    def test_planted_wins_over_known_rejection(self):
+        s = self.by_id["b4-s15-3"]
+        self.assertEqual((s.label, s.conflicts), ("planted", ["planted_and_known_rejection"]))
+
+    def test_conflicts_in_the_reviewed_run(self):
+        got = {fid: s.conflicts for fid, s in self.by_id.items() if s.conflicts and s.review}
+        self.assertEqual(got, {
+            "a1-s04-6": ["designer_rejected_planted"], "a1-s09-2": ["designer_rejected_planted"],
+            "a1-s11-3": ["designer_rejected_planted"],
+            "a1-s01-6": ["designer_confirmed_known_rejection"],
+            "a1-s17-5": ["designer_confirmed_known_rejection"]})
+
+    def test_reject_rate_uses_only_findings_outside_planted_and_rules(self):
+        self.assertEqual((self.rate.rejected, self.rate.reviewed), (20, 60))
+
+
 class Config(unittest.TestCase):
     def test_rejection_without_rule_is_reported(self):
         dq = DataQuality()

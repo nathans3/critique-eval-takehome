@@ -1,0 +1,52 @@
+issue_id,severity,kind,element,a_runs,a_strict,a_lenient,a_ranks,a_priorities,b_runs,b_strict,b_lenient,b_ranks,b_priorities
+s01-p1,P0,competing_primary,"the ""Export"" button",5,0,0,,,5,3,3,9;10;9,hygiene;hygiene;hygiene
+s01-p2,hygiene,misaligned,"the ""Outstanding"" KPI card",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,3;3;3;3;3,P1;P1;P1;P1;P1
+s01-p3,P1,weak_hierarchy,"the ""Recent transactions"" heading",5,5,5,4;4;3;4;4,P1;P1;P1;P1;P1,5,5,5,4;6;5;4;5,P1;P1;P1;P1;P1
+s02-p1,hygiene,inconsistent_button,"the ""Filter"" button",5,5,5,4;3;3;3;4,hygiene;P1;P1;P1;hygiene,5,5,5,3;4;4;4;4,P1;P1;P1;P1;P1
+s02-p2,P1,truncated_label,"the ""Partially paid"" tab",5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s02-p3,P1,low_contrast,"the ""Due"" column",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1
+s03-p1,P0,low_contrast,"the ""Send invoice"" button",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s03-p2,hygiene,spacing_rhythm,"the ""Website design (8 pages)"" line item",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s03-p3,P1,detached_label,"the ""Notes to client"" label",5,5,5,3;4;5;4;3,P1;P1;hygiene;P1;P1,5,3,3,7;4;8,hygiene;P1;hygiene
+s04-p1,hygiene,spacing_rhythm,"the ""Sofia Alvarez"" member row",5,0,0,,,5,0,0,,
+s04-p2,hygiene,inconsistent_radius,"the ""Invite a teammate"" card",5,5,5,6;6;5;6;6,hygiene;hygiene;hygiene;hygiene;hygiene,5,5,5,9;7;10;9;9,hygiene;hygiene;hygiene;hygiene;hygiene
+s04-p3,P1,weak_hierarchy,"the ""Pending invitations"" heading",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,4;5;5;4;5,P1;P1;P1;P1;P1
+s05-p1,P0,competing_primary,"the ""Continue with Google"" button",5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s05-p2,P1,detached_label,"the ""Password"" label",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s06-p1,hygiene,misaligned,"the ""Wildlife & safari"" card",5,5,5,3;3;3;3;3,P1;P1;P1;P1;P1,5,5,5,3;3;3;3;3,P1;P1;P1;P1;P1
+s06-p2,hygiene,inconsistent_radius,"the ""Road trips"" card",5,1,1,4,P1,5,2,2,3;6,P1;hygiene
+s06-p3,P1,low_contrast,"the ""Pick at least 3…"" helper text",5,5,5,2;2;2;1;1,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s06-p4,P1,truncated_label,"the ""Food & wine tours"" card title",5,5,5,1;1;1;2;2,P0;P0;P0;P1;P1,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s07-p1,P0,low_contrast,"the ""Get started"" button",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s07-p2,P1,tiny_tap_target,the close (×) button,5,5,5,5;5;5;6;6,P1;hygiene;P1;hygiene;hygiene,5,5,5,3;4;4;5;3,P1;P1;P1;P1;P1
+s08-p1,P1,weak_hierarchy,"the ""Set up your profile"" title",5,5,5,2;2;4;2;2,P1;P1;P1;P1;P1,5,5,5,3;4;3;3;3,P1;P1;P1;P1;P1
+s08-p2,P1,detached_label,"the ""Home city"" label",5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1,5,5,5,2;3;2;2;2,P1;P1;P1;P1;P1
+s08-p3,hygiene,inconsistent_button,"the ""Skip for now"" button",5,0,0,,,5,0,0,,
+s09-p1,P1,truncated_label,"the ""Email address"" label",5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1,5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1
+s09-p2,hygiene,spacing_rhythm,"the ""Time zone"" field",5,4,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,4,4,2;2;2;2,P1;P1;P1;P1
+s10-p1,P1,low_contrast,"the ""Choose what Quill tells you about…"" description",5,5,5,3;3;3;3;3,P1;P1;P1;P1;P1,5,5,5,5;4;5;4;3,P1;P1;P1;P1;P1
+s10-p2,hygiene,misaligned,"the ""A document is shared with you"" row",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s10-p3,P0,competing_primary,"the ""Reset to defaults"" button",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s11-p1,P1,weak_hierarchy,"the ""Payment method"" heading",5,5,5,3;3;4;3;3,P1;P1;hygiene;P1;P1,5,5,5,3;4;3;4;3,P1;P1;P1;P1;P1
+s11-p2,hygiene,inconsistent_radius,"the ""Pro plan"" card",5,1,1,4,hygiene,5,1,1,8,hygiene
+s11-p3,hygiene,inconsistent_button,"the ""Update card"" button",5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1,5,5,5,2;1;1;2;2,P1;P1;P1;P1;P1
+s12-p1,P0,low_contrast,"the ""Publish"" button",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1
+s12-p2,hygiene,misaligned,"the ""Interview notes — Maya"" sidebar item",5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1,5,5,5,6;6;6;6;6,P1;P1;P1;P1;P1
+s13-p1,hygiene,inconsistent_button,"the ""Contact sales"" button",5,5,5,4;3;4;3;4,P1;P1;P1;P1;P1,5,5,5,4;3;4;4;4,P1;P1;P1;P1;P1
+s13-p2,hygiene,misaligned,"the ""Pro"" plan card",5,2,2,3;5,P1;P1,5,3,3,3;3;3,P1;P1;P1
+s13-p3,P1,weak_hierarchy,"the Pro price ""$20""",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s13-p4,P1,truncated_label,"the ""Unlimited preview deployments"" feature",5,5,5,2;2;2;2;2,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s14-p1,P0,low_contrast,"the hero subtitle ""Stackhouse builds, previews and deploys…""",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s14-p2,P0,competing_primary,"the ""Read the docs"" button",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s14-p3,hygiene,inconsistent_radius,"the ""Edge everywhere"" feature card",5,5,5,5;4;5;5;5,hygiene;P1;hygiene;hygiene;hygiene,5,5,5,7;7;7;6;6,hygiene;hygiene;hygiene;hygiene;hygiene
+s15-p1,hygiene,spacing_rhythm,"the ""api-gateway"" project row",5,0,5,3;3;3;3;3,P1;P1;P1;P1;P1,5,0,5,3;3;3;3;3,P1;P1;P1;P1;P1
+s15-p2,P1,truncated_label,"the ""marketing-site-v2"" project name",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s15-p3,P1,low_contrast,"the ""Failed"" status badge",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s17-p1,P1,tiny_tap_target,"the ""+"" add button on ""Heirloom tomatoes""",5,3,3,1;1;1,P1;P1;P1,5,5,5,1;1;1;1;1,P1;P1;P1;P1;P1
+s17-p2,P1,weak_hierarchy,"the ""Fresh this week"" heading",5,1,1,6,hygiene,5,1,1,10,hygiene
+s18-p1,P0,competing_primary,"the ""Continue shopping"" button",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0
+s18-p2,P1,tiny_tap_target,"the ""−"" quantity button on ""Heirloom tomatoes""",5,4,4,3;3;3;3,P1;P1;P1;P1,5,5,5,3;3;3;3;3,P1;P1;P1;P1;P1
+s18-p3,hygiene,inconsistent_radius,"the ""Sourdough loaf"" cart item",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s19-p1,P1,detached_label,"the ""Postcode"" label",5,5,5,2;2;2;2;2,P1;P1;P1;P1;P1,5,4,5,2;2;2;2;2,P1;P1;P1;P1;P1
+s19-p2,P1,low_contrast,"the delivery fee note ""Delivery fee is charged…""",5,5,5,3;3;3;3;3,P1;P1;P1;P1;P1,5,5,5,3;3;3;3;3,P1;P1;P1;P1;P1
+s19-p3,P1,truncated_label,"the ""Tomorrow morning (8–10am)"" slot",5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0,5,5,5,1;1;1;1;1,P0;P0;P0;P0;P0

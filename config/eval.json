@@ -1,0 +1,14 @@
+{
+  "_doc": "How prompts are compared. 'budget': findings per list for the equal-budget scope; 'auto' = the smaller of the two prompts' caps (from 'at most N' in prompts/prompt_<name>.md). 'criteria' are the numbers the verdict is based on: each is better/worse only if its 95% bootstrap interval for candidate - baseline excludes zero. Other metrics are reported but do not vote.",
+  "severity_weights": {"P0": 3, "P1": 2, "hygiene": 1},
+  "budget": "auto",
+  "bootstrap": {"iterations": 10000, "seed": 0, "ci": 0.95},
+  "criteria": [
+    {"metric": "sev_recall_strict", "scope": "all", "higher_is_better": true,  "label": "Planted problems found, severity-weighted (all findings)"},
+    {"metric": "sev_recall_strict", "scope": "budget", "higher_is_better": true,  "label": "Planted problems found, severity-weighted (first k findings)"},
+    {"metric": "p0_top3", "scope": "all", "higher_is_better": true,  "label": "P0 problems found in the top 3"},
+    {"metric": "kr_hits", "scope": "all", "higher_is_better": false, "label": "Known-rejection findings per run"},
+    {"metric": "est_rejected", "scope": "all", "higher_is_better": false, "label": "Findings the designer would likely reject, per run (estimated)"},
+    {"metric": "clean_findings", "scope": "all", "higher_is_better": false, "label": "Findings on screens with no planted problem, per run"}
+  ]
+}

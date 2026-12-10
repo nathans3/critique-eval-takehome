@@ -1,0 +1,97 @@
+{
+  "screen": "s02",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s02-1",
+      "priority": "P1",
+      "element": "The \"Partiall...\" tab in the status tab row",
+      "bbox": [
+        546,
+        115,
+        60,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The tab label is truncated with an ellipsis even though there is plenty of horizontal room, and the gap after it is uneven.",
+      "fix": "Show the full label \"Partially paid\" (matching the status badge) and space the tabs evenly.",
+      "why": "A truncated filter name is ambiguous and inconsistent with the table's status wording."
+    },
+    {
+      "finding_id": "a3-s02-2",
+      "priority": "P1",
+      "element": "The \"Due\" column dates (e.g. \"Dec 02, 2026\")",
+      "bbox": [
+        867,
+        274,
+        100,
+        345
+      ],
+      "category": "contrast",
+      "problem": "The due dates are in light grey that is much fainter than the issued dates, so a key field for tracking payments is hard to read.",
+      "fix": "Use the same body text colour as the Issued column, and reserve emphasis or colour for overdue dates.",
+      "why": "Due dates are what users scan to chase payments, and low contrast makes them easy to miss."
+    },
+    {
+      "finding_id": "a3-s02-3",
+      "priority": "P1",
+      "element": "The \"Filter\" button",
+      "bbox": [
+        1161,
+        163,
+        102,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The Filter button is a taller pill with a fully rounded shape, while the adjacent \"Export CSV\" button is shorter with small corner radii.",
+      "fix": "Give both buttons the same height and corner radius.",
+      "why": "Mismatched sibling controls look unintentional and weaken the toolbar's coherence."
+    },
+    {
+      "finding_id": "a3-s02-4",
+      "priority": "P1",
+      "element": "The \"Amount\" and \"Status\" columns",
+      "bbox": [
+        1100,
+        231,
+        290,
+        390
+      ],
+      "category": "spacing",
+      "problem": "The right-aligned amounts sit directly against the left-aligned status badges with only about 28px between them, and the status column leaves a large empty area to its right.",
+      "fix": "Add more padding between Amount and Status, or rebalance the column widths so the table fills evenly.",
+      "why": "Cramped adjacent columns make rows harder to scan and the table looks unbalanced."
+    },
+    {
+      "finding_id": "a3-s02-5",
+      "priority": "hygiene",
+      "element": "The status badges (\"Paid\", \"Pending\", \"Overdue\", \"Partially paid\", \"Draft\")",
+      "bbox": [
+        1216,
+        272,
+        97,
+        346
+      ],
+      "category": "sizing",
+      "problem": "The badge text is very small (about 11px) and the Paid badge's green text on a pale green fill has low contrast.",
+      "fix": "Increase badge text to 12–13px and darken the text colours for sufficient contrast.",
+      "why": "Status is the main piece of information on each row and should be readable at a glance."
+    },
+    {
+      "finding_id": "a3-s02-6",
+      "priority": "hygiene",
+      "element": "The empty area below the invoices table and the header subtitle \"132 invoices · $73,410 billed this quarter\"",
+      "bbox": [
+        268,
+        640,
+        1136,
+        260
+      ],
+      "category": "clarity",
+      "problem": "The table shows only 8 of 132 invoices with no pagination or row count, so users can't tell how to reach the rest.",
+      "fix": "Add a pagination footer with a range and page controls below the table.",
+      "why": "Without pagination the list looks complete when it isn't, and the rest of the invoices are unreachable."
+    }
+  ]
+}

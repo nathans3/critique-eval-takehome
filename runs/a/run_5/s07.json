@@ -1,0 +1,97 @@
+{
+  "screen": "s07",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light periwinkle-blue label on the dark green button has low contrast and clashes with the green palette.",
+      "fix": "Set the label to white (or a very light tint) on the dark green fill.",
+      "why": "The primary call to action must be instantly legible, and right now it reads as disabled."
+    },
+    {
+      "finding_id": "a5-s07-2",
+      "priority": "P1",
+      "element": "Hero gradient card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The large card is an empty gradient with no imagery, so it communicates nothing about the product or about Lisbon.",
+      "fix": "Put a real Lisbon photo or illustration in the card, with a scrim behind the caption.",
+      "why": "The hero takes up about a third of the screen and should sell the value of the app."
+    },
+    {
+      "finding_id": "a5-s07-3",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "sizing",
+      "problem": "The secondary action is plain gray text with no button affordance and a small touch target, tucked close under the primary button.",
+      "fix": "Make it a text button with a clearer color, a 44pt minimum height, and more space from the primary button.",
+      "why": "Returning users need to find and tap it reliably."
+    },
+    {
+      "finding_id": "a5-s07-4",
+      "priority": "P1",
+      "element": "Page indicator dots",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The inactive dots are very pale gray and tiny, and the indicator floats in a large empty gap above the CTA.",
+      "fix": "Darken the inactive dots, enlarge them slightly, and place the indicator closer to the content or centered above the button.",
+      "why": "Users should notice that more onboarding steps follow."
+    },
+    {
+      "finding_id": "a5-s07-5",
+      "priority": "P1",
+      "element": "\"Lisbon · 4 days\" caption on the card",
+      "bbox": [
+        88,
+        794,
+        282,
+        46
+      ],
+      "category": "contrast",
+      "problem": "White text sits on the light mint corner of the gradient, which weakens contrast.",
+      "fix": "Add a dark gradient overlay behind the caption or move the caption to a darker area.",
+      "why": "Captions must stay readable at any point on the gradient."
+    },
+    {
+      "finding_id": "a5-s07-6",
+      "priority": "hygiene",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon is thin and small, with a touch target under 44pt, and it is separated from the content by a large empty band.",
+      "fix": "Enlarge the hit area to 44×44 and tighten the vertical spacing between the top bar and the card.",
+      "why": "It improves tap accuracy and the vertical rhythm."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "screen": "s11",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s11-1",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" button",
+      "bbox": [
+        420,
+        272,
+        160,
+        32
+      ],
+      "category": "clarity",
+      "problem": "A destructive action is shown as plain gray text with no button affordance or warning cue, so it is easy to miss and is not visibly marked as destructive.",
+      "fix": "Style it as a clearly labelled text link or outline button, using a danger color if appropriate, and confirm the action in a dialog.",
+      "why": "Users need to find the action when they want it and understand its consequences before they click."
+    },
+    {
+      "finding_id": "b4-s11-2",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "It is a pill-shaped, taller button, while \"Change plan\" is a small rounded-rectangle button, so the two cards use different button styles.",
+      "fix": "Use one button component with the same radius, height and weight for all secondary actions.",
+      "why": "Inconsistent controls make the interface look unpolished and weaken the sense that actions are related."
+    },
+    {
+      "finding_id": "b4-s11-3",
+      "priority": "P1",
+      "element": "Billing history \"Download\" links",
+      "bbox": [
+        1090,
+        451,
+        75,
+        110
+      ],
+      "category": "clarity",
+      "problem": "Every row has the same bare \"Download\" link with no indication of the file type, such as PDF or invoice, and no icon.",
+      "fix": "Label it \"Download invoice (PDF)\" or add a download icon and file type, and give each link an accessible name that includes the date.",
+      "why": "Identical labels give first-time users no clue what they will get, and screen readers cannot tell the rows apart."
+    },
+    {
+      "finding_id": "b4-s11-4",
+      "priority": "P1",
+      "element": "Payment method card title and card icon",
+      "bbox": [
+        753,
+        156,
+        40,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The \"Payment method\" title is lighter and smaller than the \"Pro plan\" title in the neighboring card, so the two sibling cards have mismatched headings.",
+      "fix": "Give \"Payment method\" the same weight and size as \"Pro plan\".",
+      "why": "Matching headings on sibling cards make the page easier to scan and look consistent."
+    },
+    {
+      "finding_id": "b4-s11-5",
+      "priority": "hygiene",
+      "element": "Payment method card empty space",
+      "bbox": [
+        731,
+        289,
+        444,
+        39
+      ],
+      "category": "spacing",
+      "problem": "The bottom padding is uneven. The \"Update card\" button sits with a larger gap below it than the content above it, and the card's content does not align with the left card's rows.",
+      "fix": "Match the two cards' internal padding and align the action rows on a shared baseline.",
+      "why": "Aligned rows in side-by-side cards look more orderly."
+    },
+    {
+      "finding_id": "b4-s11-6",
+      "priority": "hygiene",
+      "element": "\"Renews on Dec 1, 2026\" text",
+      "bbox": [
+        291,
+        234,
+        152,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The light gray secondary text is small and lower in contrast against the white card.",
+      "fix": "Darken the gray to at least 4.5:1 contrast.",
+      "why": "Renewal date is key billing information and should be easy to read."
+    },
+    {
+      "finding_id": "b4-s11-7",
+      "priority": "hygiene",
+      "element": "Billing history table header row",
+      "bbox": [
+        269,
+        400,
+        906,
+        38
+      ],
+      "category": "contrast",
+      "problem": "The small uppercase gray column labels sit on a gray background and have weak contrast. The \"Download\" column has no header.",
+      "fix": "Darken the header text and add a hidden or visible label such as \"Invoice\" to the last column.",
+      "why": "Legible, complete headers help users understand the table."
+    },
+    {
+      "finding_id": "b4-s11-8",
+      "priority": "hygiene",
+      "element": "Page layout, content area",
+      "bbox": [
+        268,
+        30,
+        908,
+        545
+      ],
+      "category": "alignment",
+      "problem": "The content is capped at about 900px and left-aligned, leaving a large empty area on the right and below at 1440 width.",
+      "fix": "Center the content column in the available space, or widen it to fit the viewport.",
+      "why": "A lopsided layout feels unbalanced and wastes space."
+    }
+  ]
+}

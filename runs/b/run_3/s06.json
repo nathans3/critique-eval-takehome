@@ -1,0 +1,142 @@
+{
+  "screen": "s06",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s06-1",
+      "priority": "P0",
+      "element": "Food & ... card label",
+      "bbox": [
+        255,
+        308,
+        200,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The first card's title is truncated to \"Food & ...\" even though there is plenty of space, so users can't tell what category it is.",
+      "fix": "Show the full label (e.g. \"Food & drink\") and let it wrap or truncate only when it truly runs out of room.",
+      "why": "Users can't make an informed choice when selecting a category whose name is hidden."
+    },
+    {
+      "finding_id": "b3-s06-2",
+      "priority": "P1",
+      "element": "Subtitle \"Pick at least 3 so we can tailor your recommendations.\"",
+      "bbox": [
+        240,
+        143,
+        352,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The key instruction is set in very light grey on white at a small size, so it is hard to read.",
+      "fix": "Darken the text to a mid-dark grey (at least 4.5:1) and increase the size slightly.",
+      "why": "It holds the only rule for continuing, and users who miss it are left guessing."
+    },
+    {
+      "finding_id": "b3-s06-3",
+      "priority": "P1",
+      "element": "Second row cards \"Wildlife & safari\" and \"Road trips\"",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "Cards in the second row are misaligned: Wildlife & safari is shifted right about 10px, leaving an uneven gap with Art & museums and almost no gap to Road trips.",
+      "fix": "Snap all cards to the same grid columns with a consistent 16px gutter.",
+      "why": "Uneven gutters look broken and undermine trust in the product."
+    },
+    {
+      "finding_id": "b3-s06-4",
+      "priority": "P1",
+      "element": "Unselected radio circles on cards",
+      "bbox": [
+        675,
+        316,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The empty selection circles are very faint light-grey outlines that are barely visible against the white card.",
+      "fix": "Use a darker border colour (about 3:1 contrast) for the unselected state.",
+      "why": "Users need to see that cards are selectable and which ones remain unselected."
+    },
+    {
+      "finding_id": "b3-s06-5",
+      "priority": "P1",
+      "element": "\"3 selected\" counter",
+      "bbox": [
+        1013,
+        589,
+        69,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The counter doesn't communicate the minimum of 3, and it's small grey text so users can't tell whether they have met the requirement.",
+      "fix": "Show \"3 of 3 minimum selected\" with a clear state change, and disable Continue below the minimum with an explanation.",
+      "why": "Users should know immediately whether they can proceed."
+    },
+    {
+      "finding_id": "b3-s06-6",
+      "priority": "P1",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        64,
+        24
+      ],
+      "category": "hierarchy",
+      "problem": "Back is plain text with no button affordance, and its baseline and padding don't line up cleanly with the Continue button.",
+      "fix": "Style Back as a clear secondary or ghost button with a visible hit area, aligned with Continue.",
+      "why": "A text-only control is easy to miss and reads as a non-interactive label."
+    },
+    {
+      "finding_id": "b3-s06-7",
+      "priority": "hygiene",
+      "element": "\"Step 2 of 3\" indicator",
+      "bbox": [
+        1328,
+        25,
+        73,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The step indicator is small, light grey text that is easy to miss, with no progress bar.",
+      "fix": "Add a progress bar or segmented indicator and darken the text.",
+      "why": "Clear progress feedback helps users feel oriented and reduces drop-off."
+    },
+    {
+      "finding_id": "b3-s06-8",
+      "priority": "hygiene",
+      "element": "Card colour thumbnails",
+      "bbox": [
+        240,
+        189,
+        960,
+        355
+      ],
+      "category": "clarity",
+      "problem": "The cards show only flat pastel blocks with no imagery or icons to illustrate the categories.",
+      "fix": "Replace the colour blocks with representative photos or icons.",
+      "why": "Visuals help users recognise and choose categories quickly."
+    },
+    {
+      "finding_id": "b3-s06-9",
+      "priority": "hygiene",
+      "element": "Page title block and content area",
+      "bbox": [
+        240,
+        108,
+        960,
+        50
+      ],
+      "category": "spacing",
+      "problem": "The content sits in the upper part of the page, leaving a large empty area below, and the heading has tight spacing to the subtitle.",
+      "fix": "Add more space between the heading and subtitle and balance the vertical layout.",
+      "why": "Better spacing improves scannability and visual balance."
+    }
+  ]
+}

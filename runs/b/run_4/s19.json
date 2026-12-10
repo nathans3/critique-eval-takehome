@@ -1,0 +1,157 @@
+{
+  "screen": "s19",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s19-1",
+      "priority": "P0",
+      "element": "Selected delivery slot option \"Tomorr...\"",
+      "bbox": [
+        40,
+        822,
+        700,
+        94
+      ],
+      "category": "clarity",
+      "problem": "The selected slot label is truncated to \"Tomorr...\" so the user cannot tell which time window they have chosen.",
+      "fix": "Show the full label (e.g. \"Tomorrow morning (8–10am)\") and allow wrapping instead of truncating.",
+      "why": "Users must confirm the delivery time before paying, and the selected option is the one that matters most."
+    },
+    {
+      "finding_id": "b4-s19-2",
+      "priority": "P1",
+      "element": "Postcode input field",
+      "bbox": [
+        402,
+        526,
+        338,
+        80
+      ],
+      "category": "alignment",
+      "problem": "The Postcode field sits about 44px lower than the City field beside it, with a larger gap below its label, so the row looks broken.",
+      "fix": "Align both inputs to the same top edge directly beneath their labels with equal label-to-input spacing.",
+      "why": "Misaligned paired fields look like a bug and make the form harder to scan."
+    },
+    {
+      "finding_id": "b4-s19-3",
+      "priority": "P1",
+      "element": "Delivery fee helper text \"Delivery fee is charged when your order is packed. Free over £25.\"",
+      "bbox": [
+        40,
+        1042,
+        684,
+        64
+      ],
+      "category": "contrast",
+      "problem": "The light grey small text has low contrast against white and wraps to leave an orphaned \"£25.\" on its own line.",
+      "fix": "Darken the text to a mid-dark grey (at least 4.5:1) and tighten the copy so it doesn't orphan.",
+      "why": "This note contains fee information that affects the price and must be legible."
+    },
+    {
+      "finding_id": "b4-s19-4",
+      "priority": "P1",
+      "element": "Delivery slot prices (£2.99, £1.99)",
+      "bbox": [
+        634,
+        742,
+        76,
+        254
+      ],
+      "category": "contrast",
+      "problem": "The prices are set in a lighter grey than the option labels, which reduces their legibility and weakens a key comparison point.",
+      "fix": "Use the primary text colour for prices and optionally make them medium weight.",
+      "why": "Price differences drive the slot choice and should be easy to read."
+    },
+    {
+      "finding_id": "b4-s19-5",
+      "priority": "P1",
+      "element": "Total row \"Total £15.44\"",
+      "bbox": [
+        40,
+        1470,
+        700,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The total shows only a single figure with no breakdown of items, delivery fee or whether the selected slot fee is included.",
+      "fix": "Add a compact summary of subtotal and delivery, or a label such as \"incl. delivery\" under the total.",
+      "why": "Users want to verify what they will be charged before tapping Place order."
+    },
+    {
+      "finding_id": "b4-s19-6",
+      "priority": "P1",
+      "element": "Back arrow icon at top left",
+      "bbox": [
+        52,
+        116,
+        32,
+        40
+      ],
+      "category": "sizing",
+      "problem": "The thin chevron is small with no visible tap area and no label.",
+      "fix": "Enlarge the touch target to at least 44×44px and strengthen the icon stroke.",
+      "why": "Small icon-only targets are easy to miss and hard to hit on mobile."
+    },
+    {
+      "finding_id": "b4-s19-7",
+      "priority": "P1",
+      "element": "\"Change\" link in Payment card",
+      "bbox": [
+        606,
+        1240,
+        106,
+        34
+      ],
+      "category": "sizing",
+      "problem": "The text link is small and it is unclear whether it changes the card or the payment method.",
+      "fix": "Give it a larger tap area of at least 44px and clarify the label, e.g. \"Change card\".",
+      "why": "Ambiguous, small controls cause hesitation and mis-taps near the payment step."
+    },
+    {
+      "finding_id": "b4-s19-8",
+      "priority": "hygiene",
+      "element": "Section headings \"Delivery address\", \"Delivery slot\", \"Payment\" vs field labels",
+      "bbox": [
+        40,
+        212,
+        244,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Section headings and field labels are close in size and weight, so the hierarchy is weak.",
+      "fix": "Make field labels lighter or smaller than the section headings.",
+      "why": "A clearer hierarchy helps users scan the form sections."
+    },
+    {
+      "finding_id": "b4-s19-9",
+      "priority": "hygiene",
+      "element": "Empty space between Payment card and Total bar",
+      "bbox": [
+        0,
+        1310,
+        780,
+        128
+      ],
+      "category": "spacing",
+      "problem": "A large unexplained gap sits above the footer while the sections above are tightly packed.",
+      "fix": "Distribute spacing consistently or let the content scroll under the sticky footer.",
+      "why": "Uneven spacing makes the layout feel unfinished."
+    },
+    {
+      "finding_id": "b4-s19-10",
+      "priority": "hygiene",
+      "element": "Input fields: 14 Elm Row, Edinburgh, EH7 4AA",
+      "bbox": [
+        40,
+        322,
+        700,
+        284
+      ],
+      "category": "consistency",
+      "problem": "The input borders are very pale grey, giving low contrast against the white background.",
+      "fix": "Darken the input borders to meet 3:1 contrast.",
+      "why": "Visible field boundaries help users recognise editable inputs."
+    }
+  ]
+}

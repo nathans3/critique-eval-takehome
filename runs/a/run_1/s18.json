@@ -1,0 +1,97 @@
+{
+  "screen": "s18",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s18-1",
+      "priority": "P0",
+      "element": "\"Continue shopping\" button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is styled identically to the primary \"Checkout · £15.44\" button, with the same solid orange fill and size.",
+      "fix": "Restyle \"Continue shopping\" as an outline or text button with a neutral colour, and keep the solid fill for Checkout.",
+      "why": "Two equal-weight buttons hide the primary action and risk users tapping the wrong one."
+    },
+    {
+      "finding_id": "a1-s18-2",
+      "priority": "P1",
+      "element": "Sourdough loaf card (middle cart item)",
+      "bbox": [
+        40,
+        436,
+        700,
+        206
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while the cards above and below are rounded.",
+      "fix": "Apply the same corner radius to all three cards.",
+      "why": "The mismatch looks like a bug and weakens the sense of a coherent list."
+    },
+    {
+      "finding_id": "a1-s18-3",
+      "priority": "P1",
+      "element": "Quantity steppers (− / + buttons)",
+      "bbox": [
+        219,
+        326,
+        191,
+        64
+      ],
+      "category": "consistency",
+      "problem": "The Heirloom tomatoes stepper has narrower minus and plus buttons (about 42px wide) than the other two rows (about 62px), so the controls shift position.",
+      "fix": "Use one stepper component with the same button width and spacing in every row.",
+      "why": "Inconsistent controls look unpolished and make the tap targets uneven."
+    },
+    {
+      "finding_id": "a1-s18-4",
+      "priority": "P1",
+      "element": "\"Add £11.55 more for free delivery.\" note",
+      "bbox": [
+        40,
+        1138,
+        380,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The free-delivery nudge is small, grey text floating below the summary card, detached from it and easy to miss.",
+      "fix": "Move it into or directly under the Delivery row, add a progress bar or accent colour, and increase its emphasis.",
+      "why": "It is a useful incentive that currently gets overlooked."
+    },
+    {
+      "finding_id": "a1-s18-5",
+      "priority": "hygiene",
+      "element": "Item weight labels (\"500 g\", \"800 g\", \"1 L\") and summary labels",
+      "bbox": [
+        219,
+        280,
+        66,
+        26
+      ],
+      "category": "contrast",
+      "problem": "The light grey secondary text is small and low in contrast on white and on the pale summary card.",
+      "fix": "Darken the secondary text colour to at least 4.5:1 contrast and slightly increase its size.",
+      "why": "Small grey text is hard to read for many users."
+    },
+    {
+      "finding_id": "a1-s18-6",
+      "priority": "hygiene",
+      "element": "Empty space between the summary and the bottom buttons",
+      "bbox": [
+        0,
+        1180,
+        780,
+        198
+      ],
+      "category": "spacing",
+      "problem": "A large blank gap separates the order summary from the fixed checkout area, so the total and the action feel disconnected.",
+      "fix": "Tighten the layout or move the summary into the sticky footer just above the buttons.",
+      "why": "Keeping the total close to the action improves scanning and confidence."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "screen": "s04",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s04-1",
+      "priority": "P1",
+      "element": "Three-dot kebab menu buttons in each member row",
+      "bbox": [
+        926,
+        184,
+        20,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The icon-only vertical-dots buttons have no label or tooltip, so users can't tell they hold actions like change role or remove member.",
+      "fix": "Add an aria-label and tooltip such as 'Member actions', and consider a visible hover state or a labelled 'Manage' control.",
+      "why": "Hidden, unlabelled actions slow down first-time users and make core member management hard to discover."
+    },
+    {
+      "finding_id": "b3-s04-2",
+      "priority": "P1",
+      "element": "Resend and Revoke actions in Pending invitations",
+      "bbox": [
+        786,
+        570,
+        164,
+        20
+      ],
+      "category": "hierarchy",
+      "problem": "Resend and Revoke are identical plain bold text with no button affordance, and the destructive Revoke looks the same as the safe Resend.",
+      "fix": "Style them as clearly clickable ghost/text buttons with Revoke in a danger color and enough spacing between them.",
+      "why": "Users may not recognise them as controls and could trigger a destructive action by mistake."
+    },
+    {
+      "finding_id": "b3-s04-3",
+      "priority": "P1",
+      "element": "Role badges (Owner, Admin, Accountant, Member)",
+      "bbox": [
+        838,
+        184,
+        70,
+        280
+      ],
+      "category": "clarity",
+      "problem": "Role pills look like static tags, so it's unclear whether roles are editable here, and the pills are right-aligned with varying widths so they don't line up in a column.",
+      "fix": "Use a fixed-width, left-aligned role column, and make it clear if editable (e.g. a dropdown affordance) or leave editing to the kebab menu.",
+      "why": "Inconsistent alignment hurts scanning and ambiguity about editing slows task completion."
+    },
+    {
+      "finding_id": "b3-s04-4",
+      "priority": "P1",
+      "element": "Role select dropdown in Invite a teammate",
+      "bbox": [
+        1008,
+        295,
+        377,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The select shows 'Member' with a tiny caret and no explanation of what each role can do.",
+      "fix": "Enlarge the chevron and add helper text or descriptions for each role's permissions.",
+      "why": "Users choosing access levels for financial data need to understand the consequences before inviting."
+    },
+    {
+      "finding_id": "b3-s04-5",
+      "priority": "P1",
+      "element": "Pending invitations card header",
+      "bbox": [
+        269,
+        498,
+        703,
+        50
+      ],
+      "category": "hierarchy",
+      "problem": "The 'Pending invitations' title is regular weight and small, unlike the bold 'Members' header, and has no count.",
+      "fix": "Match the Members header style (bold, same size) and add a count such as '2'.",
+      "why": "Inconsistent section headers weaken hierarchy and make the page structure less clear."
+    },
+    {
+      "finding_id": "b3-s04-6",
+      "priority": "P1",
+      "element": "Invite a teammate card placement and seat usage",
+      "bbox": [
+        989,
+        106,
+        415,
+        300
+      ],
+      "category": "clarity",
+      "problem": "The '5 of 10 seats used' indicator sits in the Members header, away from the invite form, and doesn't count pending invites.",
+      "fix": "Show seat availability near the Send invite button, and include pending invitations in the count or note them.",
+      "why": "Users deciding to invite need to see seat capacity in context to avoid surprises."
+    },
+    {
+      "finding_id": "b3-s04-7",
+      "priority": "hygiene",
+      "element": "Email address input placeholder",
+      "bbox": [
+        1008,
+        215,
+        377,
+        40
+      ],
+      "category": "contrast",
+      "problem": "The light gray placeholder text and faint input border have low contrast against the white field.",
+      "fix": "Darken the placeholder and the border to meet 4.5:1 and 3:1 contrast respectively.",
+      "why": "Low-contrast form fields are harder to see and read."
+    },
+    {
+      "finding_id": "b3-s04-8",
+      "priority": "hygiene",
+      "element": "Secondary gray text (email addresses, 'Sent 2 days ago', subtitle)",
+      "bbox": [
+        287,
+        196,
+        210,
+        278
+      ],
+      "category": "contrast",
+      "problem": "Small gray 13px secondary text has modest contrast on the near-white background.",
+      "fix": "Darken the gray and consider bumping size to 14px.",
+      "why": "Small low-contrast text is tiring to read, especially for email addresses users need to verify."
+    },
+    {
+      "finding_id": "b3-s04-9",
+      "priority": "hygiene",
+      "element": "Avatar initials circles",
+      "bbox": [
+        287,
+        178,
+        32,
+        290
+      ],
+      "category": "contrast",
+      "problem": "Gray initials on pale gray circles are low contrast and tiny.",
+      "fix": "Use darker initials or colored backgrounds to distinguish people.",
+      "why": "Improves legibility and quicker recognition of members."
+    },
+    {
+      "finding_id": "b3-s04-10",
+      "priority": "hygiene",
+      "element": "Right column vs. left column card styling",
+      "bbox": [
+        989,
+        106,
+        415,
+        300
+      ],
+      "category": "consistency",
+      "problem": "The Invite card has square corners while the Members and Pending cards have rounded corners.",
+      "fix": "Apply the same border radius to all cards.",
+      "why": "Inconsistent styling looks unpolished."
+    }
+  ]
+}

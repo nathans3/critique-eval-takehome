@@ -1,0 +1,120 @@
+{"finding_id": "a1-s01-1", "verdict": "rejected", "note": "The pale bars are on purpose: only the current month is highlighted."}
+{"finding_id": "a1-s01-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s01-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s01-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s01-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s01-6", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s02-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s02-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s02-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s02-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s02-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s02-6", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s03-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s03-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s03-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s03-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s03-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s03-6", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s04-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s04-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s04-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s04-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s04-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s04-6", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s05-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s05-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s05-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s05-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s05-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s05-6", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s06-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s06-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s06-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s06-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s06-5", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s06-6", "verdict": "rejected", "note": "The colour blocks are placeholder images for this review, not part of the design."}
+{"finding_id": "a1-s07-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s07-2", "verdict": "rejected", "note": "The colour blocks are placeholder images for this review, not part of the design."}
+{"finding_id": "a1-s07-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s07-4", "verdict": "rejected", "note": "Carousel dots are fine as they are."}
+{"finding_id": "a1-s07-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s07-6", "verdict": "rejected", "note": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer."}
+{"finding_id": "a1-s08-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s08-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s08-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s08-4", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s08-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s08-6", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s09-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s09-2", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s09-3", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s09-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s09-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s09-6", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s10-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s10-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s10-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s10-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s10-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s10-6", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s11-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s11-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s11-3", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s11-4", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s11-5", "verdict": "rejected", "note": "Small uppercase table headers are our style."}
+{"finding_id": "a1-s11-6", "verdict": "rejected", "note": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer."}
+{"finding_id": "a1-s12-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s12-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s12-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s12-4", "verdict": "rejected", "note": "Bold, italic, link, list: writers know these icons."}
+{"finding_id": "a1-s12-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s12-6", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s13-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s13-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s13-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s13-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s13-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s13-6", "verdict": "rejected", "note": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer."}
+{"finding_id": "a1-s14-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s14-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s14-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s14-4", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s14-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s14-6", "verdict": "rejected", "note": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer."}
+{"finding_id": "a1-s15-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s15-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s15-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s15-4", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s15-5", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s15-6", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s16-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s16-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s16-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s16-4", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s16-5", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s16-6", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s17-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s17-2", "verdict": "rejected", "note": "The colour blocks are placeholder images for this review, not part of the design."}
+{"finding_id": "a1-s17-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s17-4", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s17-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s17-6", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s18-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s18-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s18-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s18-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s18-5", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s18-6", "verdict": "rejected", "note": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer."}
+{"finding_id": "a1-s19-1", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s19-2", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s19-3", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s19-4", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s19-5", "verdict": "rejected", "note": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer."}
+{"finding_id": "a1-s19-6", "verdict": "confirmed", "note": null}
+{"finding_id": "a1-s20-1", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s20-2", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s20-3", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s20-4", "verdict": "rejected", "note": "Not an issue on this screen."}
+{"finding_id": "a1-s20-5", "verdict": "rejected", "note": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer."}
+{"finding_id": "a1-s20-6", "verdict": "rejected", "note": "Not an issue on this screen."}

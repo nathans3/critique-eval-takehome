@@ -1,0 +1,157 @@
+{
+  "screen": "s14",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading paragraph \"Stackhouse builds, previews and deploys every commit...\"",
+      "bbox": [
+        180,
+        314,
+        475,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light grey text on white has very low contrast, so the key value proposition is hard to read.",
+      "fix": "Darken the text to a slate around #4B5563 or darker, giving at least 4.5:1 contrast.",
+      "why": "This paragraph explains the product, and users who can't read it won't understand what Stackhouse does."
+    },
+    {
+      "finding_id": "b5-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons are identical solid dark fills, so there is no visible primary versus secondary action.",
+      "fix": "Keep \"Deploy now\" solid and restyle \"Read the docs\" as an outline or ghost button.",
+      "why": "Equal weight makes users hesitate over which action to take and weakens the main conversion path."
+    },
+    {
+      "finding_id": "b5-s14-3",
+      "priority": "P1",
+      "element": "Header \"Start deploying\" button and hero \"Deploy now\" button",
+      "bbox": [
+        1260,
+        18,
+        132,
+        36
+      ],
+      "category": "consistency",
+      "problem": "Two different labels (\"Start deploying\" and \"Deploy now\") point to what is presumably the same action.",
+      "fix": "Use one label for the primary CTA across the header and hero.",
+      "why": "Inconsistent wording makes users wonder whether the two buttons lead to different places."
+    },
+    {
+      "finding_id": "b5-s14-4",
+      "priority": "P1",
+      "element": "Terminal code preview card",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "contrast",
+      "problem": "The \"$ stackhouse deploy\" command line is dim grey on near-black and the monospace text is small, so it is hard to read.",
+      "fix": "Lighten the command line to a bright grey or white and increase the font size to 14–15px.",
+      "why": "The command is the first step in the demo and users need to read it to follow along."
+    },
+    {
+      "finding_id": "b5-s14-5",
+      "priority": "P1",
+      "element": "Terminal card position relative to hero text",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "alignment",
+      "problem": "The terminal is vertically centered against the headline block, so it floats and its edges don't align with the badge, headline or buttons.",
+      "fix": "Align the card's top edge with the headline or badge, and give the columns a clear grid.",
+      "why": "Misaligned columns look unplanned and weaken the hero composition."
+    },
+    {
+      "finding_id": "b5-s14-6",
+      "priority": "hygiene",
+      "element": "Feature cards row (\"Deploy on push\", \"Edge everywhere\", \"Know what's slow\")",
+      "bbox": [
+        180,
+        547,
+        1080,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners and a different border from the rounded outer two.",
+      "fix": "Apply the same border radius and border style to all three cards.",
+      "why": "Mismatched corners look like a bug and reduce polish."
+    },
+    {
+      "finding_id": "b5-s14-7",
+      "priority": "hygiene",
+      "element": "Feature card icons (rocket, globe, bar chart)",
+      "bbox": [
+        203,
+        570,
+        769,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icons are small and thin inside their tiles and carry little visual weight compared with the card titles.",
+      "fix": "Enlarge the icons to about 20–24px and give them a tint or stronger stroke.",
+      "why": "Stronger icons help users scan the three benefits quickly."
+    },
+    {
+      "finding_id": "b5-s14-8",
+      "priority": "hygiene",
+      "element": "\"New: instant rollbacks\" badge",
+      "bbox": [
+        180,
+        145,
+        149,
+        21
+      ],
+      "category": "clarity",
+      "problem": "The pill is tiny, low-contrast grey and not clearly clickable, and it gives no link or arrow to say where it leads.",
+      "fix": "Add an arrow and link it to the announcement, and increase the text size and contrast.",
+      "why": "A feature announcement that is hard to notice or act on is wasted."
+    },
+    {
+      "finding_id": "b5-s14-9",
+      "priority": "hygiene",
+      "element": "\"Free for personal projects. No credit card.\" helper text",
+      "bbox": [
+        180,
+        482,
+        254,
+        15
+      ],
+      "category": "sizing",
+      "problem": "The helper text is very small and grey, so it is easy to miss, yet it is the main reassurance for signing up.",
+      "fix": "Increase it to 14px with a darker color.",
+      "why": "Reassurance near the CTA only helps conversion if people can read it."
+    },
+    {
+      "finding_id": "b5-s14-10",
+      "priority": "hygiene",
+      "element": "Empty space below the feature cards",
+      "bbox": [
+        0,
+        711,
+        1440,
+        189
+      ],
+      "category": "spacing",
+      "problem": "A large blank area under the cards has no content or closing element, so the page feels unfinished.",
+      "fix": "Reduce the bottom padding or add a section such as logos or social proof.",
+      "why": "Dead space makes the page look incomplete and gives no cue to keep scrolling."
+    }
+  ]
+}

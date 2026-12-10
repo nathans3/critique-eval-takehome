@@ -1,0 +1,97 @@
+{
+  "screen": "s06",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s06-1",
+      "priority": "P1",
+      "element": "\"Pick at least 3 so we can tailor your recommendations.\" helper text",
+      "bbox": [
+        240,
+        143,
+        352,
+        17
+      ],
+      "category": "contrast",
+      "problem": "The instruction is very light grey on white at a small size, so the key requirement (pick at least 3) is barely legible.",
+      "fix": "Darken the text to a mid-dark grey (about #4B5563 or darker) and increase it to 15–16px.",
+      "why": "Users need to read the selection rule to complete the step, and low contrast makes it easy to miss."
+    },
+    {
+      "finding_id": "a4-s06-2",
+      "priority": "P1",
+      "element": "\"Food & ...\" card title",
+      "bbox": [
+        255,
+        308,
+        70,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The title is truncated to \"Food & ...\" even though the card has plenty of free space, so the category name is unreadable.",
+      "fix": "Allow the full label (e.g. \"Food & drink\") to show, wrapping to two lines if needed, and fix the width constraint.",
+      "why": "Users can't tell what they're choosing when the label is cut off."
+    },
+    {
+      "finding_id": "a4-s06-3",
+      "priority": "P1",
+      "element": "Second-row cards: \"Wildlife & safari\" and \"Road trips\"",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "The second-row cards don't sit on the grid: Wildlife & safari is shifted right by ~10px, leaving uneven gutters (26px vs 6px) so it nearly touches Road trips and doesn't line up with the cards above.",
+      "fix": "Snap all cards to the same 4-column grid with equal gutters (about 16px), so each column lines up with the row above.",
+      "why": "Broken grid alignment looks like a bug and makes the layout feel unreliable."
+    },
+    {
+      "finding_id": "a4-s06-4",
+      "priority": "P1",
+      "element": "Unselected card radio circles (e.g. in \"Mountain hiking\")",
+      "bbox": [
+        675,
+        315,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The unselected circle indicators are very faint light-grey outlines, and the card borders are also faint, so unselected cards barely read as selectable.",
+      "fix": "Use a darker 1.5px border on the circles and cards, with a visible hover and focus state.",
+      "why": "Clear affordances tell users the cards are interactive and show what remains to be picked."
+    },
+    {
+      "finding_id": "a4-s06-5",
+      "priority": "hygiene",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        60,
+        24
+      ],
+      "category": "consistency",
+      "problem": "Back is plain text with no visible affordance, and it's inset from the left edge of the card grid, so it doesn't align with the cards above.",
+      "fix": "Style it as a ghost or outline button, or align the text flush to the grid's left edge at 240px.",
+      "why": "A clear, aligned secondary action reads as intentional and is easier to find."
+    },
+    {
+      "finding_id": "a4-s06-6",
+      "priority": "hygiene",
+      "element": "Card thumbnails (flat color blocks)",
+      "bbox": [
+        240,
+        189,
+        960,
+        355
+      ],
+      "category": "clarity",
+      "problem": "The cards use flat pastel color blocks instead of imagery, so they convey nothing about the trip type and the color adds only decoration.",
+      "fix": "Replace the blocks with representative photos or illustrations, or icons for each interest.",
+      "why": "Visual cues help users recognize and decide on interests faster."
+    }
+  ]
+}

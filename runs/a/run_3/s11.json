@@ -1,0 +1,97 @@
+{
+  "screen": "s11",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s11-1",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The pill-shaped, taller button with a heavier look doesn't match the \"Change plan\" button, which is a small rounded rectangle, though both are secondary actions in sibling cards.",
+      "fix": "Use one shared secondary button style, with the same radius, height and padding, for both buttons.",
+      "why": "Inconsistent controls make the design look unsystematic and blur which button is the main action."
+    },
+    {
+      "finding_id": "a3-s11-2",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" link next to \"Change plan\"",
+      "bbox": [
+        419,
+        276,
+        160,
+        24
+      ],
+      "category": "hierarchy",
+      "problem": "A destructive action is shown as plain gray text with no affordance, so it looks like a label rather than a clickable control, and it is set off differently from the other actions.",
+      "fix": "Style it as a clear tertiary or destructive text button, for example with a red or underlined treatment, and keep it clearly separate from \"Change plan\".",
+      "why": "Users need to recognize it as interactive and tell it apart from safe actions."
+    },
+    {
+      "finding_id": "a3-s11-3",
+      "priority": "P1",
+      "element": "Billing history table \"Download\" links",
+      "bbox": [
+        1090,
+        451,
+        76,
+        110
+      ],
+      "category": "clarity",
+      "problem": "Each row has the same vague \"Download\" link in purple, with no indication of what is downloaded (invoice or receipt) and no icon.",
+      "fix": "Label it \"Download invoice\" or add a download icon with an aria-label that includes the invoice date.",
+      "why": "Specific labels are clearer and make repeated links accessible."
+    },
+    {
+      "finding_id": "a3-s11-4",
+      "priority": "hygiene",
+      "element": "\"Payment method\" card title",
+      "bbox": [
+        753,
+        155,
+        110,
+        18
+      ],
+      "category": "consistency",
+      "problem": "The title is regular weight and smaller, while the \"Pro plan\" and \"Billing history\" titles are semibold, so the card headings are inconsistent.",
+      "fix": "Use the same semibold heading style for all three card titles.",
+      "why": "Consistent headings keep the hierarchy clear and the cards scannable."
+    },
+    {
+      "finding_id": "a3-s11-5",
+      "priority": "hygiene",
+      "element": "Card content bottom spacing, \"Payment method\" card and \"Pro plan\" card",
+      "bbox": [
+        269,
+        133,
+        907,
+        196
+      ],
+      "category": "spacing",
+      "problem": "The Payment method card has a lot of empty space below the button, and the left padding (22px) differs from the Billing history card (18px), so content edges don't line up.",
+      "fix": "Standardize card padding at 24px and align content to the same left edge in all cards.",
+      "why": "Consistent padding gives a tidier grid."
+    },
+    {
+      "finding_id": "a3-s11-6",
+      "priority": "hygiene",
+      "element": "Page layout, empty area right of content and below Billing history",
+      "bbox": [
+        1176,
+        0,
+        264,
+        900
+      ],
+      "category": "alignment",
+      "problem": "The content is left-anchored at a max width of about 908px, leaving a large unused strip on the right, so the page looks unbalanced.",
+      "fix": "Center the content column in the available space or widen it to fill the area.",
+      "why": "A balanced layout looks more intentional on wide screens."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s12",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s12-1",
+      "priority": "P1",
+      "element": "\"Interview notes — Maya\" item in the Recent sidebar list",
+      "bbox": [
+        22,
+        206,
+        170,
+        36
+      ],
+      "category": "alignment",
+      "problem": "This item is indented about 10px further than the other sidebar entries, so its left edge doesn't line up with its siblings.",
+      "fix": "Align its left padding with the other items at x=22.",
+      "why": "A stray indent looks like a bug and suggests a nested or different kind of item."
+    },
+    {
+      "finding_id": "a1-s12-2",
+      "priority": "P1",
+      "element": "\"Publish\" button in the top bar",
+      "bbox": [
+        1339,
+        10,
+        81,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is light lavender on a purple fill, so the text is low contrast on the screen's primary action.",
+      "fix": "Use white label text, or a darker purple fill, to reach at least 4.5:1 contrast.",
+      "why": "The primary call to action should be the most legible control, and a dim label weakens it."
+    },
+    {
+      "finding_id": "a1-s12-3",
+      "priority": "P1",
+      "element": "Top-bar cluster: \"Saved\", MR/JR avatars, share icon and more icon",
+      "bbox": [
+        1120,
+        10,
+        200,
+        36
+      ],
+      "category": "spacing",
+      "problem": "The status text, avatars and icon buttons are packed with uneven gaps, and the avatars sit tight against \"Saved\" and the share button.",
+      "fix": "Group status and avatars with consistent spacing, and separate them from the share and more buttons with an even 12–16px gap.",
+      "why": "Uneven spacing makes the cluster read as cluttered and blurs which items are related."
+    },
+    {
+      "finding_id": "a1-s12-4",
+      "priority": "P1",
+      "element": "Formatting toolbar icons (B, I, link, list, image, more)",
+      "bbox": [
+        272,
+        16,
+        214,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The icons are about 14px and widely spaced with no visible button bounds, so the hit areas are small and unclear.",
+      "fix": "Give each icon a 32–36px button with a hover state and consistent size, and add tooltips.",
+      "why": "Small, unlabeled targets are hard to hit and hard to identify."
+    },
+    {
+      "finding_id": "a1-s12-5",
+      "priority": "P1",
+      "element": "Sidebar metadata lines (\"Edited 2h ago\", \"RECENT\" label)",
+      "bbox": [
+        22,
+        68,
+        100,
+        300
+      ],
+      "category": "contrast",
+      "problem": "The small grey 12px text on the light grey sidebar has low contrast.",
+      "fix": "Darken the secondary text to roughly #5B6472 or darker, and slightly increase its size.",
+      "why": "Low-contrast tiny text is hard to read and fails accessibility guidelines."
+    },
+    {
+      "finding_id": "a1-s12-6",
+      "priority": "hygiene",
+      "element": "Document meta lines \"Newsletter · Draft\" and \"412 words · 2 min read\"",
+      "bbox": [
+        509,
+        106,
+        108,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "Both lines are small and grey and barely differ from each other, and the draft status is easy to overlook.",
+      "fix": "Make the Draft status a visible badge and keep the word count as quieter secondary text.",
+      "why": "Document state is important context and should be quick to scan."
+    }
+  ]
+}

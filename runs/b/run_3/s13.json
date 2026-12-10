@@ -1,0 +1,157 @@
+{
+  "screen": "s13",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s13-1",
+      "priority": "P0",
+      "element": "\"Unlimit...\" feature list item in the Pro card",
+      "bbox": [
+        575,
+        506,
+        92,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The feature text is truncated with an ellipsis, so users can't tell what the Pro plan includes on that line.",
+      "fix": "Show the full feature text, wrapping onto two lines if needed, or replace it with a shorter complete phrase.",
+      "why": "Truncated copy on a paid plan hides what the user is buying and undermines trust."
+    },
+    {
+      "finding_id": "b3-s13-2",
+      "priority": "P1",
+      "element": "Pro price \"$20 / month\"",
+      "bbox": [
+        575,
+        318,
+        67,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The price is small, light text, while Hobby's \"$0\" and Enterprise's \"Custom\" are large and bold, so the featured plan's most important number is the weakest.",
+      "fix": "Set the Pro price in the same large bold style as the other cards, with \"/ month\" as small secondary text.",
+      "why": "Users compare prices first, and inconsistent scale makes the comparison hard and undersells the recommended plan."
+    },
+    {
+      "finding_id": "b3-s13-3",
+      "priority": "P1",
+      "element": "Pricing cards: Hobby, Pro and Enterprise",
+      "bbox": [
+        180,
+        244,
+        1080,
+        371
+      ],
+      "category": "alignment",
+      "problem": "Card heights, tops and internal rows differ, so the CTA buttons and feature lists start at different y positions (421, 400, 421) and the cards end at different heights.",
+      "fix": "Use a grid with equal-height cards, fixed-height price and description blocks, and CTAs pinned to the same baseline.",
+      "why": "Misaligned rows make side-by-side comparison harder and look unpolished."
+    },
+    {
+      "finding_id": "b3-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "This button is pill-shaped and 44px tall, while \"Start free\" is a rounded rectangle 36px tall and \"Upgrade to Pro\" is also 36px tall.",
+      "fix": "Use one button height and corner radius for all three CTAs.",
+      "why": "Inconsistent controls suggest different actions or styles and weaken the system's coherence."
+    },
+    {
+      "finding_id": "b3-s13-5",
+      "priority": "P1",
+      "element": "Description text in the Pro card (\"For professional developers and small teams.\")",
+      "bbox": [
+        575,
+        344,
+        260,
+        38
+      ],
+      "category": "spacing",
+      "problem": "The description wraps to two lines and the CTA sits tight below it, while the other cards have a gap after a single-line description, so vertical rhythm varies between cards.",
+      "fix": "Standardise the description block height and the spacing between description, CTA and list across all cards.",
+      "why": "Uneven spacing makes the cards feel inconsistent and harder to scan."
+    },
+    {
+      "finding_id": "b3-s13-6",
+      "priority": "P1",
+      "element": "Secondary text: \"/ month\", plan descriptions and the footer note",
+      "bbox": [
+        207,
+        366,
+        223,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Small light-grey text on white (descriptions, \"/ month\", footer note) has low contrast and may fall below 4.5:1.",
+      "fix": "Darken the secondary text to a slate of at least 4.5:1 contrast and increase size slightly to 14–15px.",
+      "why": "Plan details and billing period are key info and must be readable."
+    },
+    {
+      "finding_id": "b3-s13-7",
+      "priority": "P1",
+      "element": "\"Most popular\" badge",
+      "bbox": [
+        770,
+        281,
+        95,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The badge has a very pale grey fill and small text, so it barely stands out as a highlight.",
+      "fix": "Give the badge a stronger fill, such as the brand dark with white text or an accent colour, and slightly larger text.",
+      "why": "The recommendation cue should be noticeable at a glance."
+    },
+    {
+      "finding_id": "b3-s13-8",
+      "priority": "hygiene",
+      "element": "Top nav links (Product, Docs, Customers)",
+      "bbox": [
+        215,
+        27,
+        274,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Inactive nav links are light grey and small, and the active \"Pricing\" is distinguished only by weight.",
+      "fix": "Darken inactive links and add an underline or colour indicator for the active page.",
+      "why": "Clearer current-page state and better readability improve navigation."
+    },
+    {
+      "finding_id": "b3-s13-9",
+      "priority": "hygiene",
+      "element": "Sign in link and \"Start deploying\" button",
+      "bbox": [
+        1202,
+        18,
+        190,
+        36
+      ],
+      "category": "consistency",
+      "problem": "The header's \"Start deploying\" CTA competes with the plan CTAs and uses different wording from \"Start free\" and \"Upgrade to Pro\".",
+      "fix": "Align the CTA wording with the plan actions, for example \"Get started\", or link it to the recommended plan.",
+      "why": "Consistent labels clarify where each action leads."
+    },
+    {
+      "finding_id": "b3-s13-10",
+      "priority": "hygiene",
+      "element": "Empty area below the footer note",
+      "bbox": [
+        0,
+        680,
+        1440,
+        220
+      ],
+      "category": "spacing",
+      "problem": "A large blank area sits under the content with no FAQ, comparison or footer, so the page feels unfinished.",
+      "fix": "Add a FAQ, a feature comparison or a footer, or vertically rebalance the content.",
+      "why": "Users with questions about plans have nowhere to go and the page ends abruptly."
+    }
+  ]
+}

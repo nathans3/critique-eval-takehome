@@ -1,0 +1,97 @@
+{
+  "screen": "s17",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s17-1",
+      "priority": "P1",
+      "element": "Add (+) buttons on the product cards, especially the \"Heirloom tomatoes\" one",
+      "bbox": [
+        311,
+        1167,
+        46,
+        45
+      ],
+      "category": "consistency",
+      "problem": "The add button on the tomatoes card is a small 46px circle, while the other three cards have larger 68px rounded squares, so the primary action varies in size and shape and sits at a different height.",
+      "fix": "Use one add-button size and shape (at least 44px, ideally ~56px) with the same position on every card.",
+      "why": "Inconsistent primary actions look like a bug and the small target is harder to tap."
+    },
+    {
+      "finding_id": "a1-s17-2",
+      "priority": "P1",
+      "element": "Product image areas (pink, yellow, grey, green blocks)",
+      "bbox": [
+        42,
+        838,
+        696,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The product images are flat colour placeholders, so shoppers can't see what the item looks like.",
+      "fix": "Replace them with real product photos on a consistent neutral background.",
+      "why": "Grocery shoppers rely on imagery to recognise and trust products."
+    },
+    {
+      "finding_id": "a1-s17-3",
+      "priority": "P1",
+      "element": "Promo banner text \"Code BASIL20 · ends Sunday\"",
+      "bbox": [
+        77,
+        534,
+        353,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Thin white text on the light orange part of the gradient has low contrast, and the banner has no call-to-action.",
+      "fix": "Darken the gradient behind the text or add a scrim, make the code text heavier, and add a \"Claim offer\" button.",
+      "why": "The key promo details must be readable and actionable."
+    },
+    {
+      "finding_id": "a1-s17-4",
+      "priority": "hygiene",
+      "element": "Product weight text (\"500 g\", \"800 g\", \"1 L\", \"200 g\")",
+      "bbox": [
+        63,
+        1124,
+        66,
+        26
+      ],
+      "category": "contrast",
+      "problem": "The light grey small text is low in contrast against white.",
+      "fix": "Darken to a mid-dark grey like #5B616B or above for 4.5:1.",
+      "why": "Quantity is key info when comparing groceries."
+    },
+    {
+      "finding_id": "a1-s17-5",
+      "priority": "hygiene",
+      "element": "Inactive bottom nav labels (\"Search\", \"Saved\", \"Cart\") and carousel dots",
+      "bbox": [
+        240,
+        1770,
+        500,
+        90
+      ],
+      "category": "contrast",
+      "problem": "Inactive tabs are light grey and small, and the pagination dots are very pale.",
+      "fix": "Darken inactive labels and icons and strengthen the inactive dot color.",
+      "why": "Navigation needs to remain legible and discoverable."
+    },
+    {
+      "finding_id": "a1-s17-6",
+      "priority": "hygiene",
+      "element": "Category chips row (\"Pantry\" chip cut off)",
+      "bbox": [
+        628,
+        670,
+        112,
+        64
+      ],
+      "category": "spacing",
+      "problem": "The last chip is clipped hard at the right margin, with the clip stopping at the content edge instead of bleeding to the screen edge.",
+      "fix": "Let the chip row scroll to the screen edge, or add a fade.",
+      "why": "A hard cut looks like a layout error instead of signalling scroll."
+    }
+  ]
+}

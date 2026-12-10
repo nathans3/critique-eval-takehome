@@ -1,0 +1,157 @@
+{
+  "screen": "s13",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s13-1",
+      "priority": "P0",
+      "element": "\"Unlimit...\" feature line in the Pro card",
+      "bbox": [
+        575,
+        507,
+        100,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The feature text is truncated to \"Unlimit...\" so users cannot tell what the plan includes.",
+      "fix": "Show the full feature text (e.g. \"Unlimited bandwidth\") and let it wrap instead of truncating.",
+      "why": "Pricing decisions depend on knowing exactly what each plan includes."
+    },
+    {
+      "finding_id": "b5-s13-2",
+      "priority": "P1",
+      "element": "Pro card price \"$20 / month\"",
+      "bbox": [
+        575,
+        319,
+        70,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The Pro price is small body text while Hobby's $0 and Enterprise's Custom are large and bold, so the featured plan's price is the weakest.",
+      "fix": "Set the Pro price in the same large bold style as the other cards, with \"/ month\" in small muted text.",
+      "why": "Price is the main comparison point and should be equally scannable across all plans."
+    },
+    {
+      "finding_id": "b5-s13-3",
+      "priority": "P1",
+      "element": "Pricing cards row (Hobby, Pro, Enterprise)",
+      "bbox": [
+        180,
+        244,
+        1080,
+        371
+      ],
+      "category": "alignment",
+      "problem": "Cards have different heights and offsets, and the price, description, button and feature list start at different y positions in each card.",
+      "fix": "Use a shared grid with equal-height cards and fixed rows for price, description, CTA and features, so the Pro emphasis comes from border or color only.",
+      "why": "Misaligned rows make side-by-side comparison harder."
+    },
+    {
+      "finding_id": "b5-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "It is pill-shaped and taller than the \"Start free\" button, which has small rounded corners and is 36px high.",
+      "fix": "Use the same height, corner radius and outline style for both secondary buttons.",
+      "why": "Inconsistent buttons look like different actions and weaken trust in the design system."
+    },
+    {
+      "finding_id": "b5-s13-5",
+      "priority": "P1",
+      "element": "Pro card description \"For professional developers and small teams.\"",
+      "bbox": [
+        575,
+        345,
+        260,
+        36
+      ],
+      "category": "spacing",
+      "problem": "The description wraps to two lines and pushes the CTA and feature list out of line with the neighbouring cards.",
+      "fix": "Reserve a fixed description height in all cards or shorten the copy.",
+      "why": "Uneven vertical rhythm makes the cards look broken."
+    },
+    {
+      "finding_id": "b5-s13-6",
+      "priority": "P1",
+      "element": "Feature lists (check-mark rows)",
+      "bbox": [
+        207,
+        467,
+        293,
+        111
+      ],
+      "category": "clarity",
+      "problem": "The Pro list is not marked as including everything in Hobby, and Enterprise's \"Everything in Pro\" is the only inheritance cue, so lists look inconsistent.",
+      "fix": "Add an \"Everything in Hobby, plus:\" lead-in to Pro's list.",
+      "why": "Users can't tell if plans are cumulative without it."
+    },
+    {
+      "finding_id": "b5-s13-7",
+      "priority": "hygiene",
+      "element": "\"Most popular\" badge",
+      "bbox": [
+        770,
+        281,
+        95,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The pale gray badge on white has little contrast and is small, so it barely signals the recommended plan.",
+      "fix": "Use a dark or accent fill with white text and slightly larger type.",
+      "why": "The recommendation cue should stand out."
+    },
+    {
+      "finding_id": "b5-s13-8",
+      "priority": "hygiene",
+      "element": "Footnote \"All plans include global edge network...\"",
+      "bbox": [
+        472,
+        647,
+        496,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The footnote is small light gray text and easy to miss.",
+      "fix": "Darken the text and increase it to 14–15px.",
+      "why": "It carries shared value across all plans and should be readable."
+    },
+    {
+      "finding_id": "b5-s13-9",
+      "priority": "hygiene",
+      "element": "Top nav links (Product, Docs, Customers)",
+      "bbox": [
+        215,
+        28,
+        274,
+        16
+      ],
+      "category": "contrast",
+      "problem": "Inactive links are light gray and small, and only bold weight distinguishes the active \"Pricing\" link.",
+      "fix": "Darken inactive links and add an underline or color to mark the active page.",
+      "why": "The current location should be obvious and links readable."
+    },
+    {
+      "finding_id": "b5-s13-10",
+      "priority": "hygiene",
+      "element": "Empty area below the footnote",
+      "bbox": [
+        0,
+        680,
+        1440,
+        220
+      ],
+      "category": "spacing",
+      "problem": "There is a large empty region under the content, with no FAQ, comparison or footer.",
+      "fix": "Add an FAQ or plan comparison section and a footer, or rebalance the vertical spacing.",
+      "why": "The page feels unfinished and misses space to answer common pricing questions."
+    }
+  ]
+}

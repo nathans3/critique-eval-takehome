@@ -1,0 +1,88 @@
+[
+ {
+  "rejection_id": "kr-01",
+  "applies_to": "hamburger menu icon",
+  "screens": "any",
+  "designer_words": "The hamburger is fine. Three lines means menu to everyone, so don't flag it as unclear or ask for a label."
+ },
+ {
+  "rejection_id": "kr-02",
+  "applies_to": "overflow menus (⋮ kebab or ⋯ dots)",
+  "screens": "any",
+  "designer_words": "Three dots is the standard overflow menu, vertical or horizontal. Not a problem, and two of them on one screen is fine."
+ },
+ {
+  "rejection_id": "kr-03",
+  "applies_to": "share icon",
+  "screens": "any",
+  "designer_words": "The share icon, a box with an arrow, is a platform convention. Leave it alone."
+ },
+ {
+  "rejection_id": "kr-04",
+  "applies_to": "heart / save icons",
+  "screens": "any",
+  "designer_words": "Everyone knows a heart saves something. Don't ask for a label on it."
+ },
+ {
+  "rejection_id": "kr-05",
+  "applies_to": "cart icon in the header",
+  "screens": "any",
+  "designer_words": "A cart icon in the header doesn't need a label."
+ },
+ {
+  "rejection_id": "kr-06",
+  "applies_to": "carousel / pagination dots",
+  "screens": "any",
+  "designer_words": "Carousel dots are fine as they are. I don't want them flagged as too small, too pale or unclear."
+ },
+ {
+  "rejection_id": "kr-07",
+  "applies_to": "text-formatting toolbar icons (bold, italic, link, list, image)",
+  "screens": "any",
+  "designer_words": "Bold, italic, link, list: writers know these icons. Don't ask for labels or bigger icons."
+ },
+ {
+  "rejection_id": "kr-08",
+  "applies_to": "collaborator avatars in a header",
+  "screens": "any",
+  "designer_words": "Avatar circles in an editor header show who's here. It's a known pattern, not something to explain."
+ },
+ {
+  "rejection_id": "kr-09",
+  "applies_to": "bottom tab bar",
+  "screens": "any",
+  "designer_words": "The bottom tab bar is standard. Don't flag the inactive tabs as low contrast or the icons as unclear."
+ },
+ {
+  "rejection_id": "kr-10",
+  "applies_to": "pale bars on the revenue chart",
+  "screens": [
+   "s01"
+  ],
+  "designer_words": "The pale bars are on purpose: only the current month is highlighted. Don't flag them as low contrast."
+ },
+ {
+  "rejection_id": "kr-11",
+  "applies_to": "flat colour blocks standing in for photos",
+  "screens": "any",
+  "designer_words": "The colour blocks are placeholder images for this review, not part of the design. Ignore them."
+ },
+ {
+  "rejection_id": "kr-12",
+  "applies_to": "empty space at the bottom of a page or above pinned footer buttons",
+  "screens": "any",
+  "designer_words": "Empty space is fine, whether it's at the bottom of the page or between the content and buttons pinned to the footer. Don't ask me to fill it."
+ },
+ {
+  "rejection_id": "kr-13",
+  "applies_to": "small uppercase table headers",
+  "screens": "any",
+  "designer_words": "Small uppercase table headers are our style. Not a hierarchy or contrast problem."
+ },
+ {
+  "rejection_id": "kr-14",
+  "applies_to": "magnifying-glass icon in a search field",
+  "screens": "any",
+  "designer_words": "A magnifying glass in a search field explains itself."
+ }
+]

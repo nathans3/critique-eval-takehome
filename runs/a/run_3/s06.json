@@ -1,0 +1,97 @@
+{
+  "screen": "s06",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s06-1",
+      "priority": "P0",
+      "element": "\"Food & ...\" card title",
+      "bbox": [
+        255,
+        308,
+        70,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The title is truncated to \"Food & ...\" even though the card has plenty of free space, so the category name can't be read.",
+      "fix": "Show the full name (e.g. \"Food & drink\") by letting the title wrap or by widening its text area.",
+      "why": "Users can't tell what they are choosing, which undermines the personalization this step exists for."
+    },
+    {
+      "finding_id": "a3-s06-2",
+      "priority": "P1",
+      "element": "\"Pick at least 3 so we can tailor your recommendations.\" subtitle",
+      "bbox": [
+        240,
+        143,
+        352,
+        17
+      ],
+      "category": "contrast",
+      "problem": "The light grey, small helper text on white has very low contrast, and it carries the only selection rule.",
+      "fix": "Darken it to a mid-grey around #4B5563 or darker and increase the size slightly.",
+      "why": "Users who miss the minimum-selection requirement get stuck or confused."
+    },
+    {
+      "finding_id": "a3-s06-3",
+      "priority": "P1",
+      "element": "Second row cards (\"Wildlife & safari\", \"Road trips\")",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "The second-row cards are misaligned: \"Wildlife & safari\" is shifted right and the gap to \"Road trips\" is almost nothing, unlike the even gutters in row one.",
+      "fix": "Put all cards on the same 4-column grid with equal gutters, matching row one.",
+      "why": "Uneven spacing looks broken and reduces trust in the product."
+    },
+    {
+      "finding_id": "a3-s06-4",
+      "priority": "P1",
+      "element": "\"Continue\" button and \"3 selected\" counter",
+      "bbox": [
+        1013,
+        576,
+        187,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "The counter is small grey text that doesn't say how it relates to the minimum of 3, and nothing shows whether Continue is enabled.",
+      "fix": "Show progress such as \"3 of 3 minimum selected\" and give Continue a clear enabled or disabled state.",
+      "why": "Clear feedback tells users when they can proceed."
+    },
+    {
+      "finding_id": "a3-s06-5",
+      "priority": "P1",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        62,
+        24
+      ],
+      "category": "consistency",
+      "problem": "Back is plain bold text with no button affordance and is slightly misaligned vertically with the Continue button; its left text is indented from the grid edge.",
+      "fix": "Style it as a ghost or secondary button, align its left edge to the grid, and center it with Continue.",
+      "why": "A clear affordance and alignment make the navigation controls easier to find and use."
+    },
+    {
+      "finding_id": "a3-s06-6",
+      "priority": "hygiene",
+      "element": "Empty lower page area below the footer buttons",
+      "bbox": [
+        0,
+        640,
+        1440,
+        260
+      ],
+      "category": "spacing",
+      "problem": "The content sits in the top two thirds, leaving a large empty area below, and the nav buttons float directly under the grid.",
+      "fix": "Vertically balance the content or pin the Back/Continue bar to the bottom of the viewport.",
+      "why": "Consistent placement of the primary action improves flow and the page feels more intentional."
+    }
+  ]
+}

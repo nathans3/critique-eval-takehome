@@ -1,0 +1,883 @@
+{
+  "s01": {
+    "product": "Ledgerly",
+    "screen": "Overview dashboard",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s01-p1",
+        "kind": "competing_primary",
+        "element": "the \"Export\" button",
+        "bbox": [
+          1163,
+          28,
+          96,
+          36
+        ],
+        "severity": "P0",
+        "description": "A secondary \"Export\" button is styled as a filled primary next to \"New invoice\", so there are two competing primary actions."
+      },
+      {
+        "issue_id": "s01-p2",
+        "kind": "misaligned",
+        "element": "the \"Outstanding\" KPI card",
+        "bbox": [
+          844,
+          115,
+          272,
+          119
+        ],
+        "severity": "hygiene",
+        "description": "The \"Outstanding\" card sits ~9px lower than the other KPI cards in the row."
+      },
+      {
+        "issue_id": "s01-p3",
+        "kind": "weak_hierarchy",
+        "element": "the \"Recent transactions\" heading",
+        "bbox": [
+          956,
+          259,
+          129,
+          18
+        ],
+        "severity": "P1",
+        "description": "The \"Recent transactions\" card heading is body size and weight, weaker than the \"Revenue\" heading beside it."
+      }
+    ]
+  },
+  "s02": {
+    "product": "Ledgerly",
+    "screen": "Invoices list",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s02-p1",
+        "kind": "inconsistent_button",
+        "element": "the \"Filter\" button",
+        "bbox": [
+          1161,
+          163,
+          102,
+          44
+        ],
+        "severity": "hygiene",
+        "description": "The \"Filter\" button is a taller pill while every other button is a 36px rounded rectangle."
+      },
+      {
+        "issue_id": "s02-p2",
+        "kind": "truncated_label",
+        "element": "the \"Partially paid\" tab",
+        "bbox": [
+          548,
+          115,
+          64,
+          20
+        ],
+        "severity": "P1",
+        "description": "The \"Partially paid\" filter tab label is cut off with an ellipsis."
+      },
+      {
+        "issue_id": "s02-p3",
+        "kind": "low_contrast",
+        "element": "the \"Due\" column",
+        "bbox": [
+          854,
+          259,
+          188,
+          371
+        ],
+        "severity": "P1",
+        "description": "Due dates are set in very light grey (~2.3:1), below readable contrast, in a column people scan for overdue invoices."
+      }
+    ]
+  },
+  "s03": {
+    "product": "Ledgerly",
+    "screen": "Invoice detail",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s03-p1",
+        "kind": "low_contrast",
+        "element": "the \"Send invoice\" button",
+        "bbox": [
+          1288,
+          56,
+          116,
+          36
+        ],
+        "severity": "P0",
+        "description": "The \"Send invoice\" label is pale blue on the blue fill (~2:1), so the main action is hard to read."
+      },
+      {
+        "issue_id": "s03-p2",
+        "kind": "spacing_rhythm",
+        "element": "the \"Website design (8 pages)\" line item",
+        "bbox": [
+          269,
+          318,
+          687,
+          74
+        ],
+        "severity": "hygiene",
+        "description": "The \"Website design\" row is ~30px taller than the other line items, breaking the table rhythm."
+      },
+      {
+        "issue_id": "s03-p3",
+        "kind": "detached_label",
+        "element": "the \"Notes to client\" label",
+        "bbox": [
+          992,
+          317,
+          393,
+          19
+        ],
+        "severity": "P1",
+        "description": "The \"Notes to client\" label floats ~28px above its text box, so it no longer reads as that field's label."
+      }
+    ]
+  },
+  "s04": {
+    "product": "Ledgerly",
+    "screen": "Team members",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s04-p1",
+        "kind": "spacing_rhythm",
+        "element": "the \"Sofia Alvarez\" member row",
+        "bbox": [
+          287,
+          305,
+          203,
+          39
+        ],
+        "severity": "hygiene",
+        "description": "Sofia Alvarez's row has extra space above it, breaking the list rhythm."
+      },
+      {
+        "issue_id": "s04-p2",
+        "kind": "inconsistent_radius",
+        "element": "the \"Invite a teammate\" card",
+        "bbox": [
+          989,
+          106,
+          415,
+          300
+        ],
+        "severity": "hygiene",
+        "description": "The \"Invite a teammate\" card has near-square corners while every other card is rounded."
+      },
+      {
+        "issue_id": "s04-p3",
+        "kind": "weak_hierarchy",
+        "element": "the \"Pending invitations\" heading",
+        "bbox": [
+          287,
+          514,
+          667,
+          18
+        ],
+        "severity": "P1",
+        "description": "The \"Pending invitations\" heading is body size and weight, weaker than \"Members\" above it."
+      }
+    ]
+  },
+  "s05": {
+    "product": "Fernway",
+    "screen": "Sign up",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s05-p1",
+        "kind": "competing_primary",
+        "element": "the \"Continue with Google\" button",
+        "bbox": [
+          952,
+          256,
+          416,
+          44
+        ],
+        "severity": "P0",
+        "description": "\"Continue with Google\" is filled with the brand colour, competing with \"Create account\" as the primary action."
+      },
+      {
+        "issue_id": "s05-p2",
+        "kind": "detached_label",
+        "element": "the \"Password\" label",
+        "bbox": [
+          952,
+          521,
+          416,
+          19
+        ],
+        "severity": "P1",
+        "description": "The \"Password\" label sits ~28px above its field, detached from it."
+      }
+    ]
+  },
+  "s06": {
+    "product": "Fernway",
+    "screen": "Choose interests",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s06-p1",
+        "kind": "misaligned",
+        "element": "the \"Wildlife & safari\" card",
+        "bbox": [
+          494,
+          374,
+          228,
+          169
+        ],
+        "severity": "hygiene",
+        "description": "The \"Wildlife & safari\" card is offset ~10px to the right of its grid column."
+      },
+      {
+        "issue_id": "s06-p2",
+        "kind": "inconsistent_radius",
+        "element": "the \"Road trips\" card",
+        "bbox": [
+          728,
+          374,
+          228,
+          169
+        ],
+        "severity": "hygiene",
+        "description": "The \"Road trips\" card has square corners while the other cards are rounded."
+      },
+      {
+        "issue_id": "s06-p3",
+        "kind": "low_contrast",
+        "element": "the \"Pick at least 3…\" helper text",
+        "bbox": [
+          240,
+          141,
+          960,
+          20
+        ],
+        "severity": "P1",
+        "description": "The instruction \"Pick at least 3…\" is very light grey (~2.3:1) — it carries the rule for continuing."
+      },
+      {
+        "issue_id": "s06-p4",
+        "kind": "truncated_label",
+        "element": "the \"Food & wine tours\" card title",
+        "bbox": [
+          255,
+          306,
+          64,
+          20
+        ],
+        "severity": "P1",
+        "description": "The \"Food & wine tours\" title is cut off with an ellipsis although the card has room."
+      }
+    ]
+  },
+  "s07": {
+    "product": "Fernway",
+    "screen": "Mobile welcome",
+    "viewport": "mobile",
+    "image_size": [
+      780,
+      1688
+    ],
+    "issues": [
+      {
+        "issue_id": "s07-p1",
+        "kind": "low_contrast",
+        "element": "the \"Get started\" button",
+        "bbox": [
+          40,
+          1459,
+          700,
+          100
+        ],
+        "severity": "P0",
+        "description": "The \"Get started\" label is pale on the green fill (~2:1), so the only call to action is hard to read."
+      },
+      {
+        "issue_id": "s07-p2",
+        "kind": "tiny_tap_target",
+        "element": "the close (×) button",
+        "bbox": [
+          704,
+          100,
+          44,
+          44
+        ],
+        "severity": "P1",
+        "description": "The close button is ~22px square, well under a 44px touch target."
+      }
+    ]
+  },
+  "s08": {
+    "product": "Fernway",
+    "screen": "Mobile profile setup",
+    "viewport": "mobile",
+    "image_size": [
+      780,
+      1688
+    ],
+    "issues": [
+      {
+        "issue_id": "s08-p1",
+        "kind": "weak_hierarchy",
+        "element": "the \"Set up your profile\" title",
+        "bbox": [
+          40,
+          224,
+          700,
+          35
+        ],
+        "severity": "P1",
+        "description": "The screen title \"Set up your profile\" is body size and weight, so the page has no clear heading."
+      },
+      {
+        "issue_id": "s08-p2",
+        "kind": "detached_label",
+        "element": "the \"Home city\" label",
+        "bbox": [
+          40,
+          693,
+          700,
+          38
+        ],
+        "severity": "P1",
+        "description": "The \"Home city\" label sits ~28px above its field, detached from it."
+      },
+      {
+        "issue_id": "s08-p3",
+        "kind": "inconsistent_button",
+        "element": "the \"Skip for now\" button",
+        "bbox": [
+          40,
+          1540,
+          700,
+          88
+        ],
+        "severity": "hygiene",
+        "description": "\"Skip for now\" is a pill with a different height and corner shape from \"Finish setup\" above it."
+      }
+    ]
+  },
+  "s09": {
+    "product": "Quill",
+    "screen": "Account settings",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s09-p1",
+        "kind": "truncated_label",
+        "element": "the \"Email address\" label",
+        "bbox": [
+          293,
+          305,
+          64,
+          19
+        ],
+        "severity": "P1",
+        "description": "The \"Email address\" field label is truncated to \"Email ad…\"."
+      },
+      {
+        "issue_id": "s09-p2",
+        "kind": "spacing_rhythm",
+        "element": "the \"Time zone\" field",
+        "bbox": [
+          293,
+          434,
+          419,
+          65
+        ],
+        "severity": "hygiene",
+        "description": "An extra ~26px gap above the \"Time zone\" field breaks the form's even spacing."
+      }
+    ]
+  },
+  "s10": {
+    "product": "Quill",
+    "screen": "Notification settings",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s10-p1",
+        "kind": "low_contrast",
+        "element": "the \"Choose what Quill tells you about…\" description",
+        "bbox": [
+          293,
+          185,
+          858,
+          20
+        ],
+        "severity": "P1",
+        "description": "The section description is very light grey (~2.3:1)."
+      },
+      {
+        "issue_id": "s10-p2",
+        "kind": "misaligned",
+        "element": "the \"A document is shared with you\" row",
+        "bbox": [
+          293,
+          489,
+          858,
+          47
+        ],
+        "severity": "hygiene",
+        "description": "The \"A document is shared with you\" row and its toggles are shifted ~10px right of the others."
+      },
+      {
+        "issue_id": "s10-p3",
+        "kind": "competing_primary",
+        "element": "the \"Reset to defaults\" button",
+        "bbox": [
+          850,
+          719,
+          143,
+          36
+        ],
+        "severity": "P0",
+        "description": "\"Reset to defaults\" is styled as a filled primary beside \"Save preferences\" — two primaries, one of them destructive."
+      }
+    ]
+  },
+  "s11": {
+    "product": "Quill",
+    "screen": "Billing settings",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s11-p1",
+        "kind": "weak_hierarchy",
+        "element": "the \"Payment method\" heading",
+        "bbox": [
+          753,
+          155,
+          400,
+          18
+        ],
+        "severity": "P1",
+        "description": "The \"Payment method\" heading is body size and weight, unlike the \"Pro plan\" heading beside it."
+      },
+      {
+        "issue_id": "s11-p2",
+        "kind": "inconsistent_radius",
+        "element": "the \"Pro plan\" card",
+        "bbox": [
+          268,
+          132,
+          446,
+          197
+        ],
+        "severity": "hygiene",
+        "description": "The \"Pro plan\" card has square corners while the other cards are rounded."
+      },
+      {
+        "issue_id": "s11-p3",
+        "kind": "inconsistent_button",
+        "element": "the \"Update card\" button",
+        "bbox": [
+          753,
+          245,
+          127,
+          44
+        ],
+        "severity": "hygiene",
+        "description": "\"Update card\" is a taller pill unlike the other buttons on the page."
+      }
+    ]
+  },
+  "s12": {
+    "product": "Quill",
+    "screen": "Document editor",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s12-p1",
+        "kind": "low_contrast",
+        "element": "the \"Publish\" button",
+        "bbox": [
+          1339,
+          10,
+          81,
+          36
+        ],
+        "severity": "P0",
+        "description": "The \"Publish\" label is pale on the purple fill (~2:1)."
+      },
+      {
+        "issue_id": "s12-p2",
+        "kind": "misaligned",
+        "element": "the \"Interview notes — Maya\" sidebar item",
+        "bbox": [
+          22,
+          196,
+          225,
+          54
+        ],
+        "severity": "hygiene",
+        "description": "The \"Interview notes — Maya\" item is indented ~10px more than the other recent documents."
+      }
+    ]
+  },
+  "s13": {
+    "product": "Stackhouse",
+    "screen": "Pricing",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s13-p1",
+        "kind": "inconsistent_button",
+        "element": "the \"Contact sales\" button",
+        "bbox": [
+          940,
+          421,
+          293,
+          44
+        ],
+        "severity": "hygiene",
+        "description": "\"Contact sales\" is a taller pill unlike the other plan buttons."
+      },
+      {
+        "issue_id": "s13-p2",
+        "kind": "misaligned",
+        "element": "the \"Pro\" plan card",
+        "bbox": [
+          547,
+          253,
+          347,
+          362
+        ],
+        "severity": "hygiene",
+        "description": "The highlighted \"Pro\" card sits ~9px lower than the other plan cards."
+      },
+      {
+        "issue_id": "s13-p3",
+        "kind": "weak_hierarchy",
+        "element": "the Pro price \"$20\"",
+        "bbox": [
+          575,
+          318,
+          26,
+          17
+        ],
+        "severity": "P1",
+        "description": "The Pro price \"$20\" is body size while the other prices are large, so the recommended plan's price is the weakest."
+      },
+      {
+        "issue_id": "s13-p4",
+        "kind": "truncated_label",
+        "element": "the \"Unlimited preview deployments\" feature",
+        "bbox": [
+          599,
+          506,
+          64,
+          20
+        ],
+        "severity": "P1",
+        "description": "The \"Unlimited preview deployments\" feature is cut off to \"Unlimited p…\"."
+      }
+    ]
+  },
+  "s14": {
+    "product": "Stackhouse",
+    "screen": "Landing page hero",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s14-p1",
+        "kind": "low_contrast",
+        "element": "the hero subtitle \"Stackhouse builds, previews and deploys…\"",
+        "bbox": [
+          180,
+          312,
+          480,
+          83
+        ],
+        "severity": "P0",
+        "description": "The hero's explanatory subtitle is very light grey (~2.3:1) — it is the sentence that says what the product does."
+      },
+      {
+        "issue_id": "s14-p2",
+        "kind": "competing_primary",
+        "element": "the \"Read the docs\" button",
+        "bbox": [
+          318,
+          422,
+          145,
+          44
+        ],
+        "severity": "P0",
+        "description": "\"Read the docs\" is filled like \"Deploy now\", so the hero has two primary actions."
+      },
+      {
+        "issue_id": "s14-p3",
+        "kind": "inconsistent_radius",
+        "element": "the \"Edge everywhere\" feature card",
+        "bbox": [
+          547,
+          547,
+          347,
+          164
+        ],
+        "severity": "hygiene",
+        "description": "The \"Edge everywhere\" card has square corners unlike the other two."
+      }
+    ]
+  },
+  "s15": {
+    "product": "Stackhouse",
+    "screen": "Projects dashboard",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": [
+      {
+        "issue_id": "s15-p1",
+        "kind": "spacing_rhythm",
+        "element": "the \"api-gateway\" project row",
+        "bbox": [
+          269,
+          392,
+          687,
+          68
+        ],
+        "severity": "hygiene",
+        "description": "An extra ~26px gap above the \"api-gateway\" row breaks the list rhythm."
+      },
+      {
+        "issue_id": "s15-p2",
+        "kind": "truncated_label",
+        "element": "the \"marketing-site-v2\" project name",
+        "bbox": [
+          331,
+          176,
+          64,
+          20
+        ],
+        "severity": "P1",
+        "description": "The project name \"marketing-site-v2\" is cut off to \"marketing-…\"."
+      },
+      {
+        "issue_id": "s15-p3",
+        "kind": "low_contrast",
+        "element": "the \"Failed\" status badge",
+        "bbox": [
+          837,
+          416,
+          53,
+          21
+        ],
+        "severity": "P1",
+        "description": "The \"Failed\" badge text is very light (~2:1) on its pink fill, so the one failure is the hardest status to read."
+      }
+    ]
+  },
+  "s16": {
+    "product": "Stackhouse",
+    "screen": "Sign in",
+    "viewport": "desktop",
+    "image_size": [
+      1440,
+      900
+    ],
+    "issues": []
+  },
+  "s17": {
+    "product": "Basil",
+    "screen": "Mobile home",
+    "viewport": "mobile",
+    "image_size": [
+      780,
+      1914
+    ],
+    "issues": [
+      {
+        "issue_id": "s17-p1",
+        "kind": "tiny_tap_target",
+        "element": "the \"+\" add button on \"Heirloom tomatoes\"",
+        "bbox": [
+          312,
+          1168,
+          44,
+          44
+        ],
+        "severity": "P1",
+        "description": "The add (+) button on the first product is ~22px square, unlike the others and under a 44px target."
+      },
+      {
+        "issue_id": "s17-p2",
+        "kind": "weak_hierarchy",
+        "element": "the \"Fresh this week\" heading",
+        "bbox": [
+          40,
+          774,
+          201,
+          36
+        ],
+        "severity": "P1",
+        "description": "The \"Fresh this week\" section heading is body size and weight."
+      }
+    ]
+  },
+  "s18": {
+    "product": "Basil",
+    "screen": "Mobile cart",
+    "viewport": "mobile",
+    "image_size": [
+      780,
+      1688
+    ],
+    "issues": [
+      {
+        "issue_id": "s18-p1",
+        "kind": "competing_primary",
+        "element": "the \"Continue shopping\" button",
+        "bbox": [
+          40,
+          1528,
+          700,
+          100
+        ],
+        "severity": "P0",
+        "description": "\"Continue shopping\" is filled with the brand colour, competing with \"Checkout\"."
+      },
+      {
+        "issue_id": "s18-p2",
+        "kind": "tiny_tap_target",
+        "element": "the \"−\" quantity button on \"Heirloom tomatoes\"",
+        "bbox": [
+          218,
+          335,
+          44,
+          44
+        ],
+        "severity": "P1",
+        "description": "The first item's minus button is ~22px square, smaller than its \"+\" and under a 44px target."
+      },
+      {
+        "issue_id": "s18-p3",
+        "kind": "inconsistent_radius",
+        "element": "the \"Sourdough loaf\" cart item",
+        "bbox": [
+          40,
+          435,
+          700,
+          207
+        ],
+        "severity": "hygiene",
+        "description": "The \"Sourdough loaf\" item card has square corners unlike the others."
+      }
+    ]
+  },
+  "s19": {
+    "product": "Basil",
+    "screen": "Mobile checkout",
+    "viewport": "mobile",
+    "image_size": [
+      780,
+      1688
+    ],
+    "issues": [
+      {
+        "issue_id": "s19-p1",
+        "kind": "detached_label",
+        "element": "the \"Postcode\" label",
+        "bbox": [
+          402,
+          433,
+          338,
+          38
+        ],
+        "severity": "P1",
+        "description": "The \"Postcode\" label sits ~28px above its field and is misaligned with \"City\" beside it."
+      },
+      {
+        "issue_id": "s19-p2",
+        "kind": "low_contrast",
+        "element": "the delivery fee note \"Delivery fee is charged…\"",
+        "bbox": [
+          40,
+          1040,
+          700,
+          70
+        ],
+        "severity": "P1",
+        "description": "The delivery-fee note is very light grey (~2.3:1)."
+      },
+      {
+        "issue_id": "s19-p3",
+        "kind": "truncated_label",
+        "element": "the \"Tomorrow morning (8–10am)\" slot",
+        "bbox": [
+          126,
+          849,
+          128,
+          41
+        ],
+        "severity": "P1",
+        "description": "The selected slot \"Tomorrow morning (8–10am)\" is cut off, hiding the time."
+      }
+    ]
+  },
+  "s20": {
+    "product": "Basil",
+    "screen": "Order confirmation",
+    "viewport": "mobile",
+    "image_size": [
+      780,
+      1688
+    ],
+    "issues": []
+  }
+}

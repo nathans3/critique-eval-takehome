@@ -1,0 +1,97 @@
+{
+  "screen": "s19",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s19-1",
+      "priority": "P0",
+      "element": "Selected delivery slot option \"Tomorr...\"",
+      "bbox": [
+        40,
+        822,
+        700,
+        94
+      ],
+      "category": "clarity",
+      "problem": "The selected slot label is truncated to \"Tomorr...\" so the user can't tell which slot is chosen, and it is indistinguishable from the afternoon option.",
+      "fix": "Show the full label \"Tomorrow morning (8–10am)\" or wrap it onto two lines instead of truncating.",
+      "why": "Users must be able to confirm the exact delivery time they are paying for."
+    },
+    {
+      "finding_id": "a1-s19-2",
+      "priority": "P1",
+      "element": "Postcode field and its label next to the City field",
+      "bbox": [
+        402,
+        438,
+        338,
+        168
+      ],
+      "category": "alignment",
+      "problem": "The Postcode input sits about 44px lower than the City input, so the two side-by-side fields are misaligned and the label gap is inconsistent.",
+      "fix": "Use the same label-to-input spacing so both inputs share the same top edge at y≈483.",
+      "why": "Misaligned fields in a row look broken and disrupt scanning of the form."
+    },
+    {
+      "finding_id": "a1-s19-3",
+      "priority": "P1",
+      "element": "Delivery fee note \"Delivery fee is charged when your order is packed. Free over £25.\"",
+      "bbox": [
+        40,
+        1042,
+        690,
+        64
+      ],
+      "category": "contrast",
+      "problem": "The light grey small text on white has very low contrast, and it carries important fee information.",
+      "fix": "Darken the text to a mid-dark grey (at least 4.5:1 contrast) and keep it readable at its size.",
+      "why": "Low-contrast fee information is easily missed and fails accessibility standards."
+    },
+    {
+      "finding_id": "a1-s19-4",
+      "priority": "P1",
+      "element": "Delivery slot prices (£2.99, £1.99, £1.99)",
+      "bbox": [
+        634,
+        742,
+        78,
+        252
+      ],
+      "category": "contrast",
+      "problem": "Prices are in lighter grey than the labels, making cost differences between slots less legible.",
+      "fix": "Use the primary text color for prices, or at least a darker grey.",
+      "why": "Price is a key factor in choosing a slot and should be easy to compare."
+    },
+    {
+      "finding_id": "a1-s19-5",
+      "priority": "hygiene",
+      "element": "Empty space between the Payment card and the Total bar",
+      "bbox": [
+        0,
+        1302,
+        780,
+        136
+      ],
+      "category": "spacing",
+      "problem": "A large unexplained gap separates the content from the footer, and the Total row is separated from the button only by a thin faint divider.",
+      "fix": "Tighten the spacing, and give the footer a clearer separation, such as a stronger border or shadow.",
+      "why": "Clear grouping of the total with the action makes the summary easier to read."
+    },
+    {
+      "finding_id": "a1-s19-6",
+      "priority": "hygiene",
+      "element": "\"Change\" link in the Payment card",
+      "bbox": [
+        606,
+        1240,
+        106,
+        32
+      ],
+      "category": "sizing",
+      "problem": "The Change link is small text with no padding or button affordance, making a tight tap target.",
+      "fix": "Enlarge the tap area to at least 44px high and add padding.",
+      "why": "Small tap targets cause mis-taps on mobile."
+    }
+  ]
+}

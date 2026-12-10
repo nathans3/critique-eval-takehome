@@ -1,0 +1,97 @@
+{
+  "screen": "s20",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        44
+      ],
+      "category": "sizing",
+      "problem": "The close icon is a thin, small glyph about 24px wide, with no visible tap area and low emphasis.",
+      "fix": "Enlarge the hit area to at least 44x44pt and use a heavier stroke or a subtle circular background.",
+      "why": "Small targets are easy to miss, and this is the only way to dismiss the screen."
+    },
+    {
+      "finding_id": "a5-s20-2",
+      "priority": "P1",
+      "element": "Order summary card (Order, Items, Delivery to, Total paid)",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "contrast",
+      "problem": "The card fill (#F8F9FB-ish) is almost the same as the white background, and the grey labels are fairly light, so the card barely reads as a container.",
+      "fix": "Add a 1px border or slightly darker fill and darken the label grey.",
+      "why": "Key order details need to be clearly grouped and legible at a glance."
+    },
+    {
+      "finding_id": "a5-s20-3",
+      "priority": "P1",
+      "element": "\"You'll get a text when your driver is 10 minutes away.\" note",
+      "bbox": [
+        72,
+        984,
+        636,
+        34
+      ],
+      "category": "contrast",
+      "problem": "This small grey text is low in contrast and small, though it carries useful information about what happens next.",
+      "fix": "Darken the text to the secondary text color and increase it to about 16px, or add an icon to give it presence.",
+      "why": "Users can miss the notification expectation, which may cause confusion about delivery."
+    },
+    {
+      "finding_id": "a5-s20-4",
+      "priority": "P1",
+      "element": "\"We'll deliver tomorrow between 8 and 10am.\" subtitle",
+      "bbox": [
+        68,
+        570,
+        646,
+        40
+      ],
+      "category": "hierarchy",
+      "problem": "The delivery window is the most important information but is rendered as light grey subtitle text, weaker than the card data.",
+      "fix": "Darken it and give the time window a medium or semibold weight.",
+      "why": "Users want to know when their order arrives, and it should stand out."
+    },
+    {
+      "finding_id": "a5-s20-5",
+      "priority": "hygiene",
+      "element": "Empty space between the note and the buttons",
+      "bbox": [
+        40,
+        1040,
+        700,
+        360
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the content from the bottom buttons, so the screen feels disconnected and top-heavy.",
+      "fix": "Rebalance by shifting the content block down or tightening the vertical rhythm, keeping the buttons pinned.",
+      "why": "A more cohesive layout makes the actions feel related to the confirmation."
+    },
+    {
+      "finding_id": "a5-s20-6",
+      "priority": "hygiene",
+      "element": "\"Back to home\" secondary button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "consistency",
+      "problem": "The button's light grey border is faint, and its 20px gap to the primary button is tight, with similar size and shape making them compete.",
+      "fix": "Use a darker outline or make it a text button, and increase the spacing slightly.",
+      "why": "A clearer primary/secondary distinction reduces mis-taps and speeds up decisions."
+    }
+  ]
+}

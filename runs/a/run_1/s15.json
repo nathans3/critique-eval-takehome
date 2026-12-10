@@ -1,0 +1,97 @@
+{
+  "screen": "s15",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on the api-gateway row",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is rendered in faint pale red text on a pale red fill, so it looks disabled and is far less legible than the other badges.",
+      "fix": "Use a saturated red text color (and stronger fill or border) that meets 4.5:1 contrast, matching the weight of the Ready and Building badges.",
+      "why": "Failure is the one status users must notice immediately, and it is currently the weakest element in the list."
+    },
+    {
+      "finding_id": "a1-s15-2",
+      "priority": "P1",
+      "element": "First project row name \"marketi...\"",
+      "bbox": [
+        331,
+        178,
+        66,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The project name is truncated even though there is plenty of horizontal space in the row, so the project can't be identified.",
+      "fix": "Remove the artificial max-width and show the full name (e.g. marketing-site-v2), truncating only when space runs out and adding a tooltip.",
+      "why": "The project name is the primary identifier and the activity feed refers to marketing-site-v2 in full."
+    },
+    {
+      "finding_id": "a1-s15-3",
+      "priority": "P1",
+      "element": "\"dashboard-app\" row",
+      "bbox": [
+        269,
+        299,
+        687,
+        93
+      ],
+      "category": "spacing",
+      "problem": "The row is much taller than the others, with a large empty band under the content, so the list rhythm breaks and the content looks off-center.",
+      "fix": "Set a consistent row height of about 68px and vertically center content.",
+      "why": "Uneven row heights make the list look broken and harder to scan."
+    },
+    {
+      "finding_id": "a1-s15-4",
+      "priority": "P1",
+      "element": "Progress bars under \"Bandwidth\" and \"Build minutes\"",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The fill lengths don't match the values: 312 GB/1 TB is ~31% and 1,840/6,000 is ~31%, but the bars look nearly identical with no thresholds or percent labels, and the track is barely visible.",
+      "fix": "Add a percent label, make the track more visible, and use color changes as usage nears limits.",
+      "why": "Users can't quickly judge how close they are to plan limits."
+    },
+    {
+      "finding_id": "a1-s15-5",
+      "priority": "P1",
+      "element": "\"Recent activity\" list items",
+      "bbox": [
+        992,
+        330,
+        300,
+        70
+      ],
+      "category": "hierarchy",
+      "problem": "Activity entries are small, light gray, and have no timestamps, icons, or distinction for the failed build, so they are indistinct.",
+      "fix": "Add status icons and timestamps, emphasize names, and highlight the failure in red.",
+      "why": "The feed should surface important events such as the failed build."
+    },
+    {
+      "finding_id": "a1-s15-6",
+      "priority": "hygiene",
+      "element": "Row avatar letter tiles (M, D, D, A, B, S)",
+      "bbox": [
+        287,
+        180,
+        32,
+        32
+      ],
+      "category": "consistency",
+      "problem": "All tiles use the same gray background with a single letter, so they provide no differentiation, and two different projects share \"D\".",
+      "fix": "Use distinct colors or project icons per project.",
+      "why": "Differentiated avatars help scanning and recognition."
+    }
+  ]
+}

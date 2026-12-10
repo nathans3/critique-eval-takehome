@@ -1,0 +1,97 @@
+{
+  "screen": "s09",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s09-1",
+      "priority": "P1",
+      "element": "\"Email a...\" field label",
+      "bbox": [
+        293,
+        306,
+        60,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Email a...\" even though there is plenty of room for the full \"Email address\".",
+      "fix": "Show the full label \"Email address\" without truncation.",
+      "why": "A truncated label looks broken and makes the field's purpose less clear."
+    },
+    {
+      "finding_id": "a5-s09-2",
+      "priority": "P1",
+      "element": "Time zone and Language row",
+      "bbox": [
+        293,
+        409,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone and Language fields sit at different vertical positions: Time zone is about 26px lower than Language, because the email helper text pushes only the left column down.",
+      "fix": "Align both labels and inputs on one baseline, for example by placing the helper text so it doesn't offset the next row.",
+      "why": "Misaligned fields in a two-column grid look like a mistake and break the scanning rhythm."
+    },
+    {
+      "finding_id": "a5-s09-3",
+      "priority": "P1",
+      "element": "\"Delete account\" card",
+      "bbox": [
+        268,
+        633,
+        908,
+        92
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive section has the same title and button label, and it sits right under the profile card with the same card styling and little separation.",
+      "fix": "Give the section a distinct danger treatment, such as a red-tinted border or a \"Danger zone\" heading, with more space above it, and make the button label specific (e.g. \"Delete my account\").",
+      "why": "Clearer separation and distinct labelling reduce the risk of accidental destructive actions."
+    },
+    {
+      "finding_id": "a5-s09-4",
+      "priority": "hygiene",
+      "element": "Dropdown arrows in the Time zone and Language selects",
+      "bbox": [
+        691,
+        474,
+        8,
+        8
+      ],
+      "category": "sizing",
+      "problem": "The caret icons are tiny, about 5px, and look faint compared to the 15px text.",
+      "fix": "Enlarge the carets to about 12–16px with a stronger stroke color.",
+      "why": "A more visible affordance makes it clear the fields are selects."
+    },
+    {
+      "finding_id": "a5-s09-5",
+      "priority": "hygiene",
+      "element": "Helper text \"We'll send a confirmation if you change it.\"",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The helper text is small (about 12px) and light gray, so it is hard to read.",
+      "fix": "Increase it to 13px and use a darker gray.",
+      "why": "Small, low-contrast text is hard to read, and this note is important."
+    },
+    {
+      "finding_id": "a5-s09-6",
+      "priority": "hygiene",
+      "element": "\"Last saved 3 minutes ago\" status and Cancel/Save row",
+      "bbox": [
+        293,
+        556,
+        858,
+        36
+      ],
+      "category": "consistency",
+      "problem": "The status text is gray and lighter than the other secondary text, and the Cancel button's border is faint.",
+      "fix": "Match the secondary text color to the other helper text and strengthen the Cancel border.",
+      "why": "Consistent styling makes the footer look cohesive and keeps both actions visible."
+    }
+  ]
+}

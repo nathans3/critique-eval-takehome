@@ -1,0 +1,127 @@
+{
+  "screen": "s20",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon button, top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon-only close button is small, has no label, and sits in the top corner far from the thumb, so the tap target is hard to hit and its destination is unclear.",
+      "fix": "Enlarge the hit area to at least 44x44px and make it clear where it leads, for example by pairing it with a 'Done' label or relying on 'Back to home'.",
+      "why": "Small, ambiguous corner icons are easy to miss and users can't tell whether closing leaves the order intact."
+    },
+    {
+      "finding_id": "b1-s20-2",
+      "priority": "P1",
+      "element": "Order summary card values (\"6\", \"14 Elm Row, Edinburgh\")",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "clarity",
+      "problem": "The card shows only an item count of '6' with no way to see what was ordered, and the card is not tappable.",
+      "fix": "Make 'Items' expandable or add a 'View items' link that shows the list of products.",
+      "why": "Users want to verify what they ordered on a confirmation screen, and a bare number doesn't let them."
+    },
+    {
+      "finding_id": "b1-s20-3",
+      "priority": "P1",
+      "element": "Subtitle \"We'll deliver tomorrow between 8 and 10am.\"",
+      "bbox": [
+        68,
+        570,
+        644,
+        40
+      ],
+      "category": "hierarchy",
+      "problem": "The delivery window is the most important fact on the screen but is set in light grey regular text, visually weaker than the order-number row.",
+      "fix": "Use a darker colour and medium weight, or move the window into the summary card as a bolded 'Delivery' row with the date.",
+      "why": "Users came to learn when their order arrives, and 'tomorrow' without a date is easy to misread."
+    },
+    {
+      "finding_id": "b1-s20-4",
+      "priority": "P1",
+      "element": "Helper text \"You'll get a text when your driver is 10 minutes away.\"",
+      "bbox": [
+        72,
+        984,
+        637,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The small mid-grey text on white has low-ish contrast and doesn't say which phone number will receive the text.",
+      "fix": "Darken the text to a higher-contrast grey and include the masked phone number with a 'Change' link.",
+      "why": "Important notification information needs to be legible and verifiable."
+    },
+    {
+      "finding_id": "b1-s20-5",
+      "priority": "hygiene",
+      "element": "Summary card labels (\"Order\", \"Items\", \"Delivery to\")",
+      "bbox": [
+        72,
+        712,
+        140,
+        146
+      ],
+      "category": "contrast",
+      "problem": "Light grey labels on a pale grey card have weak contrast.",
+      "fix": "Darken the label colour so it meets 4.5:1 against the card background.",
+      "why": "Low-contrast text is hard to read, especially in bright light on mobile."
+    },
+    {
+      "finding_id": "b1-s20-6",
+      "priority": "hygiene",
+      "element": "Order number \"#BSL-58213\"",
+      "bbox": [
+        538,
+        712,
+        170,
+        32
+      ],
+      "category": "clarity",
+      "problem": "The order number can't be copied and there is no hint that it's tappable or useful.",
+      "fix": "Add a copy icon or make it selectable with a 'Copied' confirmation.",
+      "why": "Users often need the reference for support queries."
+    },
+    {
+      "finding_id": "b1-s20-7",
+      "priority": "hygiene",
+      "element": "Empty space between helper text and buttons",
+      "bbox": [
+        40,
+        1040,
+        700,
+        360
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the content from the actions, while the top of the screen is also loosely spaced.",
+      "fix": "Rebalance the layout by tightening the vertical rhythm or using the space for a map or ETA preview.",
+      "why": "Large dead areas make the content feel disconnected from the actions."
+    },
+    {
+      "finding_id": "b1-s20-8",
+      "priority": "hygiene",
+      "element": "Success checkmark circle",
+      "bbox": [
+        302,
+        272,
+        176,
+        176
+      ],
+      "category": "consistency",
+      "problem": "The success icon uses a brown-red check on a peach circle, a colour that reads as warning or error rather than success.",
+      "fix": "Use a green success palette, or confirm that the brand colour is deliberately used for success.",
+      "why": "Colour conveys status, and red-orange tones can undermine the 'success' message."
+    }
+  ]
+}

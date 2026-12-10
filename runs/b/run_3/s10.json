@@ -1,0 +1,142 @@
+{
+  "screen": "s10",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s10-1",
+      "priority": "P0",
+      "element": "\"A document is shared with you\" row and its toggles",
+      "bbox": [
+        293,
+        442,
+        868,
+        48
+      ],
+      "category": "alignment",
+      "problem": "This row is indented about 10px and its toggles are shifted right, so they sit outside the EMAIL/PUSH columns and the row divider overshoots the card's content edge.",
+      "fix": "Align the label to the 293px left edge and put the toggles back at the same x positions as the other rows, ending at 1151px.",
+      "why": "Misaligned toggles under the EMAIL/PUSH headers make it easy to read or change the wrong channel."
+    },
+    {
+      "finding_id": "b3-s10-2",
+      "priority": "P1",
+      "element": "\"Reset to defaults\" and \"Save preferences\" buttons",
+      "bbox": [
+        850,
+        719,
+        301,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons use the same filled purple style, so the destructive secondary action looks as important as the primary Save.",
+      "fix": "Make Reset to defaults a secondary outline or text button and keep Save preferences as the only filled button.",
+      "why": "Equal weight invites accidental resets and slows the user's choice of primary action."
+    },
+    {
+      "finding_id": "b3-s10-3",
+      "priority": "P1",
+      "element": "Toggle switches (Email and Push columns)",
+      "bbox": [
+        1050,
+        265,
+        102,
+        404
+      ],
+      "category": "clarity",
+      "problem": "The toggles have no visible text labels or on/off state, and off toggles are pale grey on white with low contrast.",
+      "fix": "Darken the off-state track and thumb outline, and add accessible labels such as \"Email: Someone mentions you\".",
+      "why": "Users can't tell at a glance which toggles are off and assistive tech can't name them."
+    },
+    {
+      "finding_id": "b3-s10-4",
+      "priority": "P1",
+      "element": "EMAIL and PUSH column headers",
+      "bbox": [
+        1046,
+        160,
+        104,
+        18
+      ],
+      "category": "alignment",
+      "problem": "The small headers are centered over neither toggle column precisely and sit far from the lower rows, with no sticky behavior or per-section repetition.",
+      "fix": "Center each header over its toggle column and make them larger or repeat them per section.",
+      "why": "Users must trace across a long row back to the header to know which channel a toggle controls."
+    },
+    {
+      "finding_id": "b3-s10-5",
+      "priority": "P1",
+      "element": "Card subtitle \"Choose what Quill tells you about…\"",
+      "bbox": [
+        293,
+        187,
+        594,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The light grey helper text on white has low contrast, and it mentions a \"bell menu\" that isn't visible on screen.",
+      "fix": "Darken the text to at least 4.5:1 contrast and clarify or link where the bell menu is.",
+      "why": "Low contrast hurts legibility and the reference to an unseen control confuses users."
+    },
+    {
+      "finding_id": "b3-s10-6",
+      "priority": "P1",
+      "element": "Tabs: Account, Notifications, Billing, Integrations",
+      "bbox": [
+        268,
+        84,
+        908,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Inactive tabs are mid-grey and small, and differ only slightly from the active tab apart from the underline.",
+      "fix": "Darken inactive tab text and make the active tab bolder.",
+      "why": "A clearer active state helps orientation within settings."
+    },
+    {
+      "finding_id": "b3-s10-7",
+      "priority": "hygiene",
+      "element": "Sidebar nav icons and labels",
+      "bbox": [
+        14,
+        78,
+        203,
+        108
+      ],
+      "category": "sizing",
+      "problem": "The icons are tiny and thin, and the Documents and Shared with me labels are low in contrast.",
+      "fix": "Increase icon size and stroke weight and darken inactive labels.",
+      "why": "Better legibility and larger targets make navigation easier."
+    },
+    {
+      "finding_id": "b3-s10-8",
+      "priority": "hygiene",
+      "element": "Section headings (Comments and mentions, Sharing, Product updates)",
+      "bbox": [
+        293,
+        228,
+        181,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The section headings are only slightly larger than the row labels and sit close to the card title in weight.",
+      "fix": "Add more space above each heading and differentiate them with size or color.",
+      "why": "Stronger grouping makes the long list easier to scan."
+    },
+    {
+      "finding_id": "b3-s10-9",
+      "priority": "hygiene",
+      "element": "Footer note \"Changes apply to all your devices.\"",
+      "bbox": [
+        293,
+        729,
+        222,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The note sits next to the buttons and is easy to miss, and it's unclear whether changes are saved instantly or only after Save.",
+      "fix": "Reword to say changes take effect after saving, and move it closer to the Save button.",
+      "why": "Clear save behavior prevents users from leaving without saving."
+    }
+  ]
+}

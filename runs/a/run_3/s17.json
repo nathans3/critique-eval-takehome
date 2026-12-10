@@ -1,0 +1,97 @@
+{
+  "screen": "s17",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s17-1",
+      "priority": "P1",
+      "element": "Add (+) buttons on product cards, esp. Heirloom tomatoes",
+      "bbox": [
+        311,
+        1167,
+        46,
+        46
+      ],
+      "category": "consistency",
+      "problem": "The add button on the tomatoes card is a small 46px square, while the other three are 68px, so the same action varies in size and sits at a different baseline.",
+      "fix": "Use one add button size (about 48-56px) across all cards and align the price rows to the same y position.",
+      "why": "Inconsistent primary actions look broken and the small target is harder to tap."
+    },
+    {
+      "finding_id": "a3-s17-2",
+      "priority": "P1",
+      "element": "Product images in cards (pink, yellow, grey, green blocks)",
+      "bbox": [
+        42,
+        838,
+        334,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The product images are flat color blocks with no photo or illustration, so users can't see what the product looks like.",
+      "fix": "Replace the placeholders with real product photos or illustrations on a neutral background.",
+      "why": "Grocery shoppers rely on imagery to identify and trust items."
+    },
+    {
+      "finding_id": "a3-s17-3",
+      "priority": "P1",
+      "element": "Promo banner text \"Code BASIL20 · ends Sunday\"",
+      "bbox": [
+        77,
+        534,
+        353,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Thin white small text sits on a mid-orange gradient, giving weak contrast especially on the lighter right side, and the banner has no CTA.",
+      "fix": "Darken the gradient or increase the text weight and size, and add a clear CTA button such as \"Shop now\" or a copy-code action.",
+      "why": "The promo code is the key information and must be readable and actionable."
+    },
+    {
+      "finding_id": "a3-s17-4",
+      "priority": "P1",
+      "element": "Inactive bottom nav labels (Search, Saved, Cart)",
+      "bbox": [
+        250,
+        1770,
+        480,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The grey icons and small labels are low in contrast on white and look faint next to the active Home item.",
+      "fix": "Darken the inactive color to at least 4.5:1 contrast and use a slightly larger label size.",
+      "why": "Navigation must be legible at a glance."
+    },
+    {
+      "finding_id": "a3-s17-5",
+      "priority": "hygiene",
+      "element": "Category chips row (\"Pantry\" cut off)",
+      "bbox": [
+        40,
+        670,
+        700,
+        64
+      ],
+      "category": "clarity",
+      "problem": "The Pantry chip is clipped at the right edge, with a hard cut rather than a fade, and the \"All\" chip's selected state is subtle.",
+      "fix": "Add a fade or bleed the row to the screen edge, and make the selected chip filled with stronger contrast.",
+      "why": "Clear scroll affordance and selection state improve filtering clarity."
+    },
+    {
+      "finding_id": "a3-s17-6",
+      "priority": "hygiene",
+      "element": "Carousel pagination dots",
+      "bbox": [
+        333,
+        622,
+        116,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The inactive dots are tiny and pale grey, almost invisible against the white background.",
+      "fix": "Darken the inactive dots and enlarge them slightly.",
+      "why": "Users need a visible cue that more promos exist."
+    }
+  ]
+}

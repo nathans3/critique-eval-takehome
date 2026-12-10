@@ -1,0 +1,97 @@
+{
+  "screen": "s09",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s09-1",
+      "priority": "P1",
+      "element": "The \"Email a...\" field label",
+      "bbox": [
+        293,
+        307,
+        60,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Email a...\" even though there is plenty of room, so the field name is incomplete.",
+      "fix": "Show the full label \"Email address\" and remove the truncation.",
+      "why": "A clipped label looks broken and makes the field harder to identify."
+    },
+    {
+      "finding_id": "a2-s09-2",
+      "priority": "P1",
+      "element": "Time zone and Language row (selects)",
+      "bbox": [
+        293,
+        408,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone and Language fields sit at different vertical positions (labels at y=443 vs y=417, inputs at 459 vs 433), so the row is misaligned.",
+      "fix": "Align both fields to the same top edge, and put the email helper text where it does not push the Time zone field down.",
+      "why": "Staggered fields break the grid and make the form look sloppy."
+    },
+    {
+      "finding_id": "a2-s09-3",
+      "priority": "P1",
+      "element": "Cancel and \"Save changes\" buttons",
+      "bbox": [
+        940,
+        556,
+        211,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Cancel has a bold label and a full border, so it competes with the primary button, and the footer \"Last saved\" text is low-emphasis.",
+      "fix": "Make Cancel a lighter secondary or ghost style with regular-weight text.",
+      "why": "A clear primary action reduces hesitation when saving."
+    },
+    {
+      "finding_id": "a2-s09-4",
+      "priority": "P1",
+      "element": "The \"Delete account\" button and card",
+      "bbox": [
+        1021,
+        661,
+        130,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive button has a faint pink border and red text on white, so it is weak, and the card repeats the heading and button label.",
+      "fix": "Strengthen the border and contrast, and keep it clearly separate from the form actions, with a label such as \"Delete account…\" that leads to a confirmation step.",
+      "why": "Destructive actions need to be unmistakable and deliberate."
+    },
+    {
+      "finding_id": "a2-s09-5",
+      "priority": "hygiene",
+      "element": "Dropdown arrows in Time zone and Language selects",
+      "bbox": [
+        690,
+        474,
+        10,
+        10
+      ],
+      "category": "sizing",
+      "problem": "The chevrons are tiny and faint compared with the 15px field text.",
+      "fix": "Enlarge the chevrons to about 16px and use a darker gray.",
+      "why": "A visible affordance makes it clear the fields are dropdowns."
+    },
+    {
+      "finding_id": "a2-s09-6",
+      "priority": "hygiene",
+      "element": "Helper text \"We'll send a confirmation if you change it.\"",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The helper text is very small, light gray text.",
+      "fix": "Increase it to 13px and use a darker gray.",
+      "why": "Small low-contrast text is hard to read, and it carries information about a consequence."
+    }
+  ]
+}

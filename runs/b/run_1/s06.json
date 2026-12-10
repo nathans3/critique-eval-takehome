@@ -1,0 +1,142 @@
+{
+  "screen": "s06",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s06-1",
+      "priority": "P0",
+      "element": "\"Food & ...\" card label",
+      "bbox": [
+        255,
+        307,
+        100,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The category name is truncated to \"Food & ...\" even though the card has plenty of free space, so the user can't tell what the option is.",
+      "fix": "Show the full name (e.g. \"Food & drink\") by letting the label wrap or by removing the truncation.",
+      "why": "Users can't confidently select an option they can't read."
+    },
+    {
+      "finding_id": "b1-s06-2",
+      "priority": "P1",
+      "element": "Subtitle \"Pick at least 3 so we can tailor your recommendations.\"",
+      "bbox": [
+        240,
+        143,
+        352,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The key instruction is pale grey, small text on white, with very low contrast.",
+      "fix": "Darken it to a mid-dark grey (at least 4.5:1) and increase the size slightly.",
+      "why": "It holds the selection requirement, and users may miss it."
+    },
+    {
+      "finding_id": "b1-s06-3",
+      "priority": "P1",
+      "element": "Second-row cards \"Wildlife & safari\" and \"Road trips\"",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "The cards are misaligned: Wildlife & safari is shifted right by about 10px and has an uneven gap to Road trips, which has no rounded corners and sits flush against it, while other columns are aligned.",
+      "fix": "Put every card on the same grid with equal gutters and the same corner radius and border.",
+      "why": "The broken grid looks like a bug and reduces trust."
+    },
+    {
+      "finding_id": "b1-s06-4",
+      "priority": "P1",
+      "element": "Unselected radio circles on cards",
+      "bbox": [
+        431,
+        500,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The empty selection circles have a very faint light-grey outline that is barely visible against the white card.",
+      "fix": "Use a darker border (about 3:1 contrast) for the unselected state.",
+      "why": "Users need to see that the cards are selectable and what is still unselected."
+    },
+    {
+      "finding_id": "b1-s06-5",
+      "priority": "P1",
+      "element": "\"Continue\" button and \"3 selected\" counter",
+      "bbox": [
+        1013,
+        576,
+        187,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The counter doesn't relate the count to the minimum of 3 and gives no sign of whether Continue is enabled or disabled when fewer are selected.",
+      "fix": "Show \"3 of 3 minimum selected\" and define a disabled state for Continue until the minimum is reached.",
+      "why": "Users learn why they can or can't proceed."
+    },
+    {
+      "finding_id": "b1-s06-6",
+      "priority": "P1",
+      "element": "Card color thumbnails",
+      "bbox": [
+        240,
+        189,
+        960,
+        355
+      ],
+      "category": "clarity",
+      "problem": "The cards show only flat color blocks instead of images or icons, so they give no visual cue about each trip type.",
+      "fix": "Replace the blocks with representative photos or icons.",
+      "why": "Imagery helps users recognise and pick categories quickly and makes the screen feel finished."
+    },
+    {
+      "finding_id": "b1-s06-7",
+      "priority": "hygiene",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        64,
+        24
+      ],
+      "category": "consistency",
+      "problem": "Back is plain text with no button affordance and sits misaligned with the left edge of the cards because of its padding.",
+      "fix": "Give it a clear secondary-button or link style and align its text to the 240px edge.",
+      "why": "Controls should look clickable and align with the content grid."
+    },
+    {
+      "finding_id": "b1-s06-8",
+      "priority": "hygiene",
+      "element": "\"Step 2 of 3\" indicator",
+      "bbox": [
+        1328,
+        24,
+        73,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The step indicator is small grey text with no progress bar, set far from the content.",
+      "fix": "Add a progress bar or step dots near the heading and darken the text.",
+      "why": "Progress is easier to grasp at a glance."
+    },
+    {
+      "finding_id": "b1-s06-9",
+      "priority": "hygiene",
+      "element": "Empty area below the footer actions",
+      "bbox": [
+        0,
+        640,
+        1440,
+        260
+      ],
+      "category": "spacing",
+      "problem": "The content sits in the top two-thirds of the page, leaving a large empty area below, and the Continue action isn't anchored.",
+      "fix": "Anchor the action bar to the bottom of the viewport or vertically balance the layout.",
+      "why": "A stable action location improves flow."
+    }
+  ]
+}

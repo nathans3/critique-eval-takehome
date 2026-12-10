@@ -1,0 +1,142 @@
+{
+  "screen": "s07",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light periwinkle-blue label on the dark green button has very low contrast and looks disabled or off-brand.",
+      "fix": "Set the label to white (or near-white) on the green fill.",
+      "why": "The primary call to action must be instantly legible, or users may not notice or trust it."
+    },
+    {
+      "finding_id": "b2-s07-2",
+      "priority": "P1",
+      "element": "Hero image card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The hero is an empty gradient with no photo or illustration, so it doesn't show what the product delivers, and it takes up about 35% of the screen.",
+      "fix": "Add a Lisbon photo or itinerary preview in the card, or shrink the card to give the copy more room.",
+      "why": "A blank placeholder-looking area wastes prime space and weakens the value proposition."
+    },
+    {
+      "finding_id": "b2-s07-3",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "sizing",
+      "problem": "The secondary sign-in action is small, light grey plain text with no button affordance and a small tap target.",
+      "fix": "Make it a text button with at least 44pt height, darker color, and a verb like \"Log in\".",
+      "why": "Returning users need to find and tap it easily, and low contrast makes it look inactive."
+    },
+    {
+      "finding_id": "b2-s07-4",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "A close button on the first welcome screen is unexplained: it is unclear what is being dismissed and where the user lands afterward, and the icon is small.",
+      "fix": "Replace with a labelled \"Skip\" action, or remove it; make the tap target at least 44×44.",
+      "why": "Ambiguous exits on onboarding can cause accidental abandonment and confusion."
+    },
+    {
+      "finding_id": "b2-s07-5",
+      "priority": "P1",
+      "element": "Pagination dots",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The inactive dots are tiny and very pale grey on white, so the number of steps is hard to see.",
+      "fix": "Darken the inactive dots and enlarge them slightly.",
+      "why": "Users need to see progress and know that more onboarding screens follow."
+    },
+    {
+      "finding_id": "b2-s07-6",
+      "priority": "P1",
+      "element": "Body text \"Tell us what you love...\"",
+      "bbox": [
+        40,
+        1112,
+        640,
+        90
+      ],
+      "category": "contrast",
+      "problem": "The mid-grey body text is lighter than the heading and has only moderate contrast, with an awkward line break leaving \"stays and tours around it.\"",
+      "fix": "Darken the gray to at least 7:1 and tighten the copy so lines break more evenly.",
+      "why": "Supporting copy explains the value proposition and should be easy to read."
+    },
+    {
+      "finding_id": "b2-s07-7",
+      "priority": "hygiene",
+      "element": "Empty space between pagination dots and \"Get started\" button",
+      "bbox": [
+        40,
+        1290,
+        700,
+        160
+      ],
+      "category": "spacing",
+      "problem": "Large dead space sits below the dots while the top of the screen also has a big gap above the hero, so vertical rhythm feels uneven.",
+      "fix": "Rebalance spacing, e.g. move the dots closer to the CTA or enlarge the hero.",
+      "why": "Consistent spacing groups related elements and makes the layout feel intentional."
+    },
+    {
+      "finding_id": "b2-s07-8",
+      "priority": "hygiene",
+      "element": "\"Lisbon · 4 days\" caption on hero",
+      "bbox": [
+        88,
+        794,
+        282,
+        46
+      ],
+      "category": "contrast",
+      "problem": "White text sits on the light green end of the gradient, giving weaker contrast than on the dark end.",
+      "fix": "Add a subtle dark scrim or darken the gradient at the bottom.",
+      "why": "Text over gradients should maintain contrast across the whole area."
+    },
+    {
+      "finding_id": "b2-s07-9",
+      "priority": "hygiene",
+      "element": "Pagination dots alignment",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "alignment",
+      "problem": "The dots are left-aligned while the CTA and secondary link are centered, creating mixed alignment in the lower section.",
+      "fix": "Center the dots, or left-align everything consistently.",
+      "why": "Consistent alignment makes the layout feel more cohesive."
+    }
+  ]
+}

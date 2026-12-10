@@ -1,0 +1,97 @@
+{
+  "screen": "s07",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light periwinkle-blue label on the dark green button has poor contrast and a clashing hue.",
+      "fix": "Set the label to white (or near-white) on the dark green fill.",
+      "why": "The primary call to action must be instantly legible, and this one looks disabled."
+    },
+    {
+      "finding_id": "a3-s07-2",
+      "priority": "P1",
+      "element": "Hero gradient card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The large card is an empty gradient with no photo or illustration, so it does not show what the product does and wastes most of the screen.",
+      "fix": "Put a real Lisbon image or itinerary preview in the card, with a scrim behind the caption.",
+      "why": "The hero should communicate the value of the app, and the caption is meaningless without imagery."
+    },
+    {
+      "finding_id": "a3-s07-3",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "hierarchy",
+      "problem": "The sign-in path is small, gray plain text with no button affordance and sits close to the bottom edge.",
+      "fix": "Make it a clearer text button with darker color or semibold weight, a larger tap area, and more bottom margin.",
+      "why": "Returning users need to find and tap it easily."
+    },
+    {
+      "finding_id": "a3-s07-4",
+      "priority": "P1",
+      "element": "Pagination dots",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The inactive dots are tiny and very pale gray, and they float in a large empty gap above the button.",
+      "fix": "Darken the inactive dots, enlarge them slightly, and move them closer to the content or the CTA.",
+      "why": "Users may miss that this is a multi-step carousel."
+    },
+    {
+      "finding_id": "a3-s07-5",
+      "priority": "P1",
+      "element": "Close \"X\" icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The close icon is thin and small, with a tap target well under 44px, and it is unclear what it dismisses on a first-run screen.",
+      "fix": "Enlarge the hit area to at least 44×44 and consider replacing it with a \"Skip\" label.",
+      "why": "Small targets cause missed taps and ambiguous actions cause hesitation."
+    },
+    {
+      "finding_id": "a3-s07-6",
+      "priority": "hygiene",
+      "element": "Vertical spacing between hero, text, dots and button",
+      "bbox": [
+        40,
+        892,
+        700,
+        568
+      ],
+      "category": "spacing",
+      "problem": "The gaps are uneven: a large void above the card, a tight headline-to-card gap, and a big empty gap below the dots.",
+      "fix": "Apply a consistent spacing scale and rebalance the whitespace around the content blocks.",
+      "why": "Even rhythm makes the screen feel intentional and polished."
+    }
+  ]
+}

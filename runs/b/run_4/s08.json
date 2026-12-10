@@ -1,0 +1,157 @@
+{
+  "screen": "s08",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s08-1",
+      "priority": "P1",
+      "element": "Travel style chips (Slow travel, Packed itinerary, Budget, Luxury)",
+      "bbox": [
+        40,
+        948,
+        612,
+        144
+      ],
+      "category": "clarity",
+      "problem": "Selected and unselected chips differ only by a faint green tint and border, and nothing says multiple can be chosen, so Slow travel and Budget being both selected is easy to miss; Slow travel and Packed itinerary are also contradictory options.",
+      "fix": "Add a checkmark and stronger fill or border to selected chips, and add helper text such as 'Select all that apply'.",
+      "why": "Users need to see clearly what is selected and whether multi-select is allowed."
+    },
+    {
+      "finding_id": "b4-s08-2",
+      "priority": "P1",
+      "element": "Home city label and input",
+      "bbox": [
+        40,
+        696,
+        700,
+        170
+      ],
+      "category": "spacing",
+      "problem": "There is a large gap between the 'Home city' label and its input, unlike the Display name label, so the label looks detached from its field.",
+      "fix": "Reduce the gap to match the Display name label-to-input spacing (about 16px).",
+      "why": "Consistent label proximity makes the label-field association clear and keeps the rhythm of the form."
+    },
+    {
+      "finding_id": "b4-s08-3",
+      "priority": "P1",
+      "element": "\"Set up your profile\" heading",
+      "bbox": [
+        40,
+        226,
+        640,
+        80
+      ],
+      "category": "hierarchy",
+      "problem": "The screen title is the same size and weight as body text, so it doesn't read as a heading and is weaker than the field labels below it.",
+      "fix": "Increase it to a larger, bold heading style (e.g. 28px semibold) with the subtitle kept lighter below.",
+      "why": "A clear title orients users and establishes hierarchy."
+    },
+    {
+      "finding_id": "b4-s08-4",
+      "priority": "P1",
+      "element": "Back chevron icon button",
+      "bbox": [
+        56,
+        124,
+        40,
+        42
+      ],
+      "category": "sizing",
+      "problem": "The icon-only back chevron is small with a thin stroke and has no visible label or evident touch target.",
+      "fix": "Enlarge the hit area to at least 44x44px and thicken the icon stroke.",
+      "why": "Small icon-only targets are easy to miss and hard to tap, and back is critical for navigation."
+    },
+    {
+      "finding_id": "b4-s08-5",
+      "priority": "P1",
+      "element": "Skip for now button",
+      "bbox": [
+        40,
+        1540,
+        700,
+        88
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary Skip button is nearly as tall and wide as the primary Finish setup, with a bold label, so it competes with the main action.",
+      "fix": "Make Skip a text button or a lighter, shorter ghost button with regular weight.",
+      "why": "A clear primary action reduces hesitation and accidental skipping."
+    },
+    {
+      "finding_id": "b4-s08-6",
+      "priority": "P1",
+      "element": "Avatar \"AM\" circle and Add photo button",
+      "bbox": [
+        40,
+        356,
+        356,
+        128
+      ],
+      "category": "clarity",
+      "problem": "The grey initials circle looks like a static placeholder and is not clearly linked to the Add photo button; it's also unclear whether a photo is optional.",
+      "fix": "Add a small camera badge on the avatar, make it tappable, and label the photo as optional.",
+      "why": "Users should understand that the avatar can be changed and that this step is not required."
+    },
+    {
+      "finding_id": "b4-s08-7",
+      "priority": "P1",
+      "element": "Usual trip length dropdown arrow",
+      "bbox": [
+        696,
+        1204,
+        24,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The dropdown caret is tiny and faint compared with the field size, making the select hard to recognise as tappable.",
+      "fix": "Use a larger chevron icon (about 20px) in a darker colour.",
+      "why": "A clear affordance tells users the field opens a list of options."
+    },
+    {
+      "finding_id": "b4-s08-8",
+      "priority": "P1",
+      "element": "\"Step 3 of 3\" indicator",
+      "bbox": [
+        318,
+        128,
+        144,
+        34
+      ],
+      "category": "contrast",
+      "problem": "The step label is light grey on white and is the only progress cue, so it is faint and easy to miss.",
+      "fix": "Darken the text and add a progress bar or dots.",
+      "why": "Better contrast and a visual cue make progress easier to see."
+    },
+    {
+      "finding_id": "b4-s08-9",
+      "priority": "hygiene",
+      "element": "Home city placeholder \"e.g. Manchester\"",
+      "bbox": [
+        66,
+        810,
+        210,
+        34
+      ],
+      "category": "contrast",
+      "problem": "The placeholder grey is low contrast against the white field and the input border is also faint.",
+      "fix": "Darken the placeholder text and field border to meet 4.5:1 and 3:1 respectively.",
+      "why": "Low-contrast inputs are harder to see for many users."
+    },
+    {
+      "finding_id": "b4-s08-10",
+      "priority": "hygiene",
+      "element": "Empty space above the footer buttons",
+      "bbox": [
+        0,
+        1260,
+        780,
+        130
+      ],
+      "category": "spacing",
+      "problem": "The blank gap above the fixed footer, plus the thin divider, makes the footer look disconnected and the content area unbalanced.",
+      "fix": "Tighten the vertical spacing or let the content scroll under a footer with a subtle shadow.",
+      "why": "A consistent layout feels more polished and handles smaller screens predictably."
+    }
+  ]
+}

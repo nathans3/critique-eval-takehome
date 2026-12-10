@@ -1,0 +1,97 @@
+{
+  "screen": "s16",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s16-1",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        17
+      ],
+      "category": "clarity",
+      "problem": "The link is styled in the same dark bold weight as the field labels, so it reads as a label rather than a tappable link.",
+      "fix": "Give it link styling, such as an accent color or underline, and a regular weight, and enlarge its tap target.",
+      "why": "Users who are locked out need to spot the recovery path quickly."
+    },
+    {
+      "finding_id": "a4-s16-2",
+      "priority": "P1",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        726,
+        703,
+        124,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sign-up link is only slightly bolder than the surrounding gray text, with no color or underline to mark it as interactive.",
+      "fix": "Add an accent color or underline so it reads as a link.",
+      "why": "New users may miss how to register."
+    },
+    {
+      "finding_id": "a4-s16-3",
+      "priority": "hygiene",
+      "element": "Email and Password input fields",
+      "bbox": [
+        553,
+        464,
+        334,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The input borders are very light gray against the white card, and the placeholder and password dots are faint.",
+      "fix": "Darken the input borders to about 3:1 contrast and strengthen the placeholder text color.",
+      "why": "Clear field boundaries make the form easier to see and to use."
+    },
+    {
+      "finding_id": "a4-s16-4",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        404,
+        334,
+        15
+      ],
+      "category": "contrast",
+      "problem": "The divider lines and the small \"or\" text are very faint and tiny.",
+      "fix": "Darken the lines slightly and make the \"or\" text a bit larger.",
+      "why": "A faint divider weakens the separation between the two sign-in methods."
+    },
+    {
+      "finding_id": "a4-s16-5",
+      "priority": "hygiene",
+      "element": "\"Welcome back. Pick up where you left off.\" subtitle",
+      "bbox": [
+        584,
+        297,
+        272,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The subtitle is small, light gray text at about 14px.",
+      "fix": "Increase it to 15–16px and darken the gray.",
+      "why": "Better legibility and contrast improve readability."
+    },
+    {
+      "finding_id": "a4-s16-6",
+      "priority": "hygiene",
+      "element": "Stackhouse logo above the card",
+      "bbox": [
+        654,
+        177,
+        132,
+        28
+      ],
+      "category": "consistency",
+      "problem": "The logo is a blank dark square, and the title repeats the brand name directly below it.",
+      "fix": "Use a real logomark and shorten the heading to \"Sign in\".",
+      "why": "This removes redundancy and gives the page more brand identity."
+    }
+  ]
+}

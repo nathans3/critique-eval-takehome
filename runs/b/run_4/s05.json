@@ -1,0 +1,157 @@
+{
+  "screen": "s05",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s05-1",
+      "priority": "P0",
+      "element": "\"Continue with Google\" button",
+      "bbox": [
+        952,
+        256,
+        416,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "The Google button is styled identically to the primary \"Create account\" button, with the same solid green fill and white text, and it has no Google logo.",
+      "fix": "Restyle it as a secondary button with a white fill, a border and the Google logo, and keep the solid green fill for \"Create account\".",
+      "why": "Two equal primary actions make the main path unclear and the Google option is less recognisable without its logo."
+    },
+    {
+      "finding_id": "b4-s05-2",
+      "priority": "P1",
+      "element": "Password field and its label",
+      "bbox": [
+        952,
+        521,
+        416,
+        86
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Password\" label and its input is about 25px larger than on Full name and Email, so the label looks detached from its field.",
+      "fix": "Use the same label-to-input spacing as the other fields (about 8px) and place the hint directly under the input.",
+      "why": "Inconsistent spacing breaks the form rhythm and weakens the label's association with its input."
+    },
+    {
+      "finding_id": "b4-s05-3",
+      "priority": "P1",
+      "element": "Password input",
+      "bbox": [
+        952,
+        567,
+        416,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field has no show/hide toggle, and its placeholder duplicates the hint below it.",
+      "fix": "Add an eye icon toggle with an accessible label, and make the placeholder different from the hint or remove it.",
+      "why": "Users can't check what they typed, and duplicated copy adds noise."
+    },
+    {
+      "finding_id": "b4-s05-4",
+      "priority": "P1",
+      "element": "Input placeholders (\"Alex Morgan\", \"you@example.com\", \"At least 8 characters\")",
+      "bbox": [
+        952,
+        384,
+        416,
+        223
+      ],
+      "category": "contrast",
+      "problem": "The placeholder text is light grey on white and the input borders are very faint.",
+      "fix": "Darken the placeholder text to at least 4.5:1 contrast and strengthen the border colour.",
+      "why": "Low contrast makes the fields hard to see and the examples hard to read."
+    },
+    {
+      "finding_id": "b4-s05-5",
+      "priority": "P1",
+      "element": "Quote \"The best trip I've taken in years.\" — Hannah, Lisbon",
+      "bbox": [
+        48,
+        833,
+        337,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The small, semi-transparent white quote sits over the light green end of the gradient, so contrast is low.",
+      "fix": "Increase the text opacity and size, or darken the gradient behind it.",
+      "why": "The social proof is hard to read and loses its persuasive value."
+    },
+    {
+      "finding_id": "b4-s05-6",
+      "priority": "hygiene",
+      "element": "Terms and Privacy Policy line",
+      "bbox": [
+        1000,
+        714,
+        320,
+        18
+      ],
+      "category": "clarity",
+      "problem": "\"Terms\" and \"Privacy Policy\" are in the same grey as the surrounding text with no underline or colour, so they don't read as links.",
+      "fix": "Style both as links with the brand green colour or an underline.",
+      "why": "Users can't tell the legal documents are clickable."
+    },
+    {
+      "finding_id": "b4-s05-7",
+      "priority": "hygiene",
+      "element": "Helper text \"Use 8 or more characters with a number.\"",
+      "bbox": [
+        952,
+        613,
+        232,
+        15
+      ],
+      "category": "sizing",
+      "problem": "The hint text is tiny (about 12px) and grey.",
+      "fix": "Increase it to 13–14px with a darker grey.",
+      "why": "Password rules need to be readable before the user makes an error."
+    },
+    {
+      "finding_id": "b4-s05-8",
+      "priority": "hygiene",
+      "element": "\"Sign in\" link and \"Already have one?\" text",
+      "bbox": [
+        952,
+        209,
+        168,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The sign-in prompt is small and sits tight under the heading, and \"Already have one?\" is vague wording.",
+      "fix": "Add a little more space below the heading and use clearer wording such as \"Already have an account?\".",
+      "why": "Returning users need to find the sign-in path quickly."
+    },
+    {
+      "finding_id": "b4-s05-9",
+      "priority": "hygiene",
+      "element": "Fernway logo mark",
+      "bbox": [
+        48,
+        48,
+        26,
+        26
+      ],
+      "category": "consistency",
+      "problem": "The logo mark is a blank white rounded square with no glyph.",
+      "fix": "Replace the placeholder with the real logo mark.",
+      "why": "A blank square looks unfinished and weakens the brand."
+    },
+    {
+      "finding_id": "b4-s05-10",
+      "priority": "hygiene",
+      "element": "Left hero panel content",
+      "bbox": [
+        48,
+        384,
+        380,
+        140
+      ],
+      "category": "alignment",
+      "problem": "The headline block floats in the vertical middle and leaves large empty areas, while the right form column starts much lower than the logo.",
+      "fix": "Align the hero block and form to a shared vertical axis or grid.",
+      "why": "The two panels feel disconnected."
+    }
+  ]
+}

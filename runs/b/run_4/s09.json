@@ -1,0 +1,127 @@
+{
+  "screen": "s09",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s09-1",
+      "priority": "P1",
+      "element": "The \"Email a...\" field label",
+      "bbox": [
+        293,
+        306,
+        60,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Email a...\" even though there is plenty of space, so it reads as broken and ambiguous.",
+      "fix": "Show the full label \"Email address\" without truncation.",
+      "why": "A cut-off label looks like a bug and makes the field's purpose less clear."
+    },
+    {
+      "finding_id": "b4-s09-2",
+      "priority": "P1",
+      "element": "Time zone and Language row",
+      "bbox": [
+        293,
+        409,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone select is placed about 30px lower than the Language select, so the two labels and inputs sit on different baselines.",
+      "fix": "Align both fields to the same top edge and row grid, and keep the email helper text from pushing the row's content out of line.",
+      "why": "Misaligned fields in one row look sloppy and make the form harder to scan."
+    },
+    {
+      "finding_id": "b4-s09-3",
+      "priority": "P1",
+      "element": "The \"Delete account\" button",
+      "bbox": [
+        1021,
+        661,
+        130,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive button has a pale red border and sits next to a heading that carries the same label, so it looks weak and may be mistaken for a disabled control.",
+      "fix": "Use a stronger red outline or fill, and let the card's confirmation dialog explain the consequences.",
+      "why": "Destructive actions should be clearly identifiable and clearly deliberate."
+    },
+    {
+      "finding_id": "b4-s09-4",
+      "priority": "P1",
+      "element": "The \"Cancel\" and \"Save changes\" buttons",
+      "bbox": [
+        940,
+        556,
+        211,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The Save button is always active, even with no edits, while a \"Last saved 3 minutes ago\" note sits on the left, so users can't tell whether there are unsaved changes.",
+      "fix": "Disable Save and Cancel until a field changes, and show an unsaved-changes state.",
+      "why": "Clear state feedback prevents redundant saves and uncertainty about what happened."
+    },
+    {
+      "finding_id": "b4-s09-5",
+      "priority": "hygiene",
+      "element": "The dropdown arrows in the Time zone and Language selects",
+      "bbox": [
+        690,
+        473,
+        10,
+        10
+      ],
+      "category": "sizing",
+      "problem": "The chevrons are tiny, about 5px, and low contrast, so they are hard to recognise as dropdown indicators.",
+      "fix": "Enlarge the chevrons to about 12–16px with a darker gray.",
+      "why": "Users need to see at a glance that a field is a select, not text input."
+    },
+    {
+      "finding_id": "b4-s09-6",
+      "priority": "hygiene",
+      "element": "The helper text \"We'll send a confirmation if you change it.\"",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The helper text is very small (about 11–12px) and light gray against white.",
+      "fix": "Increase it to 12–13px and use a darker gray.",
+      "why": "Small, pale text is hard to read and can be missed."
+    },
+    {
+      "finding_id": "b4-s09-7",
+      "priority": "hygiene",
+      "element": "The \"Delete account\" card heading and description",
+      "bbox": [
+        293,
+        659,
+        350,
+        42
+      ],
+      "category": "spacing",
+      "problem": "The title and description are cramped together, with tighter spacing than the Profile card's heading and description.",
+      "fix": "Use the same title-to-description spacing as the Profile card.",
+      "why": "Consistent spacing makes cards look like part of one system."
+    },
+    {
+      "finding_id": "b4-s09-8",
+      "priority": "hygiene",
+      "element": "The sidebar icons next to \"Documents\", \"Shared with me\", and \"Settings\"",
+      "bbox": [
+        24,
+        80,
+        18,
+        96
+      ],
+      "category": "consistency",
+      "problem": "The icons are thin and small, and the gray nav items have low emphasis against the sidebar background.",
+      "fix": "Slightly increase icon weight and darken the inactive item text.",
+      "why": "Navigation must be easy to read and distinguish."
+    }
+  ]
+}

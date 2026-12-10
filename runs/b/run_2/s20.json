@@ -1,0 +1,127 @@
+{
+  "screen": "s20",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon button at top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon-only close button is a small glyph with no label and a hit area that looks under 44px, and it is unclear whether it dismisses to home or elsewhere.",
+      "fix": "Enlarge the tap target to at least 44x44px and add an accessible label, or drop it in favour of the existing 'Back to home' button.",
+      "why": "Small unlabelled targets are easy to miss and users can't predict where they will land."
+    },
+    {
+      "finding_id": "b2-s20-2",
+      "priority": "P1",
+      "element": "\"Back to home\" and \"Track order\" button pair",
+      "bbox": [
+        40,
+        1408,
+        700,
+        220
+      ],
+      "category": "hierarchy",
+      "problem": "The two buttons duplicate the close X's exit function, and the screen has three exits in total, while the actions anchored at the bottom are far from the order details they relate to.",
+      "fix": "Remove the redundant X or make it clearly the same as 'Back to home', and keep one primary action.",
+      "why": "Redundant exits add decisions on a screen whose job is simply to confirm."
+    },
+    {
+      "finding_id": "b2-s20-3",
+      "priority": "P1",
+      "element": "Order summary card (Items: 6)",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "clarity",
+      "problem": "The 'Items' row shows only a bare number with no way to see what was ordered, and the total gives no breakdown of delivery or fees.",
+      "fix": "Make the Items row expandable or add a 'View items' link and show a price breakdown.",
+      "why": "Users want to verify what they bought without leaving the confirmation."
+    },
+    {
+      "finding_id": "b2-s20-4",
+      "priority": "P1",
+      "element": "Empty space between the text and the buttons",
+      "bbox": [
+        40,
+        1040,
+        700,
+        360
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the confirmation content from the actions, leaving the screen feeling unbalanced and the delivery info disconnected from 'Track order'.",
+      "fix": "Use the space for a delivery status or map preview, or move the content and actions closer together.",
+      "why": "Dead space pushes the primary action away from the relevant content and wastes valuable screen area."
+    },
+    {
+      "finding_id": "b2-s20-5",
+      "priority": "hygiene",
+      "element": "Footnote \"You'll get a text when your driver is 10 minutes away.\"",
+      "bbox": [
+        72,
+        984,
+        636,
+        34
+      ],
+      "category": "contrast",
+      "problem": "The small, light grey text is low in prominence yet carries useful notification information.",
+      "fix": "Darken the colour and increase the size slightly, or place it with the delivery estimate.",
+      "why": "Important expectations about contact are easily overlooked at low contrast."
+    },
+    {
+      "finding_id": "b2-s20-6",
+      "priority": "hygiene",
+      "element": "Summary labels \"Order\", \"Items\", \"Delivery to\"",
+      "bbox": [
+        72,
+        712,
+        140,
+        144
+      ],
+      "category": "contrast",
+      "problem": "Grey labels on the pale grey card have modest contrast.",
+      "fix": "Darken the label colour to meet at least 4.5:1 against the card background.",
+      "why": "Low contrast hampers readability, especially in bright conditions."
+    },
+    {
+      "finding_id": "b2-s20-7",
+      "priority": "hygiene",
+      "element": "Status bar battery icon",
+      "bbox": [
+        700,
+        34,
+        38,
+        20
+      ],
+      "category": "consistency",
+      "problem": "The battery glyph is an empty outlined rounded rectangle that looks unfinished and doesn't match standard system icons.",
+      "fix": "Use the standard system status bar assets.",
+      "why": "Nonstandard status icons look unpolished."
+    },
+    {
+      "finding_id": "b2-s20-8",
+      "priority": "hygiene",
+      "element": "Success check circle",
+      "bbox": [
+        302,
+        272,
+        176,
+        176
+      ],
+      "category": "consistency",
+      "problem": "The pale peach circle with a brown check feels low-contrast and the check colour differs from the orange primary button.",
+      "fix": "Use the brand orange or a clear success green with stronger contrast on the badge.",
+      "why": "A consistent, high-contrast success cue reinforces the positive state."
+    }
+  ]
+}

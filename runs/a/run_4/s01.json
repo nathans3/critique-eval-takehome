@@ -1,0 +1,97 @@
+{
+  "screen": "s01",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s01-1",
+      "priority": "P0",
+      "element": "Revenue bar chart (Jan–Nov bars)",
+      "bbox": [
+        287,
+        300,
+        616,
+        195
+      ],
+      "category": "contrast",
+      "problem": "Jan–Nov bars are a very pale blue almost indistinguishable from the white card, so the trend is barely visible.",
+      "fix": "Use a mid-tone blue for the historical bars and keep Dec as the stronger highlight, or use a darker tint.",
+      "why": "The chart is the main data visual and its history can't be read at a glance."
+    },
+    {
+      "finding_id": "a4-s01-2",
+      "priority": "P1",
+      "element": "\"Outstanding\" stat card",
+      "bbox": [
+        844,
+        115,
+        272,
+        119
+      ],
+      "category": "alignment",
+      "problem": "The card is offset 9px lower and is taller than its neighbours, so its top and bottom edges break the row alignment.",
+      "fix": "Align it to the same top (y=106) and height as the other three stat cards.",
+      "why": "Misaligned cards look like a bug and break the scan line across KPIs."
+    },
+    {
+      "finding_id": "a4-s01-3",
+      "priority": "P1",
+      "element": "Revenue chart bars and axis",
+      "bbox": [
+        287,
+        300,
+        616,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The chart has no y-axis, values, or gridlines, and the 'Last 12 months' label doesn't show what each bar equals.",
+      "fix": "Add value labels or a light y-axis with gridlines, plus a tooltip or value on the highlighted Dec bar.",
+      "why": "Without scale, users can't tell how much revenue each month represents."
+    },
+    {
+      "finding_id": "a4-s01-4",
+      "priority": "P1",
+      "element": "\"Recent transactions\" card title",
+      "bbox": [
+        956,
+        260,
+        130,
+        16
+      ],
+      "category": "consistency",
+      "problem": "The title is regular weight and smaller than the bold 'Revenue' card title, and it's indented differently from the table rows.",
+      "fix": "Match the 'Revenue' heading style and align it to the same left edge as the table content.",
+      "why": "Inconsistent card headers weaken hierarchy and make the cards look unrelated."
+    },
+    {
+      "finding_id": "a4-s01-5",
+      "priority": "P1",
+      "element": "Transactions table rows",
+      "bbox": [
+        938,
+        295,
+        465,
+        225
+      ],
+      "category": "hierarchy",
+      "problem": "The table has no column headers, and the amount and invoice number are the same weight and similar gray, so they're hard to tell apart.",
+      "fix": "Add small column headers and right-align the amounts in a stronger weight.",
+      "why": "Users have to guess what each column means and can't quickly compare amounts."
+    },
+    {
+      "finding_id": "a4-s01-6",
+      "priority": "hygiene",
+      "element": "Sidebar nav items and empty lower area",
+      "bbox": [
+        14,
+        72,
+        203,
+        225
+      ],
+      "category": "spacing",
+      "problem": "The nav icons and labels are small, low-contrast gray, and the bottom half of the page is empty.",
+      "fix": "Darken the nav text slightly and use the empty space, for example with more content or a taller chart.",
+      "why": "Better contrast and density improve readability and balance."
+    }
+  ]
+}

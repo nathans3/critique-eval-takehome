@@ -1,0 +1,97 @@
+{
+  "screen": "s07",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light periwinkle-blue label on the dark green button has low contrast and clashes with the green palette.",
+      "fix": "Use white label text on the green button.",
+      "why": "The primary call to action must be instantly legible, and right now it looks disabled."
+    },
+    {
+      "finding_id": "a1-s07-2",
+      "priority": "P1",
+      "element": "Hero card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The hero is a flat gradient with no imagery, so it conveys nothing about the product and takes up over a third of the screen.",
+      "fix": "Add a Lisbon photo or illustration, or a mock itinerary preview, and keep the label legible over it.",
+      "why": "An empty placeholder-looking block wastes the main visual space and weakens the value proposition."
+    },
+    {
+      "finding_id": "a1-s07-3",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is small, gray plain text with no button affordance and sits close to the primary button.",
+      "fix": "Make it a clearly tappable text button with a larger touch target, stronger color, and more spacing from the primary button.",
+      "why": "Returning users need to find sign-in easily, and the weak styling risks missed taps."
+    },
+    {
+      "finding_id": "a1-s07-4",
+      "priority": "P1",
+      "element": "Page indicator dots",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The inactive dots are tiny and very pale gray against white, so they are barely visible.",
+      "fix": "Darken the inactive dots and enlarge them slightly.",
+      "why": "Users may not notice that more onboarding steps exist."
+    },
+    {
+      "finding_id": "a1-s07-5",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon is small with a thin stroke, and its tap target looks under 44pt, and a close on the first welcome screen is ambiguous.",
+      "fix": "Enlarge the hit area to at least 44×44pt and consider replacing it with Skip or removing it.",
+      "why": "Small targets cause missed taps, and an unclear dismiss action confuses the flow."
+    },
+    {
+      "finding_id": "a1-s07-6",
+      "priority": "hygiene",
+      "element": "Empty space between page dots and \"Get started\" button and above hero",
+      "bbox": [
+        40,
+        1290,
+        700,
+        170
+      ],
+      "category": "spacing",
+      "problem": "Large uneven gaps separate the text block, the dots, and the CTA, so the layout feels disconnected.",
+      "fix": "Tighten and balance vertical spacing, grouping the dots with the text or placing them just above the CTA.",
+      "why": "Consistent rhythm makes the screen read as one cohesive unit."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "screen": "s12",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s12-1",
+      "priority": "P1",
+      "element": "Publish button",
+      "bbox": [
+        1339,
+        10,
+        81,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label looks like light lavender text on a mid-purple fill, so contrast is low for the screen's primary action.",
+      "fix": "Use white label text, or a darker purple fill, to reach at least 4.5:1 contrast.",
+      "why": "The primary call to action must be easy to read and clearly the most prominent control."
+    },
+    {
+      "finding_id": "b4-s12-2",
+      "priority": "P1",
+      "element": "Share icon button (box with upward arrow) in top right",
+      "bbox": [
+        1243,
+        11,
+        36,
+        35
+      ],
+      "category": "clarity",
+      "problem": "The icon-only share button has no label, and its outlined style differs from the other toolbar icons.",
+      "fix": "Add a visible 'Share' label or a tooltip, and match the styling of the neighbouring controls.",
+      "why": "Users may not recognise the icon, and sharing is a core action for collaborative drafts."
+    },
+    {
+      "finding_id": "b4-s12-3",
+      "priority": "P1",
+      "element": "Avatar circles \"MR\" and \"JR\"",
+      "bbox": [
+        1171,
+        13,
+        60,
+        30
+      ],
+      "category": "clarity",
+      "problem": "The two overlapping initials give no indication of who is collaborating or whether they are viewing, editing, or invited.",
+      "fix": "Add tooltips with full names and status, and make the avatars open a collaborator list.",
+      "why": "Unexplained avatars leave users guessing about who can see or edit the document."
+    },
+    {
+      "finding_id": "b4-s12-4",
+      "priority": "P1",
+      "element": "Formatting toolbar icons (B, I, link, list, image, \"•••\")",
+      "bbox": [
+        272,
+        17,
+        216,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The small icon-only buttons have no labels, and the list and \"•••\" icons are ambiguous, with no visible grouping or active state.",
+      "fix": "Add tooltips with shortcuts, show active states, and name the overflow menu or group the secondary actions.",
+      "why": "Icon-only controls slow down first-time users, and the hidden overflow menu hides what the formatting options are."
+    },
+    {
+      "finding_id": "b4-s12-5",
+      "priority": "P1",
+      "element": "Vertical three-dot menu button next to Share",
+      "bbox": [
+        1297,
+        16,
+        24,
+        24
+      ],
+      "category": "clarity",
+      "problem": "A second overflow menu sits in the header alongside the toolbar's \"•••\", with nothing indicating what each one contains.",
+      "fix": "Consolidate overflow actions into one menu, or give each a tooltip and a clear scope.",
+      "why": "Two different ellipsis menus force users to open both to find an action."
+    },
+    {
+      "finding_id": "b4-s12-6",
+      "priority": "P1",
+      "element": "Sidebar item \"Interview notes — Maya\"",
+      "bbox": [
+        22,
+        205,
+        200,
+        36
+      ],
+      "category": "alignment",
+      "problem": "The item is indented about 10px further than the other list items with no visible reason such as nesting or a folder.",
+      "fix": "Align it with the other items, or add a clear parent and child indicator if it is nested.",
+      "why": "Unexplained indentation breaks the list rhythm and implies a hierarchy that does not exist."
+    },
+    {
+      "finding_id": "b4-s12-7",
+      "priority": "P1",
+      "element": "\"Saved\" status text",
+      "bbox": [
+        1121,
+        20,
+        40,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The small grey status text sits tight against the avatars and is easy to miss, with no icon or timestamp.",
+      "fix": "Add a check icon, increase the gap to the avatars, and consider showing a timestamp.",
+      "why": "Save status reassures users, and it needs to be visible and clearly separate from the collaborator avatars."
+    },
+    {
+      "finding_id": "b4-s12-8",
+      "priority": "hygiene",
+      "element": "Sidebar secondary text (\"Edited 2h ago\", \"RECENT\" label) and metadata \"Newsletter · Draft\"",
+      "bbox": [
+        22,
+        68,
+        100,
+        64
+      ],
+      "category": "contrast",
+      "problem": "The small grey text is low in contrast on the light backgrounds, at around 12px.",
+      "fix": "Darken the grey to meet 4.5:1 and increase the size slightly.",
+      "why": "Metadata that is hard to read makes it harder to scan documents and tell the draft status."
+    },
+    {
+      "finding_id": "b4-s12-9",
+      "priority": "hygiene",
+      "element": "Top-left hamburger and search icons",
+      "bbox": [
+        20,
+        22,
+        210,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The hamburger menu sits next to a sidebar that is already open, so its role (collapse or navigate) is unclear, and the icons are small.",
+      "fix": "Use a sidebar-collapse icon with a tooltip, and enlarge the hit areas to at least 32px.",
+      "why": "Ambiguous icons and small targets slow navigation."
+    },
+    {
+      "finding_id": "b4-s12-10",
+      "priority": "hygiene",
+      "element": "\"Draft\" status label and word count footer",
+      "bbox": [
+        509,
+        107,
+        137,
+        14
+      ],
+      "category": "hierarchy",
+      "problem": "The draft status is plain grey text that is easy to overlook, and it separates the category from the state only with a dot.",
+      "fix": "Show the draft status as a distinct badge or pill.",
+      "why": "Document state is important to see before publishing."
+    }
+  ]
+}

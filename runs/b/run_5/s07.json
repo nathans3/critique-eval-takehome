@@ -1,0 +1,127 @@
+{
+  "screen": "s07",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light blue-lavender label on the dark green button has low contrast and looks disabled or off-palette.",
+      "fix": "Use white (#FFFFFF) bold text on the green button.",
+      "why": "The primary call to action must be instantly legible or users may not see how to continue."
+    },
+    {
+      "finding_id": "b5-s07-2",
+      "priority": "P1",
+      "element": "Hero card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The hero card is an empty gradient with no image or illustration, so it doesn't show what the product delivers, and the \"Lisbon · 4 days\" caption has no context.",
+      "fix": "Add a real destination photo or itinerary preview in the card, and darken the lower area so the caption stays legible.",
+      "why": "A blank card wastes the main visual and fails to support the value proposition."
+    },
+    {
+      "finding_id": "b5-s07-3",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The icon-only close button is small and its purpose is unclear on a first-run welcome screen (does it skip, dismiss or exit?).",
+      "fix": "Enlarge the tap target to at least 44×44 and consider a labelled \"Skip\" instead.",
+      "why": "Ambiguous, tiny controls cause hesitation and mis-taps."
+    },
+    {
+      "finding_id": "b5-s07-4",
+      "priority": "P1",
+      "element": "Pagination dots",
+      "bbox": [
+        40,
+        1256,
+        90,
+        20
+      ],
+      "category": "sizing",
+      "problem": "The inactive dots are tiny and very pale grey, so it's hard to tell there are more onboarding steps, and there's no swipe or next cue.",
+      "fix": "Make inactive dots darker and larger, and add a visible hint such as a Next affordance.",
+      "why": "Users may not discover the remaining slides."
+    },
+    {
+      "finding_id": "b5-s07-5",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1590,
+        330,
+        38
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is plain grey text with no link styling and a small tap target.",
+      "fix": "Style it as a clear text button (e.g. green or darker, semibold) with a 44px minimum height, and consider the label \"Log in\".",
+      "why": "Returning users need to find and tap sign-in easily."
+    },
+    {
+      "finding_id": "b5-s07-6",
+      "priority": "P1",
+      "element": "Body text \"Tell us what you love...\"",
+      "bbox": [
+        40,
+        1112,
+        640,
+        90
+      ],
+      "category": "contrast",
+      "problem": "The mid-grey subtitle is lighter and has weaker contrast than the heading, and it is a bit small.",
+      "fix": "Darken the grey to around #4B5563 or darker and keep at least 17px.",
+      "why": "Supporting copy should remain comfortably readable."
+    },
+    {
+      "finding_id": "b5-s07-7",
+      "priority": "hygiene",
+      "element": "Vertical spacing between pagination dots, empty area and button",
+      "bbox": [
+        40,
+        1280,
+        700,
+        180
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap sits between the dots and the CTA, while the area above the hero is also vacant, making the layout feel unbalanced.",
+      "fix": "Rebalance the spacing, e.g. enlarge the hero or tighten the text block toward the CTA.",
+      "why": "Even rhythm makes the screen feel intentional and groups related items."
+    },
+    {
+      "finding_id": "b5-s07-8",
+      "priority": "hygiene",
+      "element": "Status bar battery icon",
+      "bbox": [
+        700,
+        34,
+        38,
+        20
+      ],
+      "category": "consistency",
+      "problem": "The battery glyph is an empty outline with no fill level and looks unlike a standard system indicator.",
+      "fix": "Use the standard system status bar with proper battery fill.",
+      "why": "Nonstandard system chrome looks unfinished."
+    }
+  ]
+}

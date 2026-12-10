@@ -1,0 +1,97 @@
+{
+  "screen": "s05",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s05-1",
+      "priority": "P1",
+      "element": "\"Continue with Google\" button",
+      "bbox": [
+        952,
+        256,
+        416,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "The Google button is styled identically to the primary \"Create account\" button (same solid green fill) and has no Google logo.",
+      "fix": "Make Google a secondary outlined white button with the Google logo, keeping solid green only for \"Create account\".",
+      "why": "Two equal primary buttons compete and the social option is not recognizable as Google at a glance."
+    },
+    {
+      "finding_id": "a4-s05-2",
+      "priority": "P1",
+      "element": "Password field gap between \"Password\" label and input",
+      "bbox": [
+        952,
+        522,
+        416,
+        86
+      ],
+      "category": "spacing",
+      "problem": "The input sits about 37px below its label, versus about 16px for the Full name and Email fields, so the label looks detached.",
+      "fix": "Move the input up to match the 8px label gap of the other fields, with the hint below.",
+      "why": "Inconsistent spacing breaks label-to-field association and the form rhythm."
+    },
+    {
+      "finding_id": "a4-s05-3",
+      "priority": "P1",
+      "element": "Quote \"The best trip I've taken in years.\" — Hannah, Lisbon",
+      "bbox": [
+        48,
+        833,
+        337,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Small, light, low-opacity text over the brighter green at the bottom of the gradient has weak contrast.",
+      "fix": "Use full white at a larger size (14–16px) or darken the gradient behind it.",
+      "why": "The social proof text is hard to read and loses its persuasive value."
+    },
+    {
+      "finding_id": "a4-s05-4",
+      "priority": "hygiene",
+      "element": "Input placeholders and password hint text",
+      "bbox": [
+        952,
+        394,
+        416,
+        236
+      ],
+      "category": "contrast",
+      "problem": "Light gray placeholders and the 12px hint \"Use 8 or more characters with a number.\" are low contrast and small, and the hint repeats the placeholder.",
+      "fix": "Darken placeholders to at least 4.5:1, raise the hint to 13–14px, and remove the duplicated requirement from the placeholder.",
+      "why": "Guidance on password rules should be easily readable and not redundant."
+    },
+    {
+      "finding_id": "a4-s05-5",
+      "priority": "hygiene",
+      "element": "Terms and Privacy Policy line",
+      "bbox": [
+        1000,
+        714,
+        320,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The \"Terms\" and \"Privacy Policy\" links look like plain text, with no color or underline, and the text is tiny.",
+      "fix": "Style the links with the brand green or an underline and increase the text size slightly.",
+      "why": "Users can't tell the legal documents are clickable."
+    },
+    {
+      "finding_id": "a4-s05-6",
+      "priority": "hygiene",
+      "element": "Left panel layout (headline block and empty gradient)",
+      "bbox": [
+        0,
+        0,
+        880,
+        900
+      ],
+      "category": "spacing",
+      "problem": "The headline floats in the vertical middle-left with a large empty area to its right and a distant logo and quote, so the panel feels unanchored.",
+      "fix": "Group the logo, headline and quote more tightly or add supporting imagery to fill the space.",
+      "why": "A better composition makes the brand panel feel intentional and reinforces the message."
+    }
+  ]
+}

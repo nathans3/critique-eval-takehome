@@ -1,0 +1,97 @@
+{
+  "screen": "s09",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s09-1",
+      "priority": "P1",
+      "element": "\"Email a...\" field label",
+      "bbox": [
+        293,
+        306,
+        70,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Email a...\" even though there is plenty of space for the full \"Email address\".",
+      "fix": "Show the full label \"Email address\" without truncation.",
+      "why": "A clipped label looks like a bug and weakens the clarity of the form."
+    },
+    {
+      "finding_id": "a1-s09-2",
+      "priority": "P1",
+      "element": "Time zone and Language row (selects)",
+      "bbox": [
+        293,
+        409,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone label and select sit about 26px lower than the Language label and select, so the two fields in the row are misaligned.",
+      "fix": "Align both fields to the same top edge, and reserve the helper-text space in the row above or use a consistent row gap.",
+      "why": "Staggered fields in one row look broken and make the form harder to scan."
+    },
+    {
+      "finding_id": "a1-s09-3",
+      "priority": "P1",
+      "element": "Helper text \"We'll send a confirmation if you change it.\"",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The helper text is very small, light gray text, and it makes the left column taller than the right.",
+      "fix": "Increase it to 13px with a darker gray, and keep the spacing between rows consistent.",
+      "why": "Small low-contrast text is hard to read, and it carries information about a consequence."
+    },
+    {
+      "finding_id": "a1-s09-4",
+      "priority": "P1",
+      "element": "\"Delete account\" card and button",
+      "bbox": [
+        268,
+        633,
+        908,
+        92
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive action repeats the heading as the button label, and the button is a faint pink outline that barely stands out as a danger zone.",
+      "fix": "Give the card a danger-zone treatment with a stronger red border or text, and label the button more specifically, such as \"Delete my account\".",
+      "why": "Destructive actions should be clearly distinguished and unambiguous."
+    },
+    {
+      "finding_id": "a1-s09-5",
+      "priority": "hygiene",
+      "element": "Select dropdown arrows in Time zone and Language",
+      "bbox": [
+        690,
+        473,
+        10,
+        10
+      ],
+      "category": "sizing",
+      "problem": "The chevron indicators are tiny, about 5px, and easy to miss.",
+      "fix": "Use a standard 12–16px chevron with a darker gray tone.",
+      "why": "Small affordances make it unclear that the fields are interactive dropdowns."
+    },
+    {
+      "finding_id": "a1-s09-6",
+      "priority": "hygiene",
+      "element": "\"Cancel\" button next to \"Save changes\"",
+      "bbox": [
+        940,
+        556,
+        76,
+        36
+      ],
+      "category": "consistency",
+      "problem": "The Cancel button is a bold, dark-bordered outline that competes visually with the primary action, and it is always enabled even with no unsaved edits.",
+      "fix": "Use a lighter secondary or ghost style and disable Cancel and Save until changes are made.",
+      "why": "A clear primary/secondary hierarchy and state feedback reduce mistakes."
+    }
+  ]
+}

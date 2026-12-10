@@ -1,0 +1,97 @@
+{
+  "screen": "s03",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s03-1",
+      "priority": "P0",
+      "element": "\"Send invoice\" primary button",
+      "bbox": [
+        1288,
+        56,
+        116,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is pale blue on a saturated blue fill, so the primary action's text is very low contrast and looks disabled.",
+      "fix": "Use white label text on the blue fill, or a darker fill, to reach at least 4.5:1 contrast.",
+      "why": "Sending the invoice is the screen's main action and it must be legible and clearly clickable."
+    },
+    {
+      "finding_id": "a2-s03-2",
+      "priority": "P1",
+      "element": "Line items table rows (\"Website design (8 pages)\" row)",
+      "bbox": [
+        269,
+        319,
+        687,
+        74
+      ],
+      "category": "spacing",
+      "problem": "The Website design row is much taller (about 74px) than the other rows (about 45px), so the vertical rhythm is uneven for no apparent reason.",
+      "fix": "Set all rows to the same height and padding, around 45px.",
+      "why": "Inconsistent row heights look like a bug and make the table harder to scan."
+    },
+    {
+      "finding_id": "a2-s03-3",
+      "priority": "P1",
+      "element": "Totals block (Subtotal, Tax, \"Total due\") and empty space below",
+      "bbox": [
+        269,
+        438,
+        687,
+        182
+      ],
+      "category": "spacing",
+      "problem": "The totals sit left-aligned under the description column with large dead space below, while the amounts are right-aligned, so labels are far from their values.",
+      "fix": "Right-align the totals block under the Amount column, with a tighter bottom padding, and let the card height fit its content.",
+      "why": "Totals are easier to read when they line up with the amounts column, and empty space makes the card look unfinished."
+    },
+    {
+      "finding_id": "a2-s03-4",
+      "priority": "P1",
+      "element": "\"Notes to client\" textarea and placeholder",
+      "bbox": [
+        992,
+        363,
+        393,
+        88
+      ],
+      "category": "clarity",
+      "problem": "The note text is grey like a placeholder, so it is unclear whether it is real, editable content. The gap between the title and the field is also large.",
+      "fix": "Use primary text color for the entered note, keep the placeholder styling only for empty states, and tighten the label-to-field spacing.",
+      "why": "Users need to know what will actually appear on the invoice."
+    },
+    {
+      "finding_id": "a2-s03-5",
+      "priority": "P1",
+      "element": "Card titles \"Line items\", \"Bill to\", \"Notes to client\", \"Payment\"",
+      "bbox": [
+        287,
+        153,
+        90,
+        20
+      ],
+      "category": "consistency",
+      "problem": "The card heading sizes and weights differ: Line items is larger, Notes to client is smaller, and Bill to and Payment are in between.",
+      "fix": "Use a single card-title style for all four cards.",
+      "why": "Inconsistent headings weaken the hierarchy and look unpolished."
+    },
+    {
+      "finding_id": "a2-s03-6",
+      "priority": "hygiene",
+      "element": "\"Draft\" status badge",
+      "bbox": [
+        389,
+        62,
+        49,
+        19
+      ],
+      "category": "contrast",
+      "problem": "The badge is a tiny, pale grey pill with low contrast against the page background, so the invoice's status is easy to miss.",
+      "fix": "Give it a stronger tint, such as amber, and slightly larger text.",
+      "why": "Status is important context before sending."
+    }
+  ]
+}

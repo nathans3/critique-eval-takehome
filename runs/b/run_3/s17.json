@@ -1,0 +1,157 @@
+{
+  "screen": "s17",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s17-1",
+      "priority": "P1",
+      "element": "Add (+) button on the Heirloom tomatoes card",
+      "bbox": [
+        312,
+        1168,
+        45,
+        43
+      ],
+      "category": "consistency",
+      "problem": "This add button is much smaller (about 44px) than the 68px buttons on the other cards, so the price row sits at a different height from its neighbour.",
+      "fix": "Use one add-button size, at least 44px with a consistent hit area (the larger 68px version is fine), and align the price rows across each card row.",
+      "why": "Mismatched controls look broken and the small one is a harder tap target."
+    },
+    {
+      "finding_id": "b3-s17-2",
+      "priority": "P1",
+      "element": "Add (+) buttons on all product cards",
+      "bbox": [
+        650,
+        1168,
+        68,
+        68
+      ],
+      "category": "clarity",
+      "problem": "The icon-only plus has no label, and there is no sign of quantity or in-cart state after tapping.",
+      "fix": "Add an accessible label and show a quantity stepper or checkmark once an item is added, with feedback on the cart icon.",
+      "why": "Users need confirmation that the item was added and how many are in the basket."
+    },
+    {
+      "finding_id": "b3-s17-3",
+      "priority": "P1",
+      "element": "Product card images (pink, yellow, grey, green blocks)",
+      "bbox": [
+        42,
+        838,
+        334,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The images are flat colour placeholders with no product photo, so the cards give no visual cue about the food.",
+      "fix": "Replace them with real product photos or illustrations, and use a consistent neutral background.",
+      "why": "Shoppers judge grocery items by how they look, and the colour blocks look unfinished."
+    },
+    {
+      "finding_id": "b3-s17-4",
+      "priority": "P1",
+      "element": "Heart (save) buttons on product cards",
+      "bbox": [
+        300,
+        855,
+        60,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The small icon-only hearts are ambiguous (favourite or wishlist?) and sit close to the card edge, and the bottom nav calls the same function 'Saved'.",
+      "fix": "Keep the heart but give it an accessible label, a filled state when active and a toast like 'Saved'; enlarge the hit area to 44px or more.",
+      "why": "Icon-only controls need clear meaning and feedback."
+    },
+    {
+      "finding_id": "b3-s17-5",
+      "priority": "P1",
+      "element": "Hamburger menu icon at top left",
+      "bbox": [
+        50,
+        121,
+        36,
+        34
+      ],
+      "category": "clarity",
+      "problem": "The menu icon is unlabelled and its content is unknown, while Search and Cart are already in the bottom nav.",
+      "fix": "Add an accessible label, or move the contents to a Profile or Account tab if the menu holds little.",
+      "why": "Redundant or unclear navigation slows first-time users."
+    },
+    {
+      "finding_id": "b3-s17-6",
+      "priority": "P1",
+      "element": "Cart icon at top right",
+      "bbox": [
+        692,
+        119,
+        40,
+        40
+      ],
+      "category": "consistency",
+      "problem": "The cart is shown both in the header and in the bottom nav with no item-count badge on either.",
+      "fix": "Keep one cart entry point and add a count badge.",
+      "why": "Duplicate entry points are redundant and users can't see basket status."
+    },
+    {
+      "finding_id": "b3-s17-7",
+      "priority": "P1",
+      "element": "Category chips row (Pantry chip cut off)",
+      "bbox": [
+        40,
+        670,
+        700,
+        64
+      ],
+      "category": "clarity",
+      "problem": "The Pantry chip is clipped at the right edge, and the row has no fade or other cue beyond the clipping; the selected 'All' state is a faint tint.",
+      "fix": "Add an edge fade, make the selected chip a solid fill, and keep the left padding aligned to the screen margin.",
+      "why": "Users may not realise the row scrolls or which filter is active."
+    },
+    {
+      "finding_id": "b3-s17-8",
+      "priority": "hygiene",
+      "element": "Promo banner carousel dots",
+      "bbox": [
+        333,
+        622,
+        116,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The pagination dots are tiny and very light grey, and the banner gives no tap affordance such as a button.",
+      "fix": "Add a CTA like 'Shop now', and darken and enlarge the inactive dots.",
+      "why": "The promo is not clearly actionable and the carousel state is hard to see."
+    },
+    {
+      "finding_id": "b3-s17-9",
+      "priority": "hygiene",
+      "element": "Banner subtitle 'Code BASIL20 · ends Sunday'",
+      "bbox": [
+        77,
+        534,
+        353,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Thin white text sits on the lighter orange gradient, giving low contrast.",
+      "fix": "Darken the gradient or increase the text weight and add a copy-code affordance.",
+      "why": "Key promo details need to be easy to read."
+    },
+    {
+      "finding_id": "b3-s17-10",
+      "priority": "hygiene",
+      "element": "Bottom navigation inactive labels (Search, Saved, Cart)",
+      "bbox": [
+        260,
+        1828,
+        456,
+        28
+      ],
+      "category": "contrast",
+      "problem": "The grey icons and labels are small and low in contrast against white.",
+      "fix": "Darken the inactive colour to at least 4.5:1 contrast and increase the label size.",
+      "why": "Navigation should stay legible and easy to scan."
+    }
+  ]
+}

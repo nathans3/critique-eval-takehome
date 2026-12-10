@@ -1,0 +1,97 @@
+{
+  "screen": "s06",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s06-1",
+      "priority": "P0",
+      "element": "\"Food & ...\" card title",
+      "bbox": [
+        255,
+        307,
+        70,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The title is truncated to \"Food & ...\" even though the card has plenty of free space, so the category name can't be read.",
+      "fix": "Show the full name (e.g. \"Food & drink\") by letting it wrap or widening the text area.",
+      "why": "Users can't choose an interest they can't identify."
+    },
+    {
+      "finding_id": "a2-s06-2",
+      "priority": "P1",
+      "element": "Subtitle \"Pick at least 3 so we can tailor your recommendations.\"",
+      "bbox": [
+        240,
+        143,
+        352,
+        17
+      ],
+      "category": "contrast",
+      "problem": "The instruction is very light grey on white and small, so the key selection requirement is barely legible.",
+      "fix": "Darken the text to a mid-dark grey (around #4B5563) and raise it to 15–16px.",
+      "why": "It states the minimum selection rule that gates Continue."
+    },
+    {
+      "finding_id": "a2-s06-3",
+      "priority": "P1",
+      "element": "Second-row cards \"Wildlife & safari\" and \"Road trips\"",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "The Wildlife card is shifted right about 10px and sits almost flush against Road trips, so the gutters are uneven and break the grid.",
+      "fix": "Snap all cards to the same column positions and equal 16px gutters.",
+      "why": "Misaligned cards look broken and reduce trust in the product."
+    },
+    {
+      "finding_id": "a2-s06-4",
+      "priority": "P1",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        60,
+        24
+      ],
+      "category": "hierarchy",
+      "problem": "Back is plain text with no button affordance, and its text is inset from the 240px left edge, so it is weakly visible and misaligned with the grid.",
+      "fix": "Style it as a ghost or outline button, or align its text flush with the left edge.",
+      "why": "Users need to find the way back and see it as clickable."
+    },
+    {
+      "finding_id": "a2-s06-5",
+      "priority": "P1",
+      "element": "\"3 selected\" counter next to Continue",
+      "bbox": [
+        1013,
+        588,
+        70,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The counter gives no link to the \"at least 3\" rule, and it is small grey text that is easy to miss.",
+      "fix": "Show progress as \"3 of 3 minimum selected\" and give it more contrast.",
+      "why": "Users should know whether they've met the requirement that enables Continue."
+    },
+    {
+      "finding_id": "a2-s06-6",
+      "priority": "hygiene",
+      "element": "Unselected card radio circles",
+      "bbox": [
+        675,
+        316,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The empty radio circles have very faint borders that nearly disappear on white.",
+      "fix": "Use a darker grey border of about 1.5px.",
+      "why": "Clear affordances show that cards are selectable."
+    }
+  ]
+}

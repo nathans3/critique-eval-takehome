@@ -1,0 +1,142 @@
+{
+  "screen": "s07",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light blue-lavender label on the dark green button has very low contrast and looks disabled.",
+      "fix": "Make the label white (or near-white) on the dark green fill.",
+      "why": "The primary call to action must be instantly legible or users may miss or distrust the main way forward."
+    },
+    {
+      "finding_id": "b3-s07-2",
+      "priority": "P1",
+      "element": "Hero card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The large hero card is an empty gradient with no photo or itinerary preview, so it does not show what the product produces.",
+      "fix": "Replace the gradient with a Lisbon image or a sample itinerary preview that supports the headline.",
+      "why": "A blank card wastes the most prominent area and gives first-time users no sense of the product."
+    },
+    {
+      "finding_id": "b3-s07-3",
+      "priority": "P1",
+      "element": "Pagination dots",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The tiny pale grey dots are barely visible, and there is no Next or Skip control, so it is unclear the screen is a swipeable carousel.",
+      "fix": "Enlarge the dots, darken the inactive ones, and add a visible Next or Skip affordance.",
+      "why": "Users may not realise there are more steps or how to move through them."
+    },
+    {
+      "finding_id": "b3-s07-4",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The unlabelled X on a first welcome screen is ambiguous (dismiss onboarding? exit the app?) and its touch target is small.",
+      "fix": "Replace with a labelled \"Skip\" and give it a touch target of at least 44×44 px.",
+      "why": "Ambiguous exit controls cause hesitation and accidental dismissal."
+    },
+    {
+      "finding_id": "b3-s07-5",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is plain grey text with no link styling and a small tap area, so it doesn't read as tappable.",
+      "fix": "Style it as a clear text button (e.g. \"Log in\" in the brand colour, semibold) with a 44 px tall tap area.",
+      "why": "Returning users need to find the login path quickly."
+    },
+    {
+      "finding_id": "b3-s07-6",
+      "priority": "P1",
+      "element": "Subtitle \"Tell us what you love…\"",
+      "bbox": [
+        40,
+        1112,
+        640,
+        90
+      ],
+      "category": "contrast",
+      "problem": "The mid-grey light-weight body text is relatively low in contrast against white.",
+      "fix": "Darken the text to a deeper slate and use regular weight.",
+      "why": "Supporting copy explains the value proposition and must be easy to read."
+    },
+    {
+      "finding_id": "b3-s07-7",
+      "priority": "P1",
+      "element": "\"Lisbon · 4 days\" label on hero card",
+      "bbox": [
+        88,
+        794,
+        282,
+        46
+      ],
+      "category": "contrast",
+      "problem": "White text sits on the light green end of the gradient, which lowers contrast.",
+      "fix": "Add a dark scrim behind the text or darken the gradient at the bottom.",
+      "why": "Overlay text needs reliable contrast regardless of background."
+    },
+    {
+      "finding_id": "b3-s07-8",
+      "priority": "hygiene",
+      "element": "Vertical spacing between pagination dots and \"Get started\" button",
+      "bbox": [
+        40,
+        1280,
+        700,
+        180
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the content from the CTA, while the top gap above the hero is also large, making the layout feel unbalanced.",
+      "fix": "Tighten the gaps and distribute space consistently, e.g. anchor the dots just above the CTA.",
+      "why": "Even rhythm makes the screen feel cohesive and ties the elements together."
+    },
+    {
+      "finding_id": "b3-s07-9",
+      "priority": "hygiene",
+      "element": "Status bar battery icon",
+      "bbox": [
+        700,
+        34,
+        38,
+        20
+      ],
+      "category": "consistency",
+      "problem": "The battery outline is empty and the status bar lacks signal and wifi icons, so it looks unfinished.",
+      "fix": "Use the standard system status bar with full indicators.",
+      "why": "Incomplete system chrome looks like a mockup artifact."
+    }
+  ]
+}

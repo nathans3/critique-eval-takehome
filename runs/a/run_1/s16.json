@@ -1,0 +1,97 @@
+{
+  "screen": "s16",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s16-1",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The link is the same small bold dark text as the field labels, so it does not look clickable.",
+      "fix": "Style it as a link with a distinct color or underline, and use regular weight to separate it from the label.",
+      "why": "Users who are locked out need to find the recovery path quickly."
+    },
+    {
+      "finding_id": "a1-s16-2",
+      "priority": "P1",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        726,
+        703,
+        124,
+        17
+      ],
+      "category": "clarity",
+      "problem": "The sign-up link is only bold dark text with no underline or accent color, so it barely reads as interactive.",
+      "fix": "Add an underline or accent color to the link.",
+      "why": "New users need a clear path to registration."
+    },
+    {
+      "finding_id": "a1-s16-3",
+      "priority": "hygiene",
+      "element": "Password field dots",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "contrast",
+      "problem": "The password field shows faint gray dots that look like placeholder text, and the field has no show/hide toggle.",
+      "fix": "Use a clear placeholder or an empty field, and add a show/hide icon.",
+      "why": "Faint dots are ambiguous about whether the field is filled, and a toggle reduces typing errors."
+    },
+    {
+      "finding_id": "a1-s16-4",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        404,
+        334,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The divider lines and the small gray \"or\" label are very faint against the white card.",
+      "fix": "Darken the lines and the label slightly.",
+      "why": "Low contrast weakens the separation between the two sign-in methods."
+    },
+    {
+      "finding_id": "a1-s16-5",
+      "priority": "hygiene",
+      "element": "Email placeholder \"you@company.com\"",
+      "bbox": [
+        566,
+        475,
+        130,
+        17
+      ],
+      "category": "contrast",
+      "problem": "The light gray placeholder text has weak contrast against the white input.",
+      "fix": "Darken the placeholder to meet 4.5:1 contrast.",
+      "why": "Faint text is hard to read for low-vision users."
+    },
+    {
+      "finding_id": "a1-s16-6",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark and wordmark",
+      "bbox": [
+        654,
+        177,
+        132,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The logo is a blank dark square beside a wordmark that repeats the heading \"Sign in to Stackhouse\", which adds redundancy.",
+      "fix": "Use a real logo mark and shorten the heading to \"Sign in\".",
+      "why": "A placeholder-looking mark weakens brand trust, and the repeated name wastes space."
+    }
+  ]
+}

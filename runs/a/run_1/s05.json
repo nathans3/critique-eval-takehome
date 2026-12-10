@@ -1,0 +1,97 @@
+{
+  "screen": "s05",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s05-1",
+      "priority": "P1",
+      "element": "\"Continue with Google\" button",
+      "bbox": [
+        952,
+        256,
+        416,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "The Google button is styled identically to the primary \"Create account\" button, as a solid dark green fill with no Google mark, so two equal primary actions compete.",
+      "fix": "Restyle it as a secondary button (white fill, border, Google logo) and keep the solid green for \"Create account\".",
+      "why": "Users need one clear primary action, and a recognizable Google button builds trust in the social sign-in."
+    },
+    {
+      "finding_id": "a1-s05-2",
+      "priority": "P1",
+      "element": "Password field label and input spacing",
+      "bbox": [
+        952,
+        522,
+        416,
+        86
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Password\" label and its input is about 28px, much larger than on Full name and Email, so the label looks detached from its field.",
+      "fix": "Set the label-to-input gap to match the other fields, about 8px.",
+      "why": "Consistent spacing makes labels read as belonging to their fields and keeps the form rhythm even."
+    },
+    {
+      "finding_id": "a1-s05-3",
+      "priority": "P1",
+      "element": "Placeholder text in the inputs (\"Alex Morgan\", \"you@example.com\", \"At least 8 characters\")",
+      "bbox": [
+        965,
+        396,
+        400,
+        200
+      ],
+      "category": "contrast",
+      "problem": "The light gray placeholder text on white has low contrast, and the input borders are also very faint.",
+      "fix": "Darken the placeholder to at least 4.5:1 contrast and strengthen the field borders.",
+      "why": "Faint text and borders are hard to read and make the fields harder to identify, especially for low-vision users."
+    },
+    {
+      "finding_id": "a1-s05-4",
+      "priority": "hygiene",
+      "element": "Quote \"The best trip I've taken in years.\" at the bottom left",
+      "bbox": [
+        48,
+        833,
+        340,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The small, semi-transparent light text sits on the lighter green at the bottom of the gradient, which lowers its contrast.",
+      "fix": "Use full-white text, increase the size slightly, or darken the gradient behind it.",
+      "why": "Low contrast makes the testimonial hard to read, and it loses its value as social proof."
+    },
+    {
+      "finding_id": "a1-s05-5",
+      "priority": "hygiene",
+      "element": "Password hint \"Use 8 or more characters with a number.\"",
+      "bbox": [
+        952,
+        613,
+        232,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The hint is tiny, sits below the field, and repeats the \"At least 8 characters\" placeholder while adding a different rule.",
+      "fix": "Keep one hint in a readable size and remove the redundant placeholder.",
+      "why": "Requirements shown in two places with different wording are confusing, and the placeholder disappears once the user types."
+    },
+    {
+      "finding_id": "a1-s05-6",
+      "priority": "hygiene",
+      "element": "Form column layout on the right panel",
+      "bbox": [
+        880,
+        0,
+        560,
+        900
+      ],
+      "category": "alignment",
+      "problem": "The form sits in the vertical center while the left headline is placed at a different height, and the logo is the only element at the top, so the two panels feel unaligned.",
+      "fix": "Align the form heading and the left headline to a shared baseline or top offset.",
+      "why": "Aligned panels give the split layout a more deliberate, polished look."
+    }
+  ]
+}

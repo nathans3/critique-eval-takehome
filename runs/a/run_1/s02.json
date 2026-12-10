@@ -1,0 +1,97 @@
+{
+  "screen": "s02",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s02-1",
+      "priority": "P1",
+      "element": "\"Partiall...\" tab in the status tabs",
+      "bbox": [
+        546,
+        115,
+        62,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The tab label is truncated with an ellipsis even though there is plenty of horizontal room, so its meaning is unclear.",
+      "fix": "Show the full label \"Partially paid\" (matching the status badge) and space the tabs evenly.",
+      "why": "Truncated filter labels make users guess what the filter does and don't match the table's status wording."
+    },
+    {
+      "finding_id": "a1-s02-2",
+      "priority": "P1",
+      "element": "Due date column values (e.g. \"Dec 02, 2026\")",
+      "bbox": [
+        867,
+        274,
+        100,
+        346
+      ],
+      "category": "contrast",
+      "problem": "Due dates are rendered in a pale grey that is much lighter than the Issued dates and falls below readable contrast.",
+      "fix": "Use the same secondary text color as the Issued column, and reserve a distinct color for overdue emphasis.",
+      "why": "Due date is key information for invoices and low contrast makes it hard to read and scan."
+    },
+    {
+      "finding_id": "a1-s02-3",
+      "priority": "P1",
+      "element": "Status badges (\"Paid\", \"Pending\", \"Overdue\", \"Partially paid\", \"Draft\")",
+      "bbox": [
+        1216,
+        272,
+        97,
+        346
+      ],
+      "category": "sizing",
+      "problem": "The badges use very small text on pale tints, and their widths vary, so they look weak and ragged against the bold amounts.",
+      "fix": "Increase the badge text to about 12-13px with a stronger tint or darker text, and add a leading dot or icon so status doesn't rely on color alone.",
+      "why": "Status is the main thing users scan for in an invoice list and should be legible at a glance."
+    },
+    {
+      "finding_id": "a1-s02-4",
+      "priority": "hygiene",
+      "element": "\"Filter\" button vs \"Export CSV\" button",
+      "bbox": [
+        1161,
+        163,
+        243,
+        44
+      ],
+      "category": "consistency",
+      "problem": "Filter is a taller pill with a fully rounded shape while Export CSV is a shorter button with small radius, even though they sit side by side as peers.",
+      "fix": "Give both the same height, corner radius, and border weight.",
+      "why": "Mismatched sibling controls look unpolished and suggest different levels of importance."
+    },
+    {
+      "finding_id": "a1-s02-5",
+      "priority": "hygiene",
+      "element": "Amount and Status columns",
+      "bbox": [
+        1100,
+        231,
+        300,
+        20
+      ],
+      "category": "spacing",
+      "problem": "The right-aligned Amount sits directly against the left-aligned Status badge with only a small gap, and the Status column leaves a large empty area to its right.",
+      "fix": "Increase the gutter between Amount and Status, and rebalance column widths so the table fills evenly.",
+      "why": "Tight adjacency of the numbers and badges reads as crowded while the right side of the table is wasted."
+    },
+    {
+      "finding_id": "a1-s02-6",
+      "priority": "hygiene",
+      "element": "Empty area below the invoices table",
+      "bbox": [
+        268,
+        631,
+        1136,
+        269
+      ],
+      "category": "clarity",
+      "problem": "The table shows 8 of 132 invoices with no pagination, row count, or load-more control.",
+      "fix": "Add a footer with pagination and a \"Showing 1-8 of 132\" indicator.",
+      "why": "Users can't tell there are more invoices or how to reach them."
+    }
+  ]
+}

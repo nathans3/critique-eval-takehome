@@ -1,0 +1,97 @@
+{
+  "screen": "s12",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s12-1",
+      "priority": "P1",
+      "element": "\"Interview notes — Maya\" item in the Recent sidebar list",
+      "bbox": [
+        22,
+        206,
+        170,
+        36
+      ],
+      "category": "alignment",
+      "problem": "This item is indented about 10px further than the other sidebar entries, so its left edge doesn't line up with them.",
+      "fix": "Align its left padding with the other list items at x=22, or add a visible indent reason like a nesting icon if it is a child.",
+      "why": "A stray indent looks like a bug and implies a hierarchy that doesn't exist."
+    },
+    {
+      "finding_id": "a3-s12-2",
+      "priority": "P1",
+      "element": "\"Publish\" button in the top right",
+      "bbox": [
+        1339,
+        10,
+        81,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is light purple text on a saturated purple fill, which gives low contrast for the screen's primary action.",
+      "fix": "Use white text (or a darker fill) so the label reaches at least 4.5:1 contrast.",
+      "why": "The primary call to action must be instantly legible."
+    },
+    {
+      "finding_id": "a3-s12-3",
+      "priority": "P1",
+      "element": "Top-right cluster: \"Saved\" text, MR/JR avatars, share icon, kebab menu",
+      "bbox": [
+        1121,
+        10,
+        200,
+        36
+      ],
+      "category": "spacing",
+      "problem": "The Saved status sits tight against the avatars with only a few pixels of gap, while the share and kebab icons are spaced much more widely, so the spacing rhythm is uneven.",
+      "fix": "Add a consistent 12–16px gap between the status, avatars, and icon buttons, and group related items.",
+      "why": "Uneven spacing makes the cluster look cramped and unrefined."
+    },
+    {
+      "finding_id": "a3-s12-4",
+      "priority": "P1",
+      "element": "Formatting toolbar icons (B, italic, link, list, image, more)",
+      "bbox": [
+        270,
+        16,
+        216,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The icons are small (about 14px) with no visible button boundaries, and the italic and list glyphs are faint, so the targets are hard to see and hit.",
+      "fix": "Enlarge the hit areas to at least 32px, use a darker icon color, and add hover and active states.",
+      "why": "Primary editing tools should be easy to find and click."
+    },
+    {
+      "finding_id": "a3-s12-5",
+      "priority": "hygiene",
+      "element": "Metadata text: \"Newsletter · Draft\" and \"412 words · 2 min read\"",
+      "bbox": [
+        509,
+        106,
+        108,
+        16
+      ],
+      "category": "contrast",
+      "problem": "This small gray text is low in contrast and weak in emphasis, and the Draft status is easy to miss.",
+      "fix": "Darken the gray and make the Draft status a distinct badge.",
+      "why": "Document state is important and should be easy to read."
+    },
+    {
+      "finding_id": "a3-s12-6",
+      "priority": "hygiene",
+      "element": "Sidebar date lines (\"Edited 2h ago\", \"Edited Nov 3\")",
+      "bbox": [
+        22,
+        118,
+        80,
+        14
+      ],
+      "category": "contrast",
+      "problem": "The secondary text is small, light gray, and sits close to the titles.",
+      "fix": "Darken it to a mid-gray and increase the size slightly to 12–13px.",
+      "why": "Faint small text hurts scanning legibility."
+    }
+  ]
+}

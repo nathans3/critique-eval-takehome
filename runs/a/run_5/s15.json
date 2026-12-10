@@ -1,0 +1,97 @@
+{
+  "screen": "s15",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on the api-gateway row",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is pale pink with faint red text, so it looks disabled and is far less visible than the Ready badges.",
+      "fix": "Use a saturated red text on the tinted background (or a solid red fill) with at least 4.5:1 contrast, matching the weight of the other badges.",
+      "why": "Failure is the most important status on a deploy dashboard and must be the easiest to spot."
+    },
+    {
+      "finding_id": "a5-s15-2",
+      "priority": "P1",
+      "element": "Truncated \"marketi...\" project name in the first row",
+      "bbox": [
+        331,
+        178,
+        66,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The name is cut off with an ellipsis even though there is lots of empty horizontal space in the row.",
+      "fix": "Allow the name to use the available width and truncate only when it truly runs out of room, with a tooltip for the full name.",
+      "why": "Users can't identify the project, and the activity feed refers to 'marketing-site-v2', which makes the mismatch confusing."
+    },
+    {
+      "finding_id": "a5-s15-3",
+      "priority": "P1",
+      "element": "\"dashboard-app\" row",
+      "bbox": [
+        269,
+        299,
+        687,
+        93
+      ],
+      "category": "spacing",
+      "problem": "The row is about 93px tall with a large empty gap below the text, while other rows are about 68px.",
+      "fix": "Make the row the same 68px height as the others by removing the extra bottom space or hidden content.",
+      "why": "Inconsistent row height breaks the list rhythm and looks like a layout bug."
+    },
+    {
+      "finding_id": "a5-s15-4",
+      "priority": "P1",
+      "element": "\"Recent activity\" list items",
+      "bbox": [
+        992,
+        331,
+        230,
+        68
+      ],
+      "category": "hierarchy",
+      "problem": "Activity entries are small, light gray text with no timestamps, icons, or distinction, and the failed build looks the same as routine events.",
+      "fix": "Add timestamps and status icons, increase the text contrast, and highlight the failure entry in red.",
+      "why": "The feed is hard to scan and hides the one event that needs attention."
+    },
+    {
+      "finding_id": "a5-s15-5",
+      "priority": "P1",
+      "element": "Usage progress bars",
+      "bbox": [
+        992,
+        185,
+        393,
+        62
+      ],
+      "category": "clarity",
+      "problem": "The bars are dark and thin, with no color change or percentage label, and the filled portions (~31% and ~31%) are not clearly tied to their values.",
+      "fix": "Show a percentage, use a brand or accent fill color with a stronger track, and warn near limits.",
+      "why": "Users can't quickly judge how close they are to their limits."
+    },
+    {
+      "finding_id": "a5-s15-6",
+      "priority": "hygiene",
+      "element": "Three-dot row menu buttons",
+      "bbox": [
+        912,
+        187,
+        16,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The kebab icons are tiny with no visible button boundary or hover area.",
+      "fix": "Wrap them in a 32px minimum hit area with a hover background and an aria-label.",
+      "why": "Small targets are hard to click and the actions are not discoverable."
+    }
+  ]
+}

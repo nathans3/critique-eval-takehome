@@ -1,0 +1,97 @@
+{
+  "screen": "s15",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on the api-gateway row",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is pale pink with faint red text and looks disabled, so it is the least visible badge even though it marks the only error.",
+      "fix": "Use a saturated red text and background with enough contrast, such as dark red text on a light red fill, and make it at least as strong as the Ready badge.",
+      "why": "Failures are the most important status on a deploy dashboard and must be noticed immediately."
+    },
+    {
+      "finding_id": "a2-s15-2",
+      "priority": "P1",
+      "element": "Truncated \"marketi...\" project name in the first row",
+      "bbox": [
+        331,
+        178,
+        64,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The name is cut off with an ellipsis even though the row has plenty of empty space, so the project is ambiguous. It is also unclear that it matches marketing-site-v2 in the activity feed.",
+      "fix": "Let the name use the available width and truncate only when it truly overflows, with a tooltip for full names.",
+      "why": "Users cannot identify the project when its name is cut off for no reason."
+    },
+    {
+      "finding_id": "a2-s15-3",
+      "priority": "P1",
+      "element": "dashboard-app row (Building)",
+      "bbox": [
+        269,
+        299,
+        687,
+        93
+      ],
+      "category": "spacing",
+      "problem": "The row is much taller than the others, with a large empty gap beneath its content, which breaks the list rhythm.",
+      "fix": "Make the row the same 68px height as the others, or fill the extra space with intentional content such as a progress indicator.",
+      "why": "Inconsistent row heights look like a rendering bug and make the list harder to scan."
+    },
+    {
+      "finding_id": "a2-s15-4",
+      "priority": "P1",
+      "element": "Recent activity list",
+      "bbox": [
+        992,
+        331,
+        300,
+        68
+      ],
+      "category": "hierarchy",
+      "problem": "The entries are small, grey and plain text with no timestamps, icons, or separation, and the failed build looks the same as routine events.",
+      "fix": "Add event icons and timestamps, increase row spacing, and color the failure entry in red.",
+      "why": "Users cannot scan the feed or spot problems quickly."
+    },
+    {
+      "finding_id": "a2-s15-5",
+      "priority": "P1",
+      "element": "Usage progress bars",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The bars use the same black fill for both meters with a very faint track, and the fill amounts don't clearly match the values (312 GB / 1 TB looks about 30%, 1,840 / 6,000 looks about 30%). There is no indicator of limits or warnings.",
+      "fix": "Use a visible track color and an accent fill color, and show percentages and warning states near the limit.",
+      "why": "Usage meters need to be read accurately at a glance."
+    },
+    {
+      "finding_id": "a2-s15-6",
+      "priority": "hygiene",
+      "element": "Small secondary metadata text (e.g. \"main · 4m ago\", \"Sorted by last deploy\")",
+      "bbox": [
+        331,
+        199,
+        126,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The metadata is about 12–13px in mid-grey on white, which is small and low in contrast.",
+      "fix": "Increase it to 13–14px and darken the grey to meet 4.5:1 contrast.",
+      "why": "Timestamps and branch names are useful information and should be easy to read."
+    }
+  ]
+}

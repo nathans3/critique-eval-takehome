@@ -1,0 +1,142 @@
+{
+  "screen": "s10",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s10-1",
+      "priority": "P0",
+      "element": "\"A document is shared with you\" row and its toggles",
+      "bbox": [
+        293,
+        442,
+        868,
+        48
+      ],
+      "category": "alignment",
+      "problem": "This row is indented about 10px and its toggles sit about 10px right of the Email/Push columns, with the divider extending past the card's content edge.",
+      "fix": "Remove the offset so the label starts at x=293 and the toggles align to the same columns as the other rows.",
+      "why": "Misaligned toggles break the column scan and make it look like the Email/Push mapping is different for this row."
+    },
+    {
+      "finding_id": "b4-s10-2",
+      "priority": "P1",
+      "element": "\"Reset to defaults\" button",
+      "bbox": [
+        850,
+        719,
+        143,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Reset to defaults is styled identically to the primary Save preferences button, so the two compete equally.",
+      "fix": "Make Reset a secondary or ghost button with an outline or text style and keep Save as the only filled purple button.",
+      "why": "A destructive secondary action that looks primary invites accidental resets."
+    },
+    {
+      "finding_id": "b4-s10-3",
+      "priority": "P1",
+      "element": "Off-state toggles (gray switches)",
+      "bbox": [
+        1051,
+        360,
+        100,
+        22
+      ],
+      "category": "contrast",
+      "problem": "Off toggles are pale gray on white with a light gray knob, so they barely stand out from the background and are hard to read as controls.",
+      "fix": "Darken the off track and add a visible border or a darker knob, aiming for 3:1 contrast against the background.",
+      "why": "Users must tell on from off at a glance, and low-contrast states cause misreads."
+    },
+    {
+      "finding_id": "b4-s10-4",
+      "priority": "P1",
+      "element": "Card description \"Choose what Quill tells you about...\"",
+      "bbox": [
+        293,
+        186,
+        594,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The light gray helper text on white has low contrast and is small, and it contains the hint about pausing from the bell menu.",
+      "fix": "Darken the text to a mid-gray such as #6B7280 or darker, and optionally increase the size to 14px.",
+      "why": "Instructional text that is hard to read gets skipped."
+    },
+    {
+      "finding_id": "b4-s10-5",
+      "priority": "P1",
+      "element": "EMAIL / PUSH column headers",
+      "bbox": [
+        1043,
+        160,
+        110,
+        18
+      ],
+      "category": "alignment",
+      "problem": "The tiny uppercase headers are not centered over their toggles, and they sit far from the first row, separated by the section title.",
+      "fix": "Center each header over its toggle column and repeat the headers or make them sticky for each section.",
+      "why": "Users need an unambiguous link between each column and its switches."
+    },
+    {
+      "finding_id": "b4-s10-6",
+      "priority": "P1",
+      "element": "Toggle switches (no visible on/off label)",
+      "bbox": [
+        1051,
+        266,
+        100,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The toggles rely on color alone to show state, and there is no text or icon on the switch.",
+      "fix": "Add on/off icons or a checkmark in the knob, or accessible labels, so state does not depend only on purple versus gray.",
+      "why": "Color-only state excludes color-blind users and is ambiguous at low contrast."
+    },
+    {
+      "finding_id": "b4-s10-7",
+      "priority": "hygiene",
+      "element": "Inactive tabs (Account, Billing, Integrations)",
+      "bbox": [
+        268,
+        84,
+        370,
+        22
+      ],
+      "category": "contrast",
+      "problem": "Inactive tabs are medium gray and only slightly different from the active tab's dark text.",
+      "fix": "Strengthen the active tab with heavier weight or purple text and ensure inactive tabs meet 4.5:1 contrast.",
+      "why": "Clear current-location cues help navigation."
+    },
+    {
+      "finding_id": "b4-s10-8",
+      "priority": "hygiene",
+      "element": "\"Changes apply to all your devices.\" footer note",
+      "bbox": [
+        293,
+        727,
+        222,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The note is ambiguous about whether changes are saved automatically or need Save preferences.",
+      "fix": "Reword it, for example \"Saving updates notifications on all your devices.\"",
+      "why": "It prevents users from assuming toggles save instantly."
+    },
+    {
+      "finding_id": "b4-s10-9",
+      "priority": "hygiene",
+      "element": "Section headings (Comments and mentions, Sharing, Product updates)",
+      "bbox": [
+        293,
+        228,
+        190,
+        18
+      ],
+      "category": "spacing",
+      "problem": "The spacing between the last row of a section and the next heading is only slightly larger than the row spacing, and the divider sits close under each heading.",
+      "fix": "Increase space above section headings and keep consistent divider treatment.",
+      "why": "Clear grouping speeds scanning."
+    }
+  ]
+}

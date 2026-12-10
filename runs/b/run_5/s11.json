@@ -1,0 +1,157 @@
+{
+  "screen": "s11",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s11-1",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" button",
+      "bbox": [
+        420,
+        272,
+        160,
+        32
+      ],
+      "category": "clarity",
+      "problem": "A destructive action is styled as plain gray text with no border or danger cue, so it reads as a label and not a button.",
+      "fix": "Style it as a clear text or outline button in a destructive color, kept visually secondary to Change plan.",
+      "why": "Users should recognise it as clickable and understand its consequence."
+    },
+    {
+      "finding_id": "b5-s11-2",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "It uses a pill shape and a taller 44px height, while the sibling \"Change plan\" button is a 4px-radius rectangle at 36px.",
+      "fix": "Use the same button component, radius and height for both secondary buttons.",
+      "why": "Inconsistent buttons make the system feel unpolished and unpredictable."
+    },
+    {
+      "finding_id": "b5-s11-3",
+      "priority": "P1",
+      "element": "\"Payment method\" card title",
+      "bbox": [
+        753,
+        156,
+        110,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The title is regular weight and smaller than the \"Pro plan\" and \"Billing history\" titles, so sibling cards have mismatched headings.",
+      "fix": "Give it the same semibold style and size as the other card titles.",
+      "why": "Consistent headings help users scan the sections."
+    },
+    {
+      "finding_id": "b5-s11-4",
+      "priority": "P1",
+      "element": "\"Download\" links in Billing history",
+      "bbox": [
+        1092,
+        452,
+        70,
+        108
+      ],
+      "category": "clarity",
+      "problem": "Each row has an identical bare \"Download\" link with no file type or invoice reference, and the column has no header.",
+      "fix": "Add an \"Invoice\" column header and a download icon or \"Download PDF\" label.",
+      "why": "Users need to know what they are downloading and be able to tell the rows apart."
+    },
+    {
+      "finding_id": "b5-s11-5",
+      "priority": "P1",
+      "element": "Billing history table columns",
+      "bbox": [
+        269,
+        400,
+        906,
+        40
+      ],
+      "category": "alignment",
+      "problem": "The table has a wide empty gap between Description and Amount, and the last column's header is empty, so the data is spread out and hard to track.",
+      "fix": "Rebalance the column widths and label the action column.",
+      "why": "Tighter columns make it easier to read across a row."
+    },
+    {
+      "finding_id": "b5-s11-6",
+      "priority": "P1",
+      "element": "Card icon in Payment method",
+      "bbox": [
+        753,
+        189,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The generic card icon is small and low-contrast within a bordered box, so it adds little over the text beside it.",
+      "fix": "Show the Visa brand mark or make the icon more distinct.",
+      "why": "A recognisable brand mark confirms which card is on file."
+    },
+    {
+      "finding_id": "b5-s11-7",
+      "priority": "hygiene",
+      "element": "\"Active\" status badge",
+      "bbox": [
+        636,
+        156,
+        55,
+        21
+      ],
+      "category": "contrast",
+      "problem": "Small green text on a pale green pill has modest contrast, and the text is tiny.",
+      "fix": "Darken the text or increase the font size slightly.",
+      "why": "Status text should stay legible."
+    },
+    {
+      "finding_id": "b5-s11-8",
+      "priority": "hygiene",
+      "element": "Sidebar nav icons and labels",
+      "bbox": [
+        14,
+        80,
+        203,
+        105
+      ],
+      "category": "contrast",
+      "problem": "Inactive nav items are thin gray on near-white and the icons are small.",
+      "fix": "Darken the inactive color and enlarge the icons slightly.",
+      "why": "It improves legibility and the click target."
+    },
+    {
+      "finding_id": "b5-s11-9",
+      "priority": "hygiene",
+      "element": "Content area layout",
+      "bbox": [
+        268,
+        132,
+        908,
+        443
+      ],
+      "category": "spacing",
+      "problem": "The content is capped at about 908px and left-aligned, leaving a large blank area on the right and below.",
+      "fix": "Center the content column or let it use more of the width.",
+      "why": "The layout looks unbalanced on wide screens."
+    },
+    {
+      "finding_id": "b5-s11-10",
+      "priority": "hygiene",
+      "element": "Settings tabs",
+      "bbox": [
+        268,
+        84,
+        908,
+        32
+      ],
+      "category": "sizing",
+      "problem": "The inactive tab labels are small gray text and the tabs are tightly spaced, which makes the hit targets small.",
+      "fix": "Increase tab padding and darken the inactive color.",
+      "why": "Larger targets with clearer contrast make navigation easier."
+    }
+  ]
+}

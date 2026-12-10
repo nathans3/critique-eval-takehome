@@ -1,0 +1,157 @@
+{
+  "screen": "s11",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s11-1",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "It is a pill-shaped, taller button, while the neighbouring \"Change plan\" button is a small rounded rectangle, so the two secondary buttons look like different components.",
+      "fix": "Use the same button component, with the same radius, height and padding, for both.",
+      "why": "Inconsistent buttons suggest different levels of importance and make the UI look unpolished."
+    },
+    {
+      "finding_id": "b2-s11-2",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" button",
+      "bbox": [
+        420,
+        272,
+        160,
+        32
+      ],
+      "category": "hierarchy",
+      "problem": "A destructive action is styled as plain gray text with no affordance and sits right next to \"Change plan\", so it is easy to miss or mistake for a label.",
+      "fix": "Style it as a clear text link or ghost button, with a destructive color on hover or a visible outline, and add more space between it and \"Change plan\".",
+      "why": "Users need to recognise it as clickable and tell it apart from the safe actions."
+    },
+    {
+      "finding_id": "b2-s11-3",
+      "priority": "P1",
+      "element": "Download links in Billing history",
+      "bbox": [
+        1092,
+        451,
+        71,
+        110
+      ],
+      "category": "clarity",
+      "problem": "Each link just says \"Download\", so it is unclear what file it gets (invoice, receipt, PDF), and the column has no header.",
+      "fix": "Label them \"Download invoice (PDF)\" or add a download icon and an \"Invoice\" column header.",
+      "why": "A specific label sets expectations and helps screen-reader users tell the identical links apart."
+    },
+    {
+      "finding_id": "b2-s11-4",
+      "priority": "P1",
+      "element": "Card headings \"Pro plan\" and \"Payment method\"",
+      "bbox": [
+        291,
+        156,
+        70,
+        20
+      ],
+      "category": "consistency",
+      "problem": "\"Pro plan\" is semibold and larger, while \"Payment method\" is lighter, smaller regular-weight text, so peer card titles are styled differently.",
+      "fix": "Give both card titles the same type style, matching \"Billing history\".",
+      "why": "Consistent headings make the page structure easy to scan."
+    },
+    {
+      "finding_id": "b2-s11-5",
+      "priority": "P1",
+      "element": "Payment method card",
+      "bbox": [
+        731,
+        133,
+        444,
+        195
+      ],
+      "category": "spacing",
+      "problem": "The card is much taller than its content, leaving empty space below \"Update card\" because it stretches to match the plan card.",
+      "fix": "Align the button to the bottom, as in the plan card, or tighten the layout so the empty space looks intentional.",
+      "why": "Uneven padding looks accidental and weakens the card grouping."
+    },
+    {
+      "finding_id": "b2-s11-6",
+      "priority": "P1",
+      "element": "Card icon next to \"Visa ending in 4242\"",
+      "bbox": [
+        753,
+        189,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The generic card icon is a small, low-detail glyph that does not show the card brand, so it adds little over the text.",
+      "fix": "Use the Visa brand mark or a clearer card-brand icon.",
+      "why": "Brand recognition helps users confirm quickly that this is the right card."
+    },
+    {
+      "finding_id": "b2-s11-7",
+      "priority": "hygiene",
+      "element": "Billing history table headers",
+      "bbox": [
+        269,
+        401,
+        906,
+        37
+      ],
+      "category": "contrast",
+      "problem": "The small uppercase gray header labels sit on a light gray band with low contrast and are tiny at about 11px.",
+      "fix": "Darken the header text and increase it to at least 12px.",
+      "why": "It improves readability and accessibility."
+    },
+    {
+      "finding_id": "b2-s11-8",
+      "priority": "hygiene",
+      "element": "\"Renews on Dec 1, 2026\" text",
+      "bbox": [
+        291,
+        234,
+        152,
+        17
+      ],
+      "category": "contrast",
+      "problem": "The gray secondary text on white is fairly light for its small size.",
+      "fix": "Darken the text to a stronger gray.",
+      "why": "Renewal date is key billing information and should be easy to read."
+    },
+    {
+      "finding_id": "b2-s11-9",
+      "priority": "hygiene",
+      "element": "Page layout",
+      "bbox": [
+        268,
+        30,
+        908,
+        545
+      ],
+      "category": "alignment",
+      "problem": "The content is capped at about 908px and left-aligned, leaving a large empty area on the right of the 1440px canvas.",
+      "fix": "Center the content column, or let it fill the available width consistently.",
+      "why": "A balanced layout looks deliberate and uses the space well."
+    },
+    {
+      "finding_id": "b2-s11-10",
+      "priority": "hygiene",
+      "element": "Sidebar navigation icons",
+      "bbox": [
+        24,
+        80,
+        20,
+        98
+      ],
+      "category": "consistency",
+      "problem": "The sun-like Settings icon is an unconventional gear, and the icons are small with thin strokes.",
+      "fix": "Use a standard gear icon with a consistent stroke weight and size across the sidebar.",
+      "why": "Familiar icons are recognised faster."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "screen": "s01",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s01-1",
+      "priority": "P0",
+      "element": "Revenue bar chart (Jan–Nov bars)",
+      "bbox": [
+        287,
+        300,
+        615,
+        195
+      ],
+      "category": "contrast",
+      "problem": "Bars for Jan–Nov are a very pale blue on white, so almost invisible, and only Dec is clearly visible.",
+      "fix": "Use a mid-strength blue for all past months and reserve the saturated colour or an outline for the current month.",
+      "why": "The chart's main job is showing the 12-month trend, which users can't read when most bars fade into the background."
+    },
+    {
+      "finding_id": "b4-s01-2",
+      "priority": "P1",
+      "element": "Revenue chart",
+      "bbox": [
+        287,
+        300,
+        615,
+        195
+      ],
+      "category": "clarity",
+      "problem": "The chart has no y-axis, gridlines, or value labels, so bar heights have no scale or numbers.",
+      "fix": "Add a y-axis with gridlines and show values on hover or label the key bars.",
+      "why": "Users cannot tell what any month earned or how big the changes are."
+    },
+    {
+      "finding_id": "b4-s01-3",
+      "priority": "P1",
+      "element": "Outstanding stat card",
+      "bbox": [
+        844,
+        115,
+        272,
+        119
+      ],
+      "category": "alignment",
+      "problem": "The card is offset 9px lower and is taller than its neighbours, breaking the shared top and bottom edges of the row.",
+      "fix": "Align it to the same top and height as the other three cards.",
+      "why": "Misaligned cards look like a bug and weaken the scan across the KPI row."
+    },
+    {
+      "finding_id": "b4-s01-4",
+      "priority": "P1",
+      "element": "\"Recent transactions\" card title",
+      "bbox": [
+        956,
+        260,
+        130,
+        16
+      ],
+      "category": "consistency",
+      "problem": "The title is regular weight and smaller, while the neighbouring \"Revenue\" card title is bold, and its position is also offset.",
+      "fix": "Style it like the \"Revenue\" heading: same weight, size, and baseline.",
+      "why": "Inconsistent card headings muddy the hierarchy."
+    },
+    {
+      "finding_id": "b4-s01-5",
+      "priority": "P1",
+      "element": "Recent transactions table",
+      "bbox": [
+        938,
+        300,
+        465,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The table has no column headers, so the invoice number, amount, and status columns are unlabelled.",
+      "fix": "Add a subtle header row (Client, Invoice, Amount, Status).",
+      "why": "First-time users must infer what each column means."
+    },
+    {
+      "finding_id": "b4-s01-6",
+      "priority": "P1",
+      "element": "Status pills (Paid / Pending / Overdue)",
+      "bbox": [
+        1314,
+        308,
+        68,
+        160
+      ],
+      "category": "contrast",
+      "problem": "The pills are small with tiny text on pale tints, and they differ in width and are left-aligned unevenly.",
+      "fix": "Increase pill text size and contrast and give the pills a consistent min-width.",
+      "why": "Status is the key information in the row and should be quick to read."
+    },
+    {
+      "finding_id": "b4-s01-7",
+      "priority": "P1",
+      "element": "Stat card secondary text (\"+12.4% vs last month\", \"8 this week\")",
+      "bbox": [
+        287,
+        190,
+        125,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The small grey text is low in contrast and the positive deltas aren't visually marked with colour or an arrow.",
+      "fix": "Use a green colour and an up arrow for the deltas and darken the neutral text.",
+      "why": "Trend direction is the key insight and is easy to miss."
+    },
+    {
+      "finding_id": "b4-s01-8",
+      "priority": "P1",
+      "element": "\"View all\" link",
+      "bbox": [
+        1332,
+        260,
+        54,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The \"View all\" link is grey and bold with no link styling, so it looks like static text.",
+      "fix": "Colour it with the brand blue and add an arrow icon.",
+      "why": "Users may not recognise it as clickable."
+    },
+    {
+      "finding_id": "b4-s01-9",
+      "priority": "hygiene",
+      "element": "\"Export\" and \"New invoice\" buttons",
+      "bbox": [
+        1163,
+        28,
+        241,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons are the same solid blue, so the primary and secondary actions compete.",
+      "fix": "Make Export a secondary outline or ghost button.",
+      "why": "A single clear primary action speeds up decision making."
+    },
+    {
+      "finding_id": "b4-s01-10",
+      "priority": "hygiene",
+      "element": "Empty area below the cards",
+      "bbox": [
+        232,
+        535,
+        1208,
+        365
+      ],
+      "category": "spacing",
+      "problem": "The content ends at about 535px, leaving a large empty region and a short page.",
+      "fix": "Add more content such as upcoming invoices, or let the cards fill the height.",
+      "why": "The layout feels unfinished and unbalanced."
+    }
+  ]
+}

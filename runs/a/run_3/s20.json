@@ -1,0 +1,97 @@
+{
+  "screen": "s20",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        44
+      ],
+      "category": "sizing",
+      "problem": "The close icon is a thin, small glyph with a tap area that looks under 44px and sits far from the content.",
+      "fix": "Enlarge the hit area to at least 48x48px and use a heavier stroke in a darker color.",
+      "why": "Small, faint dismiss controls are hard to hit and easy to miss."
+    },
+    {
+      "finding_id": "a3-s20-2",
+      "priority": "P1",
+      "element": "\"You'll get a text when your driver is 10 minutes away.\" note",
+      "bbox": [
+        72,
+        984,
+        636,
+        34
+      ],
+      "category": "contrast",
+      "problem": "This helpful delivery info is small, light gray text floating below the card, with weak emphasis and lower contrast than other copy.",
+      "fix": "Darken the text and increase its size, or move it into the summary card with a small icon.",
+      "why": "Users may miss what happens next, which is key post-order information."
+    },
+    {
+      "finding_id": "a3-s20-3",
+      "priority": "P1",
+      "element": "Empty space between the note and the \"Track order\" button",
+      "bbox": [
+        40,
+        1040,
+        700,
+        350
+      ],
+      "category": "spacing",
+      "problem": "A large void separates the content from the actions, while the top has a big gap too, so the layout feels disconnected.",
+      "fix": "Tighten the top spacing and group the summary closer to the actions, or add useful content like an item list or a map preview.",
+      "why": "Disconnected zones weaken the flow from confirmation to next action."
+    },
+    {
+      "finding_id": "a3-s20-4",
+      "priority": "hygiene",
+      "element": "Summary card labels (\"Order\", \"Items\", \"Delivery to\")",
+      "bbox": [
+        72,
+        710,
+        640,
+        150
+      ],
+      "category": "contrast",
+      "problem": "The labels are mid-gray on a very light gray card, so the contrast is lower than ideal and the card barely separates from the white background.",
+      "fix": "Darken the label color and add a subtle border or slightly stronger card tint.",
+      "why": "Better contrast helps users scan the order details."
+    },
+    {
+      "finding_id": "a3-s20-5",
+      "priority": "hygiene",
+      "element": "\"Items\" value \"6\"",
+      "bbox": [
+        688,
+        768,
+        22,
+        34
+      ],
+      "category": "clarity",
+      "problem": "A bare number gives no unit, so it reads ambiguously, and the values use mixed weights (bold order number vs. regular others).",
+      "fix": "Write \"6 items\" and apply a consistent weight to values, reserving bold for the total.",
+      "why": "Clear, consistent values reduce ambiguity and keep the total as the emphasis."
+    },
+    {
+      "finding_id": "a3-s20-6",
+      "priority": "hygiene",
+      "element": "\"Back to home\" secondary button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "consistency",
+      "problem": "The secondary button has a very faint border and sits tight below the primary with a smaller gap than the side margins.",
+      "fix": "Strengthen the outline color and increase the gap between buttons to about 16-20px.",
+      "why": "Clearer button boundaries and spacing improve affordance and prevent mis-taps."
+    }
+  ]
+}

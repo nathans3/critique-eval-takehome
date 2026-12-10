@@ -1,0 +1,157 @@
+{
+  "screen": "s15",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on the api-gateway row",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is rendered faded, with pale red text on a pale pink fill, so the most critical status is the hardest to read and looks disabled.",
+      "fix": "Use full-strength error styling, with dark red text (e.g. #B42318) on a light red fill, and optionally add an error icon.",
+      "why": "A failed build is the state users most need to notice, and it currently recedes behind the Ready badges."
+    },
+    {
+      "finding_id": "b2-s15-2",
+      "priority": "P1",
+      "element": "Truncated project name \"marketi...\"",
+      "bbox": [
+        331,
+        178,
+        64,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The name is cut off with an ellipsis even though there is plenty of empty room in the row, so the project cannot be identified, and the activity feed mentions 'marketing-site-v2'.",
+      "fix": "Let the name take the available width and truncate only when it truly overflows, and add a tooltip with the full name.",
+      "why": "Users cannot tell projects apart if names are cut off unnecessarily."
+    },
+    {
+      "finding_id": "b2-s15-3",
+      "priority": "P1",
+      "element": "dashboard-app row",
+      "bbox": [
+        269,
+        299,
+        687,
+        93
+      ],
+      "category": "spacing",
+      "problem": "The row is much taller than the others, with a large empty gap below the text, which breaks the list rhythm.",
+      "fix": "Make the row the same 68px height as the others, or show real content in the extra space if it is intentional.",
+      "why": "Inconsistent row heights look broken and make scanning harder."
+    },
+    {
+      "finding_id": "b2-s15-4",
+      "priority": "P1",
+      "element": "Three-dot row action buttons",
+      "bbox": [
+        912,
+        187,
+        16,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The icon-only kebab menus have no label and a small hit area, and they give no hint about what actions they hold.",
+      "fix": "Add an aria-label and tooltip such as 'Project actions', and enlarge the hit area to at least 32px with a hover state.",
+      "why": "Icon-only controls are ambiguous and small targets are hard to click."
+    },
+    {
+      "finding_id": "b2-s15-5",
+      "priority": "P1",
+      "element": "Recent activity list",
+      "bbox": [
+        992,
+        331,
+        300,
+        68
+      ],
+      "category": "hierarchy",
+      "problem": "The activity items are small, light grey text with no timestamps, icons, or distinction between the success and failure events, and they are not clickable.",
+      "fix": "Add status icons and relative timestamps, emphasise the names, color the failure event, and link each item to its project.",
+      "why": "Without time and status cues the feed cannot be scanned or acted on."
+    },
+    {
+      "finding_id": "b2-s15-6",
+      "priority": "P1",
+      "element": "Usage progress bars",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The bars have no percentage or plan context, and their fill amounts are not clearly tied to the values (312 GB / 1 TB fills about 30%, and 1,840 / 6,000 about 30%), and the dark fill is heavy on a thin track.",
+      "fix": "Show a percentage or remaining amount, make sure the fill is proportional, and use a softer accent color with a threshold warning color.",
+      "why": "Users should be able to read their usage level at a glance."
+    },
+    {
+      "finding_id": "b2-s15-7",
+      "priority": "hygiene",
+      "element": "Project avatar letter tiles",
+      "bbox": [
+        287,
+        180,
+        32,
+        32
+      ],
+      "category": "consistency",
+      "problem": "The tiles are all identical grey with a single letter, and two of them show 'D' for docs and dashboard-app, so they do not help differentiate the projects.",
+      "fix": "Use distinct colors per project or real project icons.",
+      "why": "Identical avatars add visual noise without aiding recognition."
+    },
+    {
+      "finding_id": "b2-s15-8",
+      "priority": "hygiene",
+      "element": "Search projects input",
+      "bbox": [
+        1001,
+        28,
+        260,
+        40
+      ],
+      "category": "consistency",
+      "problem": "The search field's light grey border and placeholder are low contrast, and its height differs from the 36px New project button next to it.",
+      "fix": "Darken the border and placeholder and match the height of the adjacent button.",
+      "why": "Aligned, legible controls look more polished and are easier to find."
+    },
+    {
+      "finding_id": "b2-s15-9",
+      "priority": "hygiene",
+      "element": "\"Sorted by last deploy\" label",
+      "bbox": [
+        801,
+        125,
+        138,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sort label is plain grey text that looks static, so users may not realise whether it can be changed.",
+      "fix": "Make it a dropdown with a chevron, or clearly style it as non-interactive metadata.",
+      "why": "Users cannot tell if the sort order can be changed."
+    },
+    {
+      "finding_id": "b2-s15-10",
+      "priority": "hygiene",
+      "element": "Empty space below content / sidebar",
+      "bbox": [
+        232,
+        600,
+        1208,
+        300
+      ],
+      "category": "spacing",
+      "problem": "The right column ends early and the left list leaves a large blank area below, and the sidebar has no account or team switcher at the bottom.",
+      "fix": "Rebalance the layout, and add a team or account control at the bottom of the sidebar.",
+      "why": "Unused space feels unfinished, and the team context 'acme-team' is shown without a way to change it."
+    }
+  ]
+}

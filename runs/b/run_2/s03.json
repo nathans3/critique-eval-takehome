@@ -1,0 +1,157 @@
+{
+  "screen": "s03",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s03-1",
+      "priority": "P0",
+      "element": "The \"Send invoice\" button",
+      "bbox": [
+        1288,
+        56,
+        116,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is pale blue on a saturated blue fill, so contrast is very low and the button looks disabled.",
+      "fix": "Use white label text on the blue fill, or give it an explicit disabled style with a reason if it really is disabled.",
+      "why": "This is the primary action of the screen and users must be able to read it and trust it is clickable."
+    },
+    {
+      "finding_id": "b2-s03-2",
+      "priority": "P1",
+      "element": "Line item rows (\"Website design (8 pages)\" and \"Copywriting\")",
+      "bbox": [
+        269,
+        319,
+        687,
+        119
+      ],
+      "category": "spacing",
+      "problem": "Row heights are inconsistent: the Website design row is much taller than the others, with extra space above and below.",
+      "fix": "Use one uniform row height for all line items, with the same vertical padding.",
+      "why": "Uneven rows look like a rendering bug and make the table harder to scan."
+    },
+    {
+      "finding_id": "b2-s03-3",
+      "priority": "P1",
+      "element": "Line items table columns (QTY and AMOUNT)",
+      "bbox": [
+        269,
+        190,
+        687,
+        248
+      ],
+      "category": "alignment",
+      "problem": "QTY values are centered and AMOUNT is right-aligned, and the QTY header sits oddly far from the AMOUNT column; there is no unit price column, so how amounts are derived is unclear.",
+      "fix": "Right-align the numeric QTY column consistently with its header, and add a unit price column.",
+      "why": "Aligned numeric columns are easier to compare and verify."
+    },
+    {
+      "finding_id": "b2-s03-4",
+      "priority": "P1",
+      "element": "The \"Notes to client\" text area",
+      "bbox": [
+        992,
+        363,
+        393,
+        88
+      ],
+      "category": "clarity",
+      "problem": "The note text is grey like placeholder text, and the field has a faint border, so it is unclear whether it is editable or filled in.",
+      "fix": "Use full-contrast text for entered content and a clearer input border, or add an \"Edit\" affordance.",
+      "why": "Users can't tell if the note will actually be sent or is just a hint."
+    },
+    {
+      "finding_id": "b2-s03-5",
+      "priority": "P1",
+      "element": "The \"Draft\" status badge",
+      "bbox": [
+        390,
+        63,
+        48,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The badge is small, with a faint grey fill almost matching the background and tiny text.",
+      "fix": "Use a more distinct badge colour, such as amber, with larger text.",
+      "why": "Invoice status is critical and should be seen at a glance."
+    },
+    {
+      "finding_id": "b2-s03-6",
+      "priority": "P1",
+      "element": "The \"Bill to\" card",
+      "bbox": [
+        974,
+        136,
+        429,
+        149
+      ],
+      "category": "clarity",
+      "problem": "The client address is not editable and has no edit control, while the Notes section looks like an input; it's unclear what can be changed.",
+      "fix": "Add an \"Edit\" link to the Bill to and Payment cards.",
+      "why": "Users need to see which parts of a draft they can change."
+    },
+    {
+      "finding_id": "b2-s03-7",
+      "priority": "P1",
+      "element": "Totals block (Subtotal, Tax, \"Total due\")",
+      "bbox": [
+        269,
+        438,
+        687,
+        182
+      ],
+      "category": "spacing",
+      "problem": "The totals sit inset from the table columns, so the amounts don't line up with the AMOUNT column, and a large empty area is left below.",
+      "fix": "Align totals padding with the table's 14px edge and trim the empty bottom space in the card.",
+      "why": "Misaligned figures weaken the visual link between line items and the total."
+    },
+    {
+      "finding_id": "b2-s03-8",
+      "priority": "hygiene",
+      "element": "Card headings (\"Line items\", \"Bill to\", \"Notes to client\", \"Payment\")",
+      "bbox": [
+        287,
+        153,
+        690,
+        390
+      ],
+      "category": "consistency",
+      "problem": "Heading sizes and weights differ: \"Line items\" is larger, and \"Notes to client\" is smaller than \"Bill to\" and \"Payment\".",
+      "fix": "Use one card heading style across all cards.",
+      "why": "Consistent headings make the structure predictable."
+    },
+    {
+      "finding_id": "b2-s03-9",
+      "priority": "hygiene",
+      "element": "Sidebar navigation icons and labels",
+      "bbox": [
+        14,
+        76,
+        203,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The Clients and Team icons are nearly identical user-group glyphs, and the inactive items are light grey.",
+      "fix": "Use distinct icons for Clients and Team and darken the inactive text.",
+      "why": "Similar icons and low contrast slow recognition."
+    },
+    {
+      "finding_id": "b2-s03-10",
+      "priority": "hygiene",
+      "element": "The \"Preview PDF\" and \"Save draft\" buttons",
+      "bbox": [
+        1051,
+        56,
+        225,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Two secondary buttons have identical styling with no icons or differentiation.",
+      "fix": "Make \"Save draft\" a quieter style, and add a download or eye icon to \"Preview PDF\".",
+      "why": "Clear differences between actions reduce errors."
+    }
+  ]
+}

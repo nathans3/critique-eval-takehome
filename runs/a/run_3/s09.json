@@ -1,0 +1,97 @@
+{
+  "screen": "s09",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s09-1",
+      "priority": "P1",
+      "element": "\"Email a...\" field label",
+      "bbox": [
+        293,
+        306,
+        60,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Email a...\" even though there is plenty of room, so it reads as broken.",
+      "fix": "Show the full label \"Email address\" without truncation.",
+      "why": "Truncated labels look like a bug and weaken confidence in what the field asks for."
+    },
+    {
+      "finding_id": "a3-s09-2",
+      "priority": "P1",
+      "element": "Time zone and Language fields row",
+      "bbox": [
+        293,
+        408,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone label and select sit about 26px lower than the Language label and select, so the two columns are staggered.",
+      "fix": "Align both fields to the same row baseline and reserve space for the Email helper text in the row above.",
+      "why": "Misaligned paired fields look sloppy and make the form harder to scan."
+    },
+    {
+      "finding_id": "a3-s09-3",
+      "priority": "P1",
+      "element": "Delete account card and \"Delete account\" button",
+      "bbox": [
+        268,
+        633,
+        908,
+        92
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive section reuses the same heading as its button and has a similar card weight to the profile form. The title and button repeat one another.",
+      "fix": "Rename the section \"Danger zone\" with a red accent, and keep the button label specific such as \"Delete account…\" with a confirm step.",
+      "why": "A destructive action should be clearly distinguished and not be mistaken for a routine setting."
+    },
+    {
+      "finding_id": "a3-s09-4",
+      "priority": "hygiene",
+      "element": "Select dropdown arrows in \"Time zone\" and \"Language\"",
+      "bbox": [
+        690,
+        472,
+        10,
+        12
+      ],
+      "category": "sizing",
+      "problem": "The caret icons are tiny (about 5px) and faint compared with the 15px text.",
+      "fix": "Use a standard 12–16px chevron with stronger contrast.",
+      "why": "A small caret weakens the select affordance."
+    },
+    {
+      "finding_id": "a3-s09-5",
+      "priority": "hygiene",
+      "element": "\"We'll send a confirmation if you change it.\" helper text",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The helper text is very small (about 11–12px) and light gray against the white card.",
+      "fix": "Increase to 13px and darken the gray.",
+      "why": "Small low-contrast text is hard to read, and it carries information about a side effect."
+    },
+    {
+      "finding_id": "a3-s09-6",
+      "priority": "hygiene",
+      "element": "Cancel and \"Save changes\" buttons footer",
+      "bbox": [
+        940,
+        556,
+        211,
+        36
+      ],
+      "category": "spacing",
+      "problem": "The 36px-high buttons sit in a footer with a large gap above the divider, and the \"Last saved\" text is faint and loosely related to the buttons.",
+      "fix": "Tighten the spacing above the divider and give the \"Last saved\" status a consistent text size and color.",
+      "why": "Consistent spacing makes the form actions read as one group."
+    }
+  ]
+}

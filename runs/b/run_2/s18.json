@@ -1,0 +1,157 @@
+{
+  "screen": "s18",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s18-1",
+      "priority": "P0",
+      "element": "\"Continue shopping\" button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is styled identically to the primary \"Checkout\" button, with the same fill, size and weight.",
+      "fix": "Restyle \"Continue shopping\" as a secondary button, such as outlined or text-only with the brand color, and keep \"Checkout\" as the only solid fill.",
+      "why": "Two equal CTAs make the main action unclear and invite mis-taps at the critical step."
+    },
+    {
+      "finding_id": "b2-s18-2",
+      "priority": "P1",
+      "element": "Sourdough loaf card",
+      "bbox": [
+        40,
+        437,
+        700,
+        204
+      ],
+      "category": "consistency",
+      "problem": "This card has square corners while the other two cards have large rounded corners.",
+      "fix": "Apply the same corner radius to all item cards.",
+      "why": "The inconsistency looks like a bug and weakens trust in the UI."
+    },
+    {
+      "finding_id": "b2-s18-3",
+      "priority": "P1",
+      "element": "Quantity steppers on the Heirloom tomatoes row",
+      "bbox": [
+        219,
+        326,
+        171,
+        64
+      ],
+      "category": "consistency",
+      "problem": "The stepper buttons are narrower (about 43px and 63px) than the 63px buttons on the other rows, so the number and plus button sit at different x positions.",
+      "fix": "Use one fixed stepper component size with equal button widths on every row.",
+      "why": "Mismatched controls break the vertical rhythm and look unpolished."
+    },
+    {
+      "finding_id": "b2-s18-4",
+      "priority": "P1",
+      "element": "Minus and plus quantity buttons",
+      "bbox": [
+        219,
+        326,
+        171,
+        64
+      ],
+      "category": "clarity",
+      "problem": "The icon-only steppers have faint borders, and nothing shows how to remove an item entirely or what minus does at quantity 1.",
+      "fix": "Strengthen the button borders, show a trash icon in place of minus at quantity 1, and add accessible labels.",
+      "why": "Users need a clear way to remove an item and to recognise the controls as tappable."
+    },
+    {
+      "finding_id": "b2-s18-5",
+      "priority": "P1",
+      "element": "\"Add £11.55 more for free delivery.\" note",
+      "bbox": [
+        40,
+        1138,
+        380,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The free-delivery incentive is small, grey text placed below the summary card and detached from the Delivery line.",
+      "fix": "Move it into or directly under the Delivery row, with a progress bar or an accent color.",
+      "why": "This information could change a purchase decision, but it is easy to miss."
+    },
+    {
+      "finding_id": "b2-s18-6",
+      "priority": "P1",
+      "element": "Empty space above the footer buttons",
+      "bbox": [
+        0,
+        1190,
+        780,
+        188
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the summary from the action buttons, and the \"Total\" is shown again inside the Checkout button.",
+      "fix": "Tighten the layout or put the summary in the sticky footer above the CTA.",
+      "why": "The user's eye has to travel between the total and the action it relates to."
+    },
+    {
+      "finding_id": "b2-s18-7",
+      "priority": "P1",
+      "element": "Item thumbnails",
+      "bbox": [
+        66,
+        234,
+        128,
+        128
+      ],
+      "category": "clarity",
+      "problem": "The thumbnails are flat pastel blocks with no product imagery.",
+      "fix": "Show real product photos or fallback icons.",
+      "why": "Users can't verify items visually and the placeholders look unfinished."
+    },
+    {
+      "finding_id": "b2-s18-8",
+      "priority": "hygiene",
+      "element": "Weight/size labels (\"500 g\", \"800 g\", \"1 L\")",
+      "bbox": [
+        219,
+        280,
+        66,
+        26
+      ],
+      "category": "contrast",
+      "problem": "The light grey secondary text is small and low in contrast on white.",
+      "fix": "Darken the grey to meet at least 4.5:1 contrast.",
+      "why": "This is product-detail text users rely on, and it is hard to read."
+    },
+    {
+      "finding_id": "b2-s18-9",
+      "priority": "hygiene",
+      "element": "Item prices (£2.40, £3.10, £1.85)",
+      "bbox": [
+        630,
+        238,
+        84,
+        500
+      ],
+      "category": "clarity",
+      "problem": "The price is shown without saying whether it is a unit price or a line total, which matters when the quantity is 2 or 3.",
+      "fix": "Show the line total, with a small \"£1.20 each\" note where the quantity is above 1.",
+      "why": "Prices that don't match the quantity cause confusion about how the subtotal is calculated."
+    },
+    {
+      "finding_id": "b2-s18-10",
+      "priority": "hygiene",
+      "element": "Back arrow",
+      "bbox": [
+        52,
+        116,
+        32,
+        40
+      ],
+      "category": "sizing",
+      "problem": "The thin chevron icon has a small visual and likely touch target and no label.",
+      "fix": "Enlarge the hit area to 44px and thicken the icon.",
+      "why": "Small targets are hard to tap and slow navigation."
+    }
+  ]
+}

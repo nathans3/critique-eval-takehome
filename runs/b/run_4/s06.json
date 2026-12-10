@@ -1,0 +1,142 @@
+{
+  "screen": "s06",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s06-1",
+      "priority": "P0",
+      "element": "\"Food & ...\" card label",
+      "bbox": [
+        255,
+        307,
+        70,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The category name is truncated to \"Food & ...\" even though there is plenty of empty space in the card.",
+      "fix": "Show the full name (e.g. \"Food & drink\") by letting the label wrap or by widening the text area.",
+      "why": "Users can't tell what they are selecting, and this is a selected card feeding recommendations."
+    },
+    {
+      "finding_id": "b4-s06-2",
+      "priority": "P1",
+      "element": "Subtitle \"Pick at least 3 so we can tailor your recommendations.\"",
+      "bbox": [
+        240,
+        143,
+        352,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The key instruction is set in very light grey on white at small size, so it is hard to read.",
+      "fix": "Darken the text to a mid-dark grey (4.5:1 or better) and bump it to 16px.",
+      "why": "The minimum-selection rule is essential and is easy to miss when faint."
+    },
+    {
+      "finding_id": "b4-s06-3",
+      "priority": "P1",
+      "element": "Second row cards (Wildlife & safari, Road trips)",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "Wildlife & safari is shifted right and nearly touches Road trips, so the gutters are uneven and the columns don't line up with the row above.",
+      "fix": "Snap all cards to the same 4-column grid with equal 16px gutters.",
+      "why": "Misaligned cards look broken and reduce trust in the interface."
+    },
+    {
+      "finding_id": "b4-s06-4",
+      "priority": "P1",
+      "element": "Unselected card checkbox circles",
+      "bbox": [
+        431,
+        500,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The empty selection circles are a very faint light-grey outline and barely visible.",
+      "fix": "Use a darker border (about 3:1 against the card) for the unselected state.",
+      "why": "Users need to see clearly that cards are selectable and what state they are in."
+    },
+    {
+      "finding_id": "b4-s06-5",
+      "priority": "P1",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        60,
+        24
+      ],
+      "category": "clarity",
+      "problem": "Back is plain text with no button affordance and is small, so it is hard to recognise as a control.",
+      "fix": "Style it as a secondary/outlined button with a larger hit area, or add a left arrow icon.",
+      "why": "Controls should look clickable and be easy to hit."
+    },
+    {
+      "finding_id": "b4-s06-6",
+      "priority": "P1",
+      "element": "\"3 selected\" counter",
+      "bbox": [
+        1013,
+        588,
+        69,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The counter doesn't relate the count to the minimum of 3, and it uses low-emphasis grey text.",
+      "fix": "Show \"3 of 3 minimum selected\" or similar, and indicate when the Continue button is disabled.",
+      "why": "Users need to know what is still required before they can continue."
+    },
+    {
+      "finding_id": "b4-s06-7",
+      "priority": "hygiene",
+      "element": "Card color thumbnails",
+      "bbox": [
+        240,
+        189,
+        960,
+        355
+      ],
+      "category": "clarity",
+      "problem": "The thumbnails are flat pastel blocks with no imagery, so they add no meaning.",
+      "fix": "Replace them with representative photos or icons for each category.",
+      "why": "Visuals help users recognise and choose categories faster."
+    },
+    {
+      "finding_id": "b4-s06-8",
+      "priority": "hygiene",
+      "element": "\"Step 2 of 3\" label",
+      "bbox": [
+        1328,
+        24,
+        72,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "Progress is shown only as small grey text at the far corner, with no visual progress bar.",
+      "fix": "Add a progress indicator near the heading or darken and enlarge the label.",
+      "why": "Progress is easy to overlook, so users have less sense of how much is left."
+    },
+    {
+      "finding_id": "b4-s06-9",
+      "priority": "hygiene",
+      "element": "Empty space below the actions row",
+      "bbox": [
+        0,
+        640,
+        1440,
+        260
+      ],
+      "category": "spacing",
+      "problem": "The content sits in the top two-thirds of the page, leaving a large blank area below.",
+      "fix": "Vertically center the content block or increase spacing between sections.",
+      "why": "A better-balanced layout feels more polished."
+    }
+  ]
+}

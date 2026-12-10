@@ -1,0 +1,97 @@
+{
+  "screen": "s04",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s04-1",
+      "priority": "P1",
+      "element": "\"Resend\" and \"Revoke\" actions in Pending invitations",
+      "bbox": [
+        786,
+        570,
+        162,
+        86
+      ],
+      "category": "hierarchy",
+      "problem": "Resend and Revoke are identical bold dark text with no button affordance, and the destructive Revoke looks the same as Resend.",
+      "fix": "Style Resend as a secondary/link button and Revoke as a distinct destructive (red) text action with more spacing between them.",
+      "why": "Users can't tell these are clickable or distinguish the safe action from the destructive one, risking accidental revokes."
+    },
+    {
+      "finding_id": "a4-s04-2",
+      "priority": "P1",
+      "element": "\"Pending invitations\" card header",
+      "bbox": [
+        269,
+        498,
+        703,
+        50
+      ],
+      "category": "consistency",
+      "problem": "The header is small regular-weight text, while the sibling \"Members\" header is bold and larger with a right-aligned meta item.",
+      "fix": "Use the same header style as \"Members\" (semibold, same size) and add a count on the right.",
+      "why": "Inconsistent section headings weaken hierarchy and make the page look unfinished."
+    },
+    {
+      "finding_id": "a4-s04-3",
+      "priority": "P1",
+      "element": "Role dropdown showing \"Member\"",
+      "bbox": [
+        1008,
+        295,
+        377,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The select's caret is tiny and faint, so it barely reads as a dropdown, and the field looks like plain text input.",
+      "fix": "Use a larger, darker chevron aligned with standard control sizing.",
+      "why": "Users may not realize the role can be changed, affecting permissions on invites."
+    },
+    {
+      "finding_id": "a4-s04-4",
+      "priority": "P1",
+      "element": "Kebab menu (three dots) buttons in member rows",
+      "bbox": [
+        928,
+        184,
+        16,
+        280
+      ],
+      "category": "sizing",
+      "problem": "The three-dot icons are small with no visible hit area or hover container, and the Owner row offers the same menu as others.",
+      "fix": "Wrap in a 32–36px button with hover state, and disable or limit actions for Owner.",
+      "why": "Small targets are hard to hit and unclear options for owner invite errors."
+    },
+    {
+      "finding_id": "a4-s04-5",
+      "priority": "hygiene",
+      "element": "Role badges (Owner, Admin, Accountant, Member)",
+      "bbox": [
+        820,
+        183,
+        86,
+        280
+      ],
+      "category": "alignment",
+      "problem": "Badges have varying widths and are right-aligned, so their left edges are ragged, and all use the same gray, making roles hard to scan.",
+      "fix": "Use a fixed-width column or left-align badges and subtly differentiate Owner/Admin.",
+      "why": "Consistent columns make the list easier to scan."
+    },
+    {
+      "finding_id": "a4-s04-6",
+      "priority": "hygiene",
+      "element": "Invite a teammate card",
+      "bbox": [
+        989,
+        106,
+        415,
+        300
+      ],
+      "category": "consistency",
+      "problem": "The card has square corners and a different border treatment than the rounded Members and Pending cards beside it.",
+      "fix": "Apply the same corner radius and border/shadow as the left-column cards.",
+      "why": "Mismatched card styling looks inconsistent."
+    }
+  ]
+}

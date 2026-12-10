@@ -1,0 +1,157 @@
+{
+  "screen": "s17",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s17-1",
+      "priority": "P1",
+      "element": "Add (+) button on the Heirloom tomatoes card",
+      "bbox": [
+        312,
+        1168,
+        45,
+        43
+      ],
+      "category": "consistency",
+      "problem": "The add button is much smaller (about 44px) than the 68px buttons on the other cards, so the price row sits at a different height from the Sourdough loaf card beside it.",
+      "fix": "Use one add-button size, at least 44px and ideally about 56–68px, on every card, and align the price baselines across the row.",
+      "why": "Inconsistent controls look broken and the small target is harder to tap."
+    },
+    {
+      "finding_id": "b1-s17-2",
+      "priority": "P1",
+      "element": "Add (+) buttons on all product cards",
+      "bbox": [
+        650,
+        1168,
+        68,
+        68
+      ],
+      "category": "clarity",
+      "problem": "The icon-only plus has no label, so a first-time user can't tell if it adds to the cart, expands options, or does something else.",
+      "fix": "Add an accessible label and a brief confirmation, such as a quantity stepper or toast saying 'Added to cart'. Alternatively use a labelled 'Add' button.",
+      "why": "Core actions should be self-explanatory and give feedback."
+    },
+    {
+      "finding_id": "b1-s17-3",
+      "priority": "P1",
+      "element": "Product image placeholders (pink, yellow, grey, green blocks)",
+      "bbox": [
+        42,
+        838,
+        334,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The cards show flat colour blocks instead of product photos, so users can't see what they are buying and the grey one looks disabled.",
+      "fix": "Show real product photography, or a consistent illustrated fallback with a neutral tint.",
+      "why": "Grocery shoppers rely on imagery to judge freshness and recognise products."
+    },
+    {
+      "finding_id": "b1-s17-4",
+      "priority": "P1",
+      "element": "Heart (save) buttons on product cards",
+      "bbox": [
+        300,
+        854,
+        60,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The icon-only heart gives no hint of what it does and has a white circle with a thin outline icon that stands out little against the pale image.",
+      "fix": "Make the saved state clear with a filled heart and add an accessible label. Consider a subtle shadow on the circle.",
+      "why": "Unlabelled icons slow users down and low visibility reduces discoverability."
+    },
+    {
+      "finding_id": "b1-s17-5",
+      "priority": "P1",
+      "element": "Category chips row (Pantry chip cut off)",
+      "bbox": [
+        628,
+        670,
+        112,
+        64
+      ],
+      "category": "clarity",
+      "problem": "The Pantry chip is clipped at the right edge with no fade, so it's unclear that the row scrolls horizontally.",
+      "fix": "Add an edge fade or a peeking chip with consistent padding, and keep the row scroll-snapped.",
+      "why": "Hidden categories can go undiscovered."
+    },
+    {
+      "finding_id": "b1-s17-6",
+      "priority": "P1",
+      "element": "Promo banner text 'Code BASIL20 · ends Sunday'",
+      "bbox": [
+        77,
+        534,
+        353,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Light, thin white text sits on the bright orange gradient, which gives weak contrast on the right side, and the code isn't copyable or tappable.",
+      "fix": "Darken the gradient or use bolder text, and present the code as a tappable chip with a 'Copy' or 'Shop now' action.",
+      "why": "The offer details must be legible, and the banner should lead to an action."
+    },
+    {
+      "finding_id": "b1-s17-7",
+      "priority": "P1",
+      "element": "Banner area and carousel dots",
+      "bbox": [
+        40,
+        324,
+        700,
+        320
+      ],
+      "category": "hierarchy",
+      "problem": "The banner has a large empty top half and no call to action, and the pagination dots are tiny and low contrast.",
+      "fix": "Reduce banner height or add imagery and a CTA button, and enlarge the inactive dots.",
+      "why": "Banner space is expensive and should push users toward a conversion."
+    },
+    {
+      "finding_id": "b1-s17-8",
+      "priority": "hygiene",
+      "element": "Product weights (500 g, 800 g, 1 L, 200 g)",
+      "bbox": [
+        63,
+        1124,
+        75,
+        24
+      ],
+      "category": "contrast",
+      "problem": "The small grey secondary text is light and weak against white.",
+      "fix": "Darken the grey to meet 4.5:1 contrast and slightly increase the size.",
+      "why": "Quantity information is needed for comparing products."
+    },
+    {
+      "finding_id": "b1-s17-9",
+      "priority": "hygiene",
+      "element": "Bottom navigation labels (Search, Saved, Cart)",
+      "bbox": [
+        250,
+        1828,
+        480,
+        28
+      ],
+      "category": "contrast",
+      "problem": "The inactive tabs are pale grey and small, and the Cart tab duplicates the cart icon at the top right.",
+      "fix": "Darken inactive labels and remove the duplicate cart from either the header or the tab bar.",
+      "why": "Clear navigation needs legible labels and no redundant entry points."
+    },
+    {
+      "finding_id": "b1-s17-10",
+      "priority": "hygiene",
+      "element": "Header hamburger menu and 'Deliver to' selector",
+      "bbox": [
+        50,
+        100,
+        440,
+        75
+      ],
+      "category": "clarity",
+      "problem": "The hamburger is unlabelled and its role is unclear alongside the tab bar, and the tiny caret is the only sign that the address can be changed.",
+      "fix": "Label the menu or replace it with a profile icon, and enlarge the caret or add a chevron to the address.",
+      "why": "Users need to know the address is editable and what the menu holds."
+    }
+  ]
+}

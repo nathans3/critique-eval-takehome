@@ -1,0 +1,157 @@
+{
+  "screen": "s09",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s09-1",
+      "priority": "P1",
+      "element": "The \"Email a...\" field label",
+      "bbox": [
+        293,
+        306,
+        60,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Email a...\" even though there is plenty of space, so it reads as broken.",
+      "fix": "Show the full label \"Email address\" without truncation.",
+      "why": "A cut-off label looks like a bug and makes the field less clear."
+    },
+    {
+      "finding_id": "b2-s09-2",
+      "priority": "P1",
+      "element": "Time zone and Language row",
+      "bbox": [
+        293,
+        409,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone select sits about 26px lower than the Language select, so the labels and inputs in the row don't line up, apparently because the email helper text pushes the left column down.",
+      "fix": "Align both fields on a shared row baseline, for example by using grid rows and moving the helper text so it doesn't offset the row.",
+      "why": "Staggered fields look broken and make the form harder to scan."
+    },
+    {
+      "finding_id": "b2-s09-3",
+      "priority": "P1",
+      "element": "Dropdown arrows in the \"Time zone\" and \"Language\" selects",
+      "bbox": [
+        690,
+        473,
+        10,
+        10
+      ],
+      "category": "sizing",
+      "problem": "The chevrons are tiny, about 5px, and faint, so they hardly read as dropdown affordances.",
+      "fix": "Use a standard 12–16px chevron icon with stronger contrast, placed with consistent padding.",
+      "why": "Users may not realise these fields open a list of options."
+    },
+    {
+      "finding_id": "b2-s09-4",
+      "priority": "P1",
+      "element": "The \"Save changes\" and \"Cancel\" buttons",
+      "bbox": [
+        940,
+        556,
+        211,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The bottom action bar is far from the top fields and always looks active, with no sign of whether anything has changed.",
+      "fix": "Disable Save until there are edits, and keep the footer easy to reach.",
+      "why": "Users can't tell whether saving does anything or whether their changes are pending."
+    },
+    {
+      "finding_id": "b2-s09-5",
+      "priority": "P1",
+      "element": "The \"Delete account\" button",
+      "bbox": [
+        1021,
+        661,
+        130,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive button has a very faint pink border, and the card's heading is the same text as the button, so the danger zone has no visual weight or separation.",
+      "fix": "Label the card \"Danger zone\" with a stronger red border or tint, and confirm the action in a modal.",
+      "why": "Destructive actions need to be clearly marked, and the repeated text adds redundancy."
+    },
+    {
+      "finding_id": "b2-s09-6",
+      "priority": "hygiene",
+      "element": "The helper text \"We'll send a confirmation if you change it.\"",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The helper text is about 12px in light grey, noticeably smaller and lighter than the other text.",
+      "fix": "Raise it to 13px and darken it to meet 4.5:1 contrast.",
+      "why": "Small, faint text is hard to read and easy to miss."
+    },
+    {
+      "finding_id": "b2-s09-7",
+      "priority": "hygiene",
+      "element": "The \"Documents\", \"Shared with me\" and \"Settings\" sidebar icons",
+      "bbox": [
+        24,
+        80,
+        18,
+        96
+      ],
+      "category": "consistency",
+      "problem": "The icons are small, thin, light grey and have inconsistent visual weight, such as the sun-like icon for Settings.",
+      "fix": "Use a consistent icon set at 20px with a stroke weight that matches the labels, and a gear for Settings.",
+      "why": "Consistent, recognisable icons make navigation quicker to scan."
+    },
+    {
+      "finding_id": "b2-s09-8",
+      "priority": "hygiene",
+      "element": "The \"Notifications\", \"Billing\" and \"Integrations\" tabs",
+      "bbox": [
+        352,
+        84,
+        284,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The inactive tabs are mid-grey and low in contrast against the active \"Account\" tab and the page background.",
+      "fix": "Darken the inactive tab text and add a hover state.",
+      "why": "Better contrast makes the other sections easier to find."
+    },
+    {
+      "finding_id": "b2-s09-9",
+      "priority": "hygiene",
+      "element": "The \"Last saved 3 minutes ago\" text",
+      "bbox": [
+        293,
+        565,
+        166,
+        17
+      ],
+      "category": "hierarchy",
+      "problem": "The status text is grey and sits far from the fields it describes, so it is easily overlooked next to the buttons.",
+      "fix": "Make it a clearer status indicator, perhaps with a check icon, and keep it close to Save.",
+      "why": "Reassurance about saved state helps users trust the form."
+    },
+    {
+      "finding_id": "b2-s09-10",
+      "priority": "hygiene",
+      "element": "The content column and page layout",
+      "bbox": [
+        268,
+        30,
+        908,
+        700
+      ],
+      "category": "spacing",
+      "problem": "Content is capped at about 908px and left-aligned, leaving a large empty area on the right of the 1440px screen.",
+      "fix": "Center the column in the available space, or use the width for a secondary panel.",
+      "why": "A balanced layout looks more finished and intentional."
+    }
+  ]
+}

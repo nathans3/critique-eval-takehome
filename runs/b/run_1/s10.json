@@ -1,0 +1,142 @@
+{
+  "screen": "s10",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s10-1",
+      "priority": "P0",
+      "element": "\"A document is shared with you\" row and its two toggles",
+      "bbox": [
+        293,
+        442,
+        868,
+        48
+      ],
+      "category": "alignment",
+      "problem": "This row is indented about 10px and its toggles are shifted right of the Email and Push columns, with the divider extending past the card's content edge, so the toggles sit under the wrong column positions.",
+      "fix": "Align the label to x=293 and the toggles to the same columns as the other rows (centered under EMAIL and PUSH), with the divider ending at the same right edge.",
+      "why": "Misaligned toggles make it unclear which column each belongs to, risking a wrong channel being set."
+    },
+    {
+      "finding_id": "b1-s10-2",
+      "priority": "P1",
+      "element": "\"Reset to defaults\" button",
+      "bbox": [
+        850,
+        719,
+        143,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Reset to defaults is styled identically to the primary Save preferences button, so the two compete equally.",
+      "fix": "Make Reset a secondary (outline or text) button and keep Save as the only filled primary.",
+      "why": "Equal weight invites accidental resets and obscures the main action."
+    },
+    {
+      "finding_id": "b1-s10-3",
+      "priority": "P1",
+      "element": "EMAIL and PUSH column headers",
+      "bbox": [
+        1043,
+        160,
+        112,
+        16
+      ],
+      "category": "alignment",
+      "problem": "The headers are small and not centered over their toggle columns, and they sit far from the rows, scrolling out of context.",
+      "fix": "Center each header over its toggle column and enlarge the text slightly; repeat the headers per section or make them sticky.",
+      "why": "Users must map each toggle to a channel quickly and correctly."
+    },
+    {
+      "finding_id": "b1-s10-4",
+      "priority": "P1",
+      "element": "Toggle switches (off state)",
+      "bbox": [
+        1051,
+        360,
+        100,
+        22
+      ],
+      "category": "contrast",
+      "problem": "Off toggles are light gray on white with a faint knob, so the off state barely stands out and has no on/off text or state label.",
+      "fix": "Darken the off track and knob border to meet 3:1 contrast against the background.",
+      "why": "Users must tell on from off at a glance, and low contrast makes it ambiguous."
+    },
+    {
+      "finding_id": "b1-s10-5",
+      "priority": "P1",
+      "element": "Description text \"Choose what Quill tells you about...\"",
+      "bbox": [
+        293,
+        186,
+        594,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The light gray helper text on white has low contrast, and it mentions a bell menu that is not visible on this screen.",
+      "fix": "Darken the text to at least 4.5:1 contrast and clarify or link where the bell menu is.",
+      "why": "Instructions that are hard to read or reference unseen UI go unnoticed."
+    },
+    {
+      "finding_id": "b1-s10-6",
+      "priority": "P1",
+      "element": "Toggle rows spanning the card width",
+      "bbox": [
+        293,
+        264,
+        858,
+        26
+      ],
+      "category": "spacing",
+      "problem": "Labels are at the far left and toggles at the far right, separated by roughly 600px of empty space.",
+      "fix": "Narrow the card or add row hover highlighting and zebra guides so the eye can track across.",
+      "why": "Wide gaps make it easy to read the wrong row's toggle."
+    },
+    {
+      "finding_id": "b1-s10-7",
+      "priority": "hygiene",
+      "element": "Settings tabs (Account, Notifications, Billing, Integrations)",
+      "bbox": [
+        268,
+        84,
+        908,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Inactive tabs are medium gray with small text, and the tab underline spans only the active tab, giving weak differentiation.",
+      "fix": "Darken inactive tab text and increase the active tab's weight contrast.",
+      "why": "Navigation should be easy to read and scan."
+    },
+    {
+      "finding_id": "b1-s10-8",
+      "priority": "hygiene",
+      "element": "Sidebar icons (Documents, Shared with me, Settings)",
+      "bbox": [
+        24,
+        80,
+        18,
+        96
+      ],
+      "category": "consistency",
+      "problem": "The icons are small and thin-stroked, and the Settings icon looks like a sun or loading spinner rather than a gear.",
+      "fix": "Use a recognizable gear icon and a consistent, slightly larger icon size.",
+      "why": "Recognizable icons speed up navigation."
+    },
+    {
+      "finding_id": "b1-s10-9",
+      "priority": "hygiene",
+      "element": "\"Changes apply to all your devices.\" footer note",
+      "bbox": [
+        293,
+        727,
+        222,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The note is low-emphasis and ambiguous about whether changes apply on toggle or only after Save preferences.",
+      "fix": "Reword to say \"Changes apply to all your devices after you save\" and darken the text.",
+      "why": "Users need to know whether a toggle takes effect immediately."
+    }
+  ]
+}

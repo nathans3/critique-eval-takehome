@@ -1,0 +1,97 @@
+{
+  "screen": "s08",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s08-1",
+      "priority": "P1",
+      "element": "\"Home city\" label and its input field",
+      "bbox": [
+        40,
+        696,
+        700,
+        170
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Home city\" label and its input is about 70px, while the other labels sit about 20px above their fields, so the label looks detached from its field.",
+      "fix": "Reduce the label-to-input gap to match the other fields (about 16-20px).",
+      "why": "Consistent label proximity makes the label-field pairing clear and keeps the form rhythm even."
+    },
+    {
+      "finding_id": "a3-s08-2",
+      "priority": "P1",
+      "element": "\"Skip for now\" button",
+      "bbox": [
+        40,
+        1540,
+        700,
+        88
+      ],
+      "category": "hierarchy",
+      "problem": "The skip button is nearly as large and heavy as the primary \"Finish setup\" button, with bold text and a full-width outline, so it competes with the main action.",
+      "fix": "Make it a text-style tertiary button, with regular weight and no border or a lighter treatment.",
+      "why": "A clear primary action reduces hesitation and accidental skipping."
+    },
+    {
+      "finding_id": "a3-s08-3",
+      "priority": "P1",
+      "element": "\"Travel style\" chips (Slow travel, Packed itinerary, Budget, Luxury)",
+      "bbox": [
+        40,
+        948,
+        612,
+        144
+      ],
+      "category": "clarity",
+      "problem": "Selected chips differ from unselected ones only by a faint green tint and border, with no checkmark, and it is unclear whether multi-select is allowed; contradictory options like Slow travel and Packed itinerary look equally choosable.",
+      "fix": "Add a checkmark icon and a stronger selected fill, and add a hint such as \"Select all that apply\".",
+      "why": "Selection state and rules should be obvious without relying on subtle color."
+    },
+    {
+      "finding_id": "a3-s08-4",
+      "priority": "P1",
+      "element": "\"Set up your profile\" heading and subtitle",
+      "bbox": [
+        40,
+        226,
+        640,
+        80
+      ],
+      "category": "hierarchy",
+      "problem": "The page title is set in regular weight at nearly body size, so it barely stands out from the subtitle and the field labels, which are bolder.",
+      "fix": "Increase the title size and weight (e.g., 28px semibold) and keep the subtitle lighter.",
+      "why": "A clear title anchors the screen and establishes hierarchy over the form labels."
+    },
+    {
+      "finding_id": "a3-s08-5",
+      "priority": "P1",
+      "element": "\"Step 3 of 3\" header text",
+      "bbox": [
+        318,
+        128,
+        144,
+        34
+      ],
+      "category": "contrast",
+      "problem": "The step indicator is small gray text with no progress bar, so it is low in contrast and gives weak progress feedback.",
+      "fix": "Darken the text and add a segmented progress bar beneath it.",
+      "why": "Visible progress helps users understand how much of the flow is left."
+    },
+    {
+      "finding_id": "a3-s08-6",
+      "priority": "hygiene",
+      "element": "\"Add photo\" button and \"AM\" avatar",
+      "bbox": [
+        40,
+        356,
+        356,
+        128
+      ],
+      "category": "consistency",
+      "problem": "The outlined button has a different size and border radius from the form inputs and chips, and its bold text does not match the other controls.",
+      "fix": "Align the button's radius and weight with the other controls and make it clearly secondary.",
+      "why": "Consistent control styling makes the interface look cohesive."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "screen": "s20",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon button at top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon-only close button is a thin ~24px glyph with no label, so the hit area looks small and it's unclear whether it dismisses to home or cancels something.",
+      "fix": "Enlarge the tap target to at least 44x44px and make sure it behaves the same as 'Back to home', or remove it as a redundant control.",
+      "why": "Small unlabelled icons are easy to miss and mis-tap, and an ambiguous close on a post-purchase screen can raise fear of losing the order."
+    },
+    {
+      "finding_id": "b5-s20-2",
+      "priority": "P1",
+      "element": "\"Items\" row showing \"6\"",
+      "bbox": [
+        72,
+        766,
+        636,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The bare number '6' gives no unit or detail about what was ordered.",
+      "fix": "Label it '6 items' and make the row tappable to expand an itemised list, or add a 'View items' link.",
+      "why": "Users want to check that the order is right, and a bare number does not let them verify it."
+    },
+    {
+      "finding_id": "b5-s20-3",
+      "priority": "P1",
+      "element": "Order summary card (Order, Items, Delivery to, Total paid)",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "hierarchy",
+      "problem": "The labels are mid-grey on a pale grey card, and the value text is similar in size and weight to the labels, so the details are low in contrast and blend together.",
+      "fix": "Darken the labels, use a heavier weight for values, and add more contrast between the card and the page background.",
+      "why": "Delivery address and total are the details users check most, so they must be quickly scannable."
+    },
+    {
+      "finding_id": "b5-s20-4",
+      "priority": "P1",
+      "element": "\"You'll get a text when your driver is 10 minutes away.\" note",
+      "bbox": [
+        72,
+        984,
+        636,
+        34
+      ],
+      "category": "contrast",
+      "problem": "Small light-grey text carries important information about what happens next and is easily overlooked.",
+      "fix": "Darken the text and add a small bell/SMS icon, or move it up beside the delivery window.",
+      "why": "Missing this note could make users miss their delivery."
+    },
+    {
+      "finding_id": "b5-s20-5",
+      "priority": "hygiene",
+      "element": "Delivery window subtitle \"We'll deliver tomorrow between 8 and 10am.\"",
+      "bbox": [
+        68,
+        570,
+        644,
+        40
+      ],
+      "category": "hierarchy",
+      "problem": "The key delivery time is set in light grey regular text and is no stronger than the secondary copy.",
+      "fix": "Darken the colour and bold the time window ('tomorrow, 8–10am').",
+      "why": "The delivery time is the main thing users want to know after ordering."
+    },
+    {
+      "finding_id": "b5-s20-6",
+      "priority": "hygiene",
+      "element": "\"Back to home\" secondary button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "consistency",
+      "problem": "The outline button has a very faint border, so it barely reads as a button against the white background.",
+      "fix": "Use a darker border or a tinted fill.",
+      "why": "Controls should be clearly visible and tappable."
+    },
+    {
+      "finding_id": "b5-s20-7",
+      "priority": "hygiene",
+      "element": "Empty space between the note and the buttons",
+      "bbox": [
+        40,
+        1040,
+        700,
+        350
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the summary from the actions, while the content above is bunched into the top.",
+      "fix": "Distribute content more evenly or use the space for a receipt or an order-status preview.",
+      "why": "A balanced layout makes the screen feel intentional and links the actions to the information."
+    }
+  ]
+}

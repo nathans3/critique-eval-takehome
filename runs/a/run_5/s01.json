@@ -1,0 +1,97 @@
+{
+  "screen": "s01",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s01-1",
+      "priority": "P0",
+      "element": "Revenue bar chart (Jan–Nov bars)",
+      "bbox": [
+        287,
+        300,
+        610,
+        195
+      ],
+      "category": "contrast",
+      "problem": "Jan–Nov bars are a very pale blue almost indistinguishable from the white card, so the trend is barely visible.",
+      "fix": "Use a mid-tone blue for historical bars and keep the saturated blue only for the current month.",
+      "why": "The chart's job is to show revenue over time, and it can't if most bars are nearly invisible."
+    },
+    {
+      "finding_id": "a5-s01-2",
+      "priority": "P1",
+      "element": "\"Outstanding\" stat card",
+      "bbox": [
+        844,
+        115,
+        272,
+        119
+      ],
+      "category": "alignment",
+      "problem": "This card is offset 9px lower and is taller than its three neighbors, so its top and bottom edges don't line up.",
+      "fix": "Give all four stat cards the same top position and height in the grid.",
+      "why": "The misalignment looks like a bug and breaks the scanning rhythm of the KPI row."
+    },
+    {
+      "finding_id": "a5-s01-3",
+      "priority": "P1",
+      "element": "Chart has no value axis or labels",
+      "bbox": [
+        287,
+        300,
+        610,
+        195
+      ],
+      "category": "clarity",
+      "problem": "The bars have no y-axis, gridlines or value labels, so the amounts cannot be read.",
+      "fix": "Add light gridlines with axis values and a tooltip or label on the highlighted Dec bar.",
+      "why": "Users can't tell how much revenue each month represents."
+    },
+    {
+      "finding_id": "a5-s01-4",
+      "priority": "P1",
+      "element": "\"Recent transactions\" card title",
+      "bbox": [
+        956,
+        260,
+        130,
+        18
+      ],
+      "category": "consistency",
+      "problem": "The title is regular weight and indented differently from the bold \"Revenue\" card title beside it, and sits at a different baseline.",
+      "fix": "Match the Revenue heading style, weight, size and left padding, and align the baselines.",
+      "why": "Sibling cards should have consistent headings to keep hierarchy clear."
+    },
+    {
+      "finding_id": "a5-s01-5",
+      "priority": "P1",
+      "element": "Large empty area below the cards",
+      "bbox": [
+        232,
+        535,
+        1208,
+        365
+      ],
+      "category": "spacing",
+      "problem": "The content ends at about y=535, leaving more than a third of the screen blank.",
+      "fix": "Make the cards taller or add further content, such as an activity list or overdue invoices.",
+      "why": "The page looks unfinished and wastes prime space."
+    },
+    {
+      "finding_id": "a5-s01-6",
+      "priority": "hygiene",
+      "element": "Status pills (Paid, Pending, Overdue) and table columns",
+      "bbox": [
+        1314,
+        308,
+        70,
+        200
+      ],
+      "category": "consistency",
+      "problem": "The pills are small with tiny text, are left-aligned at varying widths, and the table has no column headers.",
+      "fix": "Add column headers, use a consistent pill min-width, and increase the pill text size slightly.",
+      "why": "It improves legibility and scannability of the table."
+    }
+  ]
+}

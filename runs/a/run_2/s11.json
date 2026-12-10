@@ -1,0 +1,97 @@
+{
+  "screen": "s11",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s11-1",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The pill-shaped, taller button clashes with the rectangular, shorter \"Change plan\" button in the neighbouring card.",
+      "fix": "Use the same button component, with matching radius and height, for both secondary actions.",
+      "why": "Inconsistent button shapes make the system look unpolished and blur which actions are related."
+    },
+    {
+      "finding_id": "a2-s11-2",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" link",
+      "bbox": [
+        418,
+        274,
+        162,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive action is plain gray text with no destructive styling, and it looks like a neutral tertiary link next to \"Change plan\".",
+      "fix": "Style it as a clearly destructive text link, for example in red, and put some distance between it and \"Change plan\".",
+      "why": "Users need to recognize a destructive action and not confuse it with a neutral one."
+    },
+    {
+      "finding_id": "a2-s11-3",
+      "priority": "P1",
+      "element": "\"Payment method\" card title",
+      "bbox": [
+        753,
+        155,
+        112,
+        18
+      ],
+      "category": "consistency",
+      "problem": "The title is small and regular weight, while \"Pro plan\" in the adjacent card is larger and semibold, so the two sibling cards have mismatched headings.",
+      "fix": "Give \"Payment method\" the same size and weight as \"Pro plan\".",
+      "why": "Sibling cards should share a heading style so the page reads consistently."
+    },
+    {
+      "finding_id": "a2-s11-4",
+      "priority": "P1",
+      "element": "Plan and payment cards",
+      "bbox": [
+        268,
+        132,
+        908,
+        197
+      ],
+      "category": "alignment",
+      "problem": "The payment card has a large empty area below the button, while the plan card is filled to the bottom. The two cards also differ in internal structure and padding.",
+      "fix": "Align the content rhythm between the two cards and anchor the button at the bottom of each, or reduce the card height to fit the content.",
+      "why": "Uneven fill makes the pair look unbalanced."
+    },
+    {
+      "finding_id": "a2-s11-5",
+      "priority": "hygiene",
+      "element": "Billing history table header row (DATE, DESCRIPTION, AMOUNT)",
+      "bbox": [
+        269,
+        400,
+        906,
+        38
+      ],
+      "category": "contrast",
+      "problem": "The tiny gray uppercase headers sit on a light gray band with weak contrast, and the Download column has no header.",
+      "fix": "Darken the header text slightly, and add a visually hidden or visible label for the action column.",
+      "why": "Weak headers are harder to scan, and an unlabeled column hurts accessibility."
+    },
+    {
+      "finding_id": "a2-s11-6",
+      "priority": "hygiene",
+      "element": "\"Download\" links in billing history",
+      "bbox": [
+        1092,
+        451,
+        71,
+        110
+      ],
+      "category": "clarity",
+      "problem": "The identical \"Download\" labels repeat in every row with no indication of what is downloaded, such as an invoice or PDF.",
+      "fix": "Rename them \"Download invoice\" or add a PDF icon, and give each an aria-label that includes the date.",
+      "why": "Specific labels make the action clear and make it accessible to screen reader users."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s03",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s03-1",
+      "priority": "P0",
+      "element": "The \"Send invoice\" primary button (top right)",
+      "bbox": [
+        1288,
+        56,
+        116,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is a pale blue on a saturated blue fill, so the primary action's text is very low contrast and looks disabled.",
+      "fix": "Use white label text on the blue fill, or give a truly disabled state a clearly different style with an explanation.",
+      "why": "The main action of the screen must be legible and clearly clickable."
+    },
+    {
+      "finding_id": "a4-s03-2",
+      "priority": "P1",
+      "element": "Line items table rows, especially \"Website design (8 pages)\" row",
+      "bbox": [
+        269,
+        319,
+        687,
+        74
+      ],
+      "category": "spacing",
+      "problem": "Row heights are inconsistent: the Website design row is about 74px tall while others are about 45px, with no content to justify it.",
+      "fix": "Apply one uniform row height and padding to every line item.",
+      "why": "Uneven rows look like a bug and break the table's scanning rhythm."
+    },
+    {
+      "finding_id": "a4-s03-3",
+      "priority": "P1",
+      "element": "Totals block (Subtotal, Tax, Total due) and empty space below it",
+      "bbox": [
+        269,
+        438,
+        687,
+        182
+      ],
+      "category": "alignment",
+      "problem": "Totals labels are indented at x=287 while table cells start at x=283, and the card has a large dead area beneath the totals.",
+      "fix": "Align totals with the table's column edges and padding, and trim the card's bottom space.",
+      "why": "Misaligned edges and empty space make the numbers feel disconnected from the table."
+    },
+    {
+      "finding_id": "a4-s03-4",
+      "priority": "P1",
+      "element": "\"Notes to client\" textarea with placeholder-looking text",
+      "bbox": [
+        992,
+        363,
+        393,
+        88
+      ],
+      "category": "clarity",
+      "problem": "The note text is grey like placeholder text, so it is unclear whether it is entered content or an empty field, and the heading has a large gap above the field.",
+      "fix": "Use full-strength text color for real content, and tighten the heading-to-field spacing.",
+      "why": "Users can't tell if the note will actually be sent."
+    },
+    {
+      "finding_id": "a4-s03-5",
+      "priority": "hygiene",
+      "element": "Card headings: \"Line items\", \"Bill to\", \"Notes to client\", \"Payment\"",
+      "bbox": [
+        992,
+        155,
+        100,
+        20
+      ],
+      "category": "consistency",
+      "problem": "Heading sizes differ: \"Line items\" is larger, and \"Notes to client\" is smaller than \"Bill to\" and \"Payment\".",
+      "fix": "Use one card-title style for all panels.",
+      "why": "Consistent headings give a predictable hierarchy."
+    },
+    {
+      "finding_id": "a4-s03-6",
+      "priority": "hygiene",
+      "element": "\"Draft\" status badge next to INV-2042",
+      "bbox": [
+        390,
+        62,
+        48,
+        19
+      ],
+      "category": "contrast",
+      "problem": "The badge is tiny, with grey text on a pale grey fill that barely stands out from the background.",
+      "fix": "Increase the size slightly and use a tinted status color with stronger text contrast.",
+      "why": "Invoice status is key information and should be noticed quickly."
+    }
+  ]
+}

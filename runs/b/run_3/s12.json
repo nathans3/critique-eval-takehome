@@ -1,0 +1,157 @@
+{
+  "screen": "s12",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s12-1",
+      "priority": "P1",
+      "element": "Publish button",
+      "bbox": [
+        1339,
+        10,
+        81,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label looks light lavender on a mid-purple fill, so contrast is low for the screen's primary action.",
+      "fix": "Use white label text on a darker purple fill, aiming for at least 4.5:1 contrast.",
+      "why": "The main call to action should be the easiest control to read, and low contrast makes it look disabled."
+    },
+    {
+      "finding_id": "b3-s12-2",
+      "priority": "P1",
+      "element": "Share icon button (box with upward arrow) in the top bar",
+      "bbox": [
+        1243,
+        11,
+        36,
+        35
+      ],
+      "category": "clarity",
+      "problem": "The icon-only button has no label, and the upload-style arrow could mean share, export or upload.",
+      "fix": "Add a visible 'Share' label or at least a tooltip, and show the collaborator state next to it.",
+      "why": "First-time users can't tell whether it publishes, exports or invites people."
+    },
+    {
+      "finding_id": "b3-s12-3",
+      "priority": "P1",
+      "element": "Avatar chips 'MR' and 'JR' next to 'Saved'",
+      "bbox": [
+        1171,
+        13,
+        60,
+        30
+      ],
+      "category": "clarity",
+      "problem": "The overlapping initials have no indication of who they are or what they mean (collaborators, viewers, owners).",
+      "fix": "Add tooltips with names and roles, and make the group clickable to open the people list.",
+      "why": "Unexplained avatars leave users guessing about who can see or edit the draft."
+    },
+    {
+      "finding_id": "b3-s12-4",
+      "priority": "P1",
+      "element": "Formatting toolbar icons (B, I, link, list, image, ellipsis)",
+      "bbox": [
+        272,
+        17,
+        216,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The small, light-grey icon-only controls have no labels and no visible active states, and the '•••' overflow hides further options.",
+      "fix": "Add tooltips with shortcuts, darken the icons, enlarge the hit areas to 32px or more, and show pressed states.",
+      "why": "Tiny, faint, unlabelled tools are hard to find, recognise and hit accurately."
+    },
+    {
+      "finding_id": "b3-s12-5",
+      "priority": "P1",
+      "element": "Top-right vertical three-dot menu",
+      "bbox": [
+        1297,
+        17,
+        24,
+        22
+      ],
+      "category": "clarity",
+      "problem": "A second overflow menu sits beside the toolbar's '•••' with a different orientation and no hint of its contents.",
+      "fix": "Merge the two overflow menus or label them distinctly (e.g. 'Document options') and add a tooltip.",
+      "why": "Two ambiguous overflow menus make it unclear where actions like delete or settings live."
+    },
+    {
+      "finding_id": "b3-s12-6",
+      "priority": "P1",
+      "element": "Sidebar item 'Interview notes — Maya'",
+      "bbox": [
+        12,
+        200,
+        225,
+        50
+      ],
+      "category": "alignment",
+      "problem": "The item is indented about 10px more than the other list entries without any visible reason such as nesting or a folder.",
+      "fix": "Align it with its siblings, or add a clear parent/child indicator if it is really nested.",
+      "why": "Unexplained indentation suggests a hierarchy that doesn't exist and looks like a bug."
+    },
+    {
+      "finding_id": "b3-s12-7",
+      "priority": "P1",
+      "element": "Sidebar icons (hamburger, search) and the Quill logo",
+      "bbox": [
+        20,
+        20,
+        210,
+        24
+      ],
+      "category": "hierarchy",
+      "problem": "A hamburger menu and a search icon sit beside the logo with no labels, and the logo is centred so it floats off the left alignment of the list below.",
+      "fix": "Add tooltips, explain the hamburger's purpose (collapse sidebar), and align the logo to the list's left edge.",
+      "why": "Ambiguous header controls and inconsistent alignment slow orientation."
+    },
+    {
+      "finding_id": "b3-s12-8",
+      "priority": "hygiene",
+      "element": "Metadata text: 'Newsletter · Draft', '412 words · 2 min read', 'Saved', sidebar dates",
+      "bbox": [
+        509,
+        106,
+        108,
+        16
+      ],
+      "category": "contrast",
+      "problem": "Small grey secondary text (~12–13px) has marginal contrast against the white or pale backgrounds.",
+      "fix": "Darken the grey to at least 4.5:1 and bump the size slightly.",
+      "why": "Status information such as 'Draft' matters before publishing and should be readable."
+    },
+    {
+      "finding_id": "b3-s12-9",
+      "priority": "hygiene",
+      "element": "'Draft' status label",
+      "bbox": [
+        509,
+        106,
+        108,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "Draft state is shown as plain grey text and is easy to miss, though it determines whether Publish applies.",
+      "fix": "Render it as a status badge with a colour or background tint.",
+      "why": "Clear status helps users confirm what they're about to publish."
+    },
+    {
+      "finding_id": "b3-s12-10",
+      "priority": "hygiene",
+      "element": "Empty area below the article and the 'RECENT' sidebar label",
+      "bbox": [
+        509,
+        500,
+        670,
+        400
+      ],
+      "category": "spacing",
+      "problem": "The document ends abruptly with a large blank canvas and no cue that you can click to keep writing, and the sidebar has no 'New document' action.",
+      "fix": "Add a subtle placeholder or click-to-continue area, and a '+ New' control in the sidebar.",
+      "why": "Users need a clear way to continue writing or start a new document."
+    }
+  ]
+}

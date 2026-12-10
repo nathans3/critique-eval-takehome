@@ -1,0 +1,97 @@
+{
+  "screen": "s04",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s04-1",
+      "priority": "P1",
+      "element": "\"Resend\" and \"Revoke\" actions in Pending invitations",
+      "bbox": [
+        786,
+        570,
+        164,
+        86
+      ],
+      "category": "hierarchy",
+      "problem": "Resend and Revoke are identical plain bold text with no link or button styling, and the destructive Revoke looks the same as Resend.",
+      "fix": "Style Resend as a secondary or link action and Revoke as a distinct destructive (red) action with more spacing between them.",
+      "why": "Users can't tell these are clickable or distinguish a safe action from a destructive one, which risks mis-clicks."
+    },
+    {
+      "finding_id": "a3-s04-2",
+      "priority": "P1",
+      "element": "\"Pending invitations\" card header",
+      "bbox": [
+        269,
+        498,
+        703,
+        50
+      ],
+      "category": "consistency",
+      "problem": "The header is regular-weight small text, while the sibling \"Members\" header is bold and larger and has a right-side meta.",
+      "fix": "Use the same heading style as \"Members\" (semibold, ~16px) and add a count such as \"2 pending\".",
+      "why": "Inconsistent section headings weaken the hierarchy and make the two cards feel unrelated."
+    },
+    {
+      "finding_id": "a3-s04-3",
+      "priority": "P1",
+      "element": "Role badges and three-dot menu in the member rows",
+      "bbox": [
+        816,
+        182,
+        140,
+        284
+      ],
+      "category": "alignment",
+      "problem": "Role pills are right-aligned at varying widths so their left edges are ragged, and the kebab icons are small and low-emphasis with no visible label.",
+      "fix": "Put the roles in a fixed-width column (or make the role a dropdown) and enlarge the kebab tap target with a hover state.",
+      "why": "Ragged roles are harder to scan, and small ambiguous controls make managing members harder."
+    },
+    {
+      "finding_id": "a3-s04-4",
+      "priority": "hygiene",
+      "element": "Role select \"Member\" dropdown arrow",
+      "bbox": [
+        1008,
+        295,
+        377,
+        40
+      ],
+      "category": "consistency",
+      "problem": "The dropdown caret is tiny and far from the text, looking different from the rest of the icon set.",
+      "fix": "Use a standard chevron icon at ~16px that matches the other icons.",
+      "why": "A tiny caret weakens the affordance that it is a select control."
+    },
+    {
+      "finding_id": "a3-s04-5",
+      "priority": "hygiene",
+      "element": "Invite a teammate card",
+      "bbox": [
+        989,
+        106,
+        415,
+        300
+      ],
+      "category": "consistency",
+      "problem": "The invite card has square corners and a different border treatment than the rounded Members and Pending cards.",
+      "fix": "Apply the same corner radius and border style as the left-hand cards.",
+      "why": "Inconsistent card styling makes the page look unpolished."
+    },
+    {
+      "finding_id": "a3-s04-6",
+      "priority": "hygiene",
+      "element": "Email addresses and secondary text in member rows",
+      "bbox": [
+        331,
+        196,
+        170,
+        276
+      ],
+      "category": "contrast",
+      "problem": "Small gray secondary text (~13px) on the light background has modest contrast.",
+      "fix": "Darken the gray to a stronger slate and bump the size slightly to 14px.",
+      "why": "Emails are key identifying info and should be easy to read."
+    }
+  ]
+}

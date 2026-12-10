@@ -1,0 +1,142 @@
+{
+  "screen": "s03",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s03-1",
+      "priority": "P0",
+      "element": "the \"Send invoice\" button",
+      "bbox": [
+        1288,
+        56,
+        116,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is pale blue on a saturated blue fill, so contrast is very low and the button looks disabled.",
+      "fix": "Use white label text on the blue fill (or a clearly disabled style only when the action is truly unavailable).",
+      "why": "This is the primary action of the screen and users may not see it or may think they can't click it."
+    },
+    {
+      "finding_id": "b4-s03-2",
+      "priority": "P1",
+      "element": "Line items table rows (\"Website design (8 pages)\" and \"Copywriting\")",
+      "bbox": [
+        269,
+        319,
+        687,
+        119
+      ],
+      "category": "spacing",
+      "problem": "Row heights are inconsistent: the Website design row is much taller than the others, with no visible reason.",
+      "fix": "Apply a uniform row height and padding to all line item rows.",
+      "why": "Uneven rows look like a rendering bug and break scanning down the table."
+    },
+    {
+      "finding_id": "b4-s03-3",
+      "priority": "P1",
+      "element": "\"Notes to client\" text box",
+      "bbox": [
+        992,
+        363,
+        393,
+        88
+      ],
+      "category": "clarity",
+      "problem": "The note text is grey placeholder-style text in a box with no label tie-in or focus affordance, so it is unclear whether it is an editable field or real content.",
+      "fix": "Use real input styling with dark text, and add a clear editable state like a border and focus ring.",
+      "why": "Users can't tell whether the note is set or just an empty hint."
+    },
+    {
+      "finding_id": "b4-s03-4",
+      "priority": "P1",
+      "element": "\"Notes to client\" heading and spacing",
+      "bbox": [
+        992,
+        319,
+        393,
+        44
+      ],
+      "category": "spacing",
+      "problem": "The heading is smaller than the other card titles and sits with a large gap above the field.",
+      "fix": "Match the title style of \"Bill to\" and \"Payment\" and tighten the gap to the field.",
+      "why": "Inconsistent card headings weaken hierarchy and consistency."
+    },
+    {
+      "finding_id": "b4-s03-5",
+      "priority": "P1",
+      "element": "Totals block (Subtotal, Tax, Total due)",
+      "bbox": [
+        269,
+        438,
+        687,
+        182
+      ],
+      "category": "alignment",
+      "problem": "Totals are inset 18px, with amounts ending at x=938 while table amounts end at x=942, and there is a large empty space beneath.",
+      "fix": "Right-align totals with the Amount column and trim the empty bottom padding.",
+      "why": "Misaligned figures make adding up the amounts harder and look unpolished."
+    },
+    {
+      "finding_id": "b4-s03-6",
+      "priority": "P1",
+      "element": "Sidebar nav icons (Overview, Clients, Team, Reports, Settings)",
+      "bbox": [
+        24,
+        80,
+        20,
+        212
+      ],
+      "category": "clarity",
+      "problem": "Clients and Team use near-identical people icons, so they are hard to tell apart.",
+      "fix": "Give Team and Clients distinct icons.",
+      "why": "Duplicate icons slow recognition."
+    },
+    {
+      "finding_id": "b4-s03-7",
+      "priority": "hygiene",
+      "element": "\"Draft\" status badge",
+      "bbox": [
+        390,
+        62,
+        48,
+        19
+      ],
+      "category": "contrast",
+      "problem": "The badge is tiny, with grey text on a faint grey fill that barely stands out from the page background.",
+      "fix": "Increase size and use a distinct color such as amber with sufficient contrast.",
+      "why": "Invoice status is key information and should be noticeable."
+    },
+    {
+      "finding_id": "b4-s03-8",
+      "priority": "hygiene",
+      "element": "Header buttons \"Preview PDF\" and \"Save draft\"",
+      "bbox": [
+        1051,
+        56,
+        225,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Two secondary buttons are styled identically, with nothing separating them from each other.",
+      "fix": "Make Save draft clearly a secondary button, or move Preview PDF to a quieter tertiary style.",
+      "why": "Clear action ranking reduces hesitation."
+    },
+    {
+      "finding_id": "b4-s03-9",
+      "priority": "hygiene",
+      "element": "Subtitle and grey label text (\"Blue Harbor Co. · Issued…\", Terms, Methods, breadcrumbs)",
+      "bbox": [
+        268,
+        92,
+        374,
+        16
+      ],
+      "category": "contrast",
+      "problem": "Mid-grey small text on a light background is low in contrast, and the dates are not emphasised.",
+      "fix": "Darken the secondary text and make the due date stand out.",
+      "why": "Readability and quick scanning of key dates improve."
+    }
+  ]
+}

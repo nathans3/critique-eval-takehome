@@ -1,0 +1,97 @@
+{
+  "screen": "s19",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s19-1",
+      "priority": "P0",
+      "element": "Selected delivery slot row \"Tomorr...\"",
+      "bbox": [
+        40,
+        822,
+        700,
+        94
+      ],
+      "category": "clarity",
+      "problem": "The selected slot label is truncated to \"Tomorr...\" even though there is plenty of room, so the user can't tell which slot (morning/afternoon, time) is chosen.",
+      "fix": "Show the full slot label such as \"Tomorrow morning (8–10am)\" and let it wrap if needed rather than truncating.",
+      "why": "Users must be able to confirm their delivery time before paying."
+    },
+    {
+      "finding_id": "a2-s19-2",
+      "priority": "P1",
+      "element": "Postcode input field",
+      "bbox": [
+        402,
+        526,
+        338,
+        80
+      ],
+      "category": "alignment",
+      "problem": "The Postcode field sits about 44px lower than the City field beside it, because of a larger gap under its label, so the row looks broken.",
+      "fix": "Use the same label-to-input spacing so both inputs share the same top edge at y≈483.",
+      "why": "Misaligned side-by-side fields look like a bug and disrupt scanning of the form."
+    },
+    {
+      "finding_id": "a2-s19-3",
+      "priority": "P1",
+      "element": "Delivery fee note \"Delivery fee is charged when your order is packed. Free over £25.\"",
+      "bbox": [
+        40,
+        1042,
+        690,
+        66
+      ],
+      "category": "contrast",
+      "problem": "The note is set in pale grey on white at small size, making important fee information hard to read.",
+      "fix": "Darken the text to a mid-dark grey (about 4.5:1 contrast or better) and keep the size at least 14px.",
+      "why": "Fee information affects the purchase decision and must be legible."
+    },
+    {
+      "finding_id": "a2-s19-4",
+      "priority": "P1",
+      "element": "Delivery slot prices (£2.99, £1.99, £1.99)",
+      "bbox": [
+        630,
+        742,
+        82,
+        236
+      ],
+      "category": "contrast",
+      "problem": "Prices are in light grey, lower contrast than the labels, and the selected row's price is not emphasised.",
+      "fix": "Use the primary text colour for prices, with a medium weight on the selected row.",
+      "why": "Cost is a key factor in choosing a slot and should be easy to read."
+    },
+    {
+      "finding_id": "a2-s19-5",
+      "priority": "hygiene",
+      "element": "Total row and \"Place order\" button",
+      "bbox": [
+        40,
+        1470,
+        700,
+        158
+      ],
+      "category": "hierarchy",
+      "problem": "The total is the same modest size as the section labels and there is no breakdown of items, delivery, and total, so the £15.44 is not clearly explained.",
+      "fix": "Add a subtotal and delivery line above the total and increase the total's size and weight.",
+      "why": "Users want to verify what they will be charged before committing."
+    },
+    {
+      "finding_id": "a2-s19-6",
+      "priority": "hygiene",
+      "element": "\"Change\" link in Payment card",
+      "bbox": [
+        606,
+        1240,
+        106,
+        32
+      ],
+      "category": "sizing",
+      "problem": "The Change link is a small text-only target with no padding, which makes it hard to tap.",
+      "fix": "Give it a minimum 44px tap area with padding, or make the whole row tappable.",
+      "why": "Small touch targets cause mis-taps on mobile."
+    }
+  ]
+}

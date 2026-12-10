@@ -1,0 +1,157 @@
+{
+  "screen": "s13",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s13-1",
+      "priority": "P0",
+      "element": "\"Unlimit…\" feature item in the Pro card",
+      "bbox": [
+        575,
+        507,
+        92,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The feature text is truncated to \"Unlimit…\" so users cannot tell what is unlimited.",
+      "fix": "Show the full feature text (e.g. \"Unlimited bandwidth\") and wrap or shorten the copy instead of truncating it.",
+      "why": "A truncated line on the recommended plan hides part of what the user is paying for and undermines trust."
+    },
+    {
+      "finding_id": "b4-s13-2",
+      "priority": "P1",
+      "element": "Pro card price \"$20 / month\"",
+      "bbox": [
+        575,
+        318,
+        66,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The Pro price is small body text while Hobby's \"$0\" and Enterprise's \"Custom\" are large, so the featured plan's price is the weakest of the three.",
+      "fix": "Render \"$20\" at the same large size and weight as \"$0\" and \"Custom\", with \"/ month\" in smaller muted text.",
+      "why": "Price is the main comparison point, and it should be equally prominent across plans, especially on the highlighted one."
+    },
+    {
+      "finding_id": "b4-s13-3",
+      "priority": "P1",
+      "element": "Plan cards (Hobby, Pro, Enterprise) layout",
+      "bbox": [
+        180,
+        244,
+        1080,
+        371
+      ],
+      "category": "alignment",
+      "problem": "The cards have different heights, and their titles, prices, descriptions, CTAs and feature lists start at different y positions (CTAs at 421, 400 and 421).",
+      "fix": "Use a shared row structure with equal-height cards and fixed slots for price, description and CTA, so all rows line up across cards.",
+      "why": "Misaligned rows make side-by-side comparison harder and look unpolished."
+    },
+    {
+      "finding_id": "b4-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "This button is pill-shaped and 44px tall, while \"Start free\" is a square-cornered 36px outline button and \"Upgrade to Pro\" is also 36px tall.",
+      "fix": "Use one button component with the same height and corner radius for all three plan CTAs.",
+      "why": "Inconsistent button shapes and sizes suggest different actions or hierarchy where none exists."
+    },
+    {
+      "finding_id": "b4-s13-5",
+      "priority": "P1",
+      "element": "Header \"Start deploying\" button vs. plan CTAs",
+      "bbox": [
+        1260,
+        18,
+        132,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The header's filled \"Start deploying\" button competes with the \"Upgrade to Pro\" button and has a different label from the free plan's \"Start free\".",
+      "fix": "Make the header CTA less prominent, or align the labelling with the plan CTAs.",
+      "why": "Several similar primary actions with different names make the next step unclear."
+    },
+    {
+      "finding_id": "b4-s13-6",
+      "priority": "P1",
+      "element": "Pro card description text",
+      "bbox": [
+        575,
+        344,
+        250,
+        38
+      ],
+      "category": "spacing",
+      "problem": "The description wraps to two lines and sits tight under the price, while the other cards have extra space above the CTA, so spacing differs between cards.",
+      "fix": "Reserve a consistent two-line description area on every card and use the same gaps between price, description and CTA.",
+      "why": "Uneven vertical rhythm makes the cards feel unbalanced and the Pro button crowds its list."
+    },
+    {
+      "finding_id": "b4-s13-7",
+      "priority": "hygiene",
+      "element": "Feature list check icons and text",
+      "bbox": [
+        207,
+        468,
+        300,
+        110
+      ],
+      "category": "sizing",
+      "problem": "The feature text is small (about 14px) with light grey-dark colour, and the lists sit close under the CTA buttons.",
+      "fix": "Increase feature text to 15–16px and add more space between the CTA and the list.",
+      "why": "Comparison content should be easy to scan."
+    },
+    {
+      "finding_id": "b4-s13-8",
+      "priority": "hygiene",
+      "element": "Footer note \"All plans include global edge network…\"",
+      "bbox": [
+        472,
+        646,
+        496,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The note is small, light grey text that is easy to miss, even though it holds information relevant to all plans.",
+      "fix": "Darken the text slightly and increase the size to about 14–15px.",
+      "why": "Low-emphasis text reduces the visibility of shared plan benefits."
+    },
+    {
+      "finding_id": "b4-s13-9",
+      "priority": "hygiene",
+      "element": "Header nav links (Product, Docs, Customers)",
+      "bbox": [
+        215,
+        27,
+        274,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Inactive nav links are light grey and small, giving weaker contrast against white.",
+      "fix": "Darken the inactive link colour to meet 4.5:1 contrast.",
+      "why": "Navigation must remain legible for all users."
+    },
+    {
+      "finding_id": "b4-s13-10",
+      "priority": "hygiene",
+      "element": "\"Most popular\" badge",
+      "bbox": [
+        770,
+        281,
+        95,
+        21
+      ],
+      "category": "contrast",
+      "problem": "The badge is pale grey on white with small text, so the highlight for the recommended plan is subtle.",
+      "fix": "Give the badge a stronger fill or accent colour with higher contrast.",
+      "why": "The recommended-plan cue should stand out."
+    }
+  ]
+}

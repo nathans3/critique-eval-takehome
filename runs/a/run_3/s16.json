@@ -1,0 +1,97 @@
+{
+  "screen": "s16",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s16-1",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        17
+      ],
+      "category": "clarity",
+      "problem": "The link is bold dark text identical in color and weight to the field labels, so it does not read as a link.",
+      "fix": "Style it as a link with a distinct color or underline, and use a regular weight so it differs from the \"Password\" label.",
+      "why": "Users who are locked out need to spot the recovery path quickly."
+    },
+    {
+      "finding_id": "a3-s16-2",
+      "priority": "P1",
+      "element": "Password field dots",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field shows pre-filled gray dots that look like placeholder text, so it is unclear whether it is empty or filled, and there is no show/hide toggle.",
+      "fix": "Use real placeholder text or leave the field empty, and add a show/hide password toggle.",
+      "why": "Ambiguous field state causes confusion and typing errors."
+    },
+    {
+      "finding_id": "a3-s16-3",
+      "priority": "P1",
+      "element": "\"Continue with GitHub\" button",
+      "bbox": [
+        553,
+        340,
+        334,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The button has no GitHub icon, and its outlined style looks similar to the input fields below.",
+      "fix": "Add the GitHub logo to the left of the label and give the button a slightly stronger fill or border so it is clearly a button.",
+      "why": "Brand icons make third-party sign-in recognizable at a glance and keep buttons distinct from inputs."
+    },
+    {
+      "finding_id": "a3-s16-4",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        404,
+        334,
+        15
+      ],
+      "category": "contrast",
+      "problem": "The \"or\" label is small and light gray, and the divider lines are very faint.",
+      "fix": "Darken the label and lines slightly.",
+      "why": "Low-contrast separators are hard to see and weaken the grouping of the two sign-in methods."
+    },
+    {
+      "finding_id": "a3-s16-5",
+      "priority": "hygiene",
+      "element": "Email and password input borders and placeholder",
+      "bbox": [
+        553,
+        464,
+        334,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The light gray input borders and gray placeholder text have low contrast against the white card.",
+      "fix": "Darken the borders to about 3:1 contrast and darken the placeholder text.",
+      "why": "Field boundaries and hints should be clearly visible for accessibility."
+    },
+    {
+      "finding_id": "a3-s16-6",
+      "priority": "hygiene",
+      "element": "\"Create an account\" footer link",
+      "bbox": [
+        590,
+        703,
+        260,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The sign-up link is small and sits outside the card, and its bold dark weight is the only thing that sets it apart.",
+      "fix": "Add an underline or accent color to the link.",
+      "why": "New users need a clear path to sign up."
+    }
+  ]
+}

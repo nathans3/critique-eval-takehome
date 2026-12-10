@@ -1,0 +1,157 @@
+{
+  "screen": "s19",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s19-1",
+      "priority": "P0",
+      "element": "Selected delivery slot option \"Tomorr...\"",
+      "bbox": [
+        40,
+        822,
+        700,
+        94
+      ],
+      "category": "clarity",
+      "problem": "The selected slot label is truncated to \"Tomorr...\" so the user cannot tell which time window they have chosen.",
+      "fix": "Show the full label (e.g. \"Tomorrow morning (8–10am)\") and let it wrap or shrink rather than truncate.",
+      "why": "Users must confirm the delivery time they are paying for before placing the order."
+    },
+    {
+      "finding_id": "b2-s19-2",
+      "priority": "P1",
+      "element": "Postcode input field",
+      "bbox": [
+        402,
+        526,
+        338,
+        80
+      ],
+      "category": "alignment",
+      "problem": "The Postcode input sits about 44px lower than the City input, so the two fields in the row are misaligned, with extra space under its label.",
+      "fix": "Align both inputs to the same top edge directly beneath their labels with equal label-to-field gaps.",
+      "why": "Misaligned paired fields look broken and make the form harder to scan."
+    },
+    {
+      "finding_id": "b2-s19-3",
+      "priority": "P1",
+      "element": "Delivery fee helper text",
+      "bbox": [
+        40,
+        1042,
+        690,
+        64
+      ],
+      "category": "contrast",
+      "problem": "The light grey small note about delivery fees has low contrast against white and is hard to read.",
+      "fix": "Darken the text to a mid-dark grey that meets 4.5:1 contrast.",
+      "why": "It contains pricing information that affects the total."
+    },
+    {
+      "finding_id": "b2-s19-4",
+      "priority": "P1",
+      "element": "Delivery slot prices (£2.99, £1.99)",
+      "bbox": [
+        630,
+        740,
+        82,
+        250
+      ],
+      "category": "contrast",
+      "problem": "Prices are set in a lighter grey than the labels, reducing legibility on a decision-critical value.",
+      "fix": "Use the primary text colour or a darker grey for prices.",
+      "why": "Cost is a key factor when choosing a slot."
+    },
+    {
+      "finding_id": "b2-s19-5",
+      "priority": "P1",
+      "element": "Total row and \"Place order\" button",
+      "bbox": [
+        40,
+        1470,
+        700,
+        158
+      ],
+      "category": "clarity",
+      "problem": "The total shows £15.44 with no breakdown of items, delivery fee, or the selected slot's fee, and it is tightly stacked above the button.",
+      "fix": "Add a summary of subtotal, delivery and total, or a tappable breakdown, and add more space above the button.",
+      "why": "Users want to verify what they are paying before committing."
+    },
+    {
+      "finding_id": "b2-s19-6",
+      "priority": "P1",
+      "element": "Back arrow icon in the header",
+      "bbox": [
+        52,
+        116,
+        32,
+        40
+      ],
+      "category": "sizing",
+      "problem": "The icon-only back chevron is small and has no label, giving a small tap target.",
+      "fix": "Enlarge the hit area to at least 44×44px and add an accessible label.",
+      "why": "Small unlabeled targets are easy to miss and slow navigation."
+    },
+    {
+      "finding_id": "b2-s19-7",
+      "priority": "hygiene",
+      "element": "\"Change\" link in Payment card",
+      "bbox": [
+        606,
+        1240,
+        106,
+        32
+      ],
+      "category": "clarity",
+      "problem": "\"Change\" is ambiguous as a bare word and has no button affordance.",
+      "fix": "Label it \"Change payment method\" or style it as a clearer secondary button.",
+      "why": "Clearer labels reduce hesitation."
+    },
+    {
+      "finding_id": "b2-s19-8",
+      "priority": "hygiene",
+      "element": "Card icon next to \"Visa •••• 4242\"",
+      "bbox": [
+        72,
+        1242,
+        34,
+        28
+      ],
+      "category": "consistency",
+      "problem": "A generic card icon is used instead of a Visa brand mark, and the dots are tiny.",
+      "fix": "Use the Visa logo and clearer masked-digit formatting.",
+      "why": "Brand recognition builds trust in the payment method."
+    },
+    {
+      "finding_id": "b2-s19-9",
+      "priority": "hygiene",
+      "element": "Empty space between Payment card and Total bar",
+      "bbox": [
+        0,
+        1310,
+        780,
+        128
+      ],
+      "category": "spacing",
+      "problem": "A large blank gap sits between the payment section and the footer bar, and section spacing is otherwise uneven.",
+      "fix": "Standardise vertical rhythm between sections and tighten the gap.",
+      "why": "Consistent spacing improves scanning."
+    },
+    {
+      "finding_id": "b2-s19-10",
+      "priority": "hygiene",
+      "element": "Status bar battery icon",
+      "bbox": [
+        700,
+        34,
+        38,
+        22
+      ],
+      "category": "consistency",
+      "problem": "The battery icon is an empty outline that looks like a depleted or placeholder indicator.",
+      "fix": "Use a standard filled battery glyph.",
+      "why": "The empty outline can be misread as low battery."
+    }
+  ]
+}

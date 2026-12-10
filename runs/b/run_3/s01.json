@@ -1,0 +1,157 @@
+{
+  "screen": "s01",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s01-1",
+      "priority": "P0",
+      "element": "Revenue bar chart (Jan–Nov bars)",
+      "bbox": [
+        287,
+        300,
+        615,
+        195
+      ],
+      "category": "contrast",
+      "problem": "Jan–Nov bars are an extremely pale blue that barely differs from the white card, so the trend is hard to see.",
+      "fix": "Use a mid-tone blue for past months and keep Dec as a stronger or highlighted accent.",
+      "why": "The chart's purpose is to show revenue over time, and it fails if most bars are nearly invisible."
+    },
+    {
+      "finding_id": "b3-s01-2",
+      "priority": "P1",
+      "element": "Revenue bar chart",
+      "bbox": [
+        287,
+        300,
+        615,
+        215
+      ],
+      "category": "clarity",
+      "problem": "The chart has no y-axis, gridlines, or value labels, and no tooltip hint, so the bar heights cannot be read as amounts.",
+      "fix": "Add light gridlines with a few axis values, and show the value on hover or on the highlighted bar.",
+      "why": "Users can't tell what any bar is worth or how much it changed."
+    },
+    {
+      "finding_id": "b3-s01-3",
+      "priority": "P1",
+      "element": "Stat cards row (Outstanding card)",
+      "bbox": [
+        844,
+        115,
+        272,
+        119
+      ],
+      "category": "alignment",
+      "problem": "The Outstanding card is taller and offset lower than its neighbours, so the top and bottom edges don't line up.",
+      "fix": "Give all four cards equal height and a shared top edge.",
+      "why": "Misaligned cards look like a bug and break the scanning rhythm."
+    },
+    {
+      "finding_id": "b3-s01-4",
+      "priority": "P1",
+      "element": "Recent transactions table",
+      "bbox": [
+        938,
+        300,
+        465,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The table has no column headers, so the invoice number, amount, and status columns are unlabelled.",
+      "fix": "Add a subtle header row with Client, Invoice, Amount, and Status.",
+      "why": "Users shouldn't have to infer what each column means."
+    },
+    {
+      "finding_id": "b3-s01-5",
+      "priority": "P1",
+      "element": "\"Recent transactions\" card title",
+      "bbox": [
+        956,
+        260,
+        130,
+        16
+      ],
+      "category": "consistency",
+      "problem": "The title is a lighter, smaller regular weight and sits at a different offset than the bold 'Revenue' title in the neighbouring card.",
+      "fix": "Match the Revenue heading's style, weight, and baseline.",
+      "why": "Peer cards should have a consistent heading hierarchy."
+    },
+    {
+      "finding_id": "b3-s01-6",
+      "priority": "P1",
+      "element": "Stat card secondary text (\"+12.4% vs last month\", \"+4.1% vs last month\")",
+      "bbox": [
+        287,
+        190,
+        125,
+        14
+      ],
+      "category": "clarity",
+      "problem": "The growth deltas are small grey text with no positive color or arrow, so they read as neutral captions.",
+      "fix": "Color the deltas green and add an up arrow, with a slightly larger size.",
+      "why": "The trend is key information and should be seen at a glance."
+    },
+    {
+      "finding_id": "b3-s01-7",
+      "priority": "P1",
+      "element": "\"View all\" link",
+      "bbox": [
+        1332,
+        260,
+        54,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The link is grey semibold text with no link styling, so it looks like a label rather than something clickable.",
+      "fix": "Style it in the brand blue, with an arrow or underline on hover.",
+      "why": "Users need to recognise it as a way to see the full list."
+    },
+    {
+      "finding_id": "b3-s01-8",
+      "priority": "hygiene",
+      "element": "Small text (month labels, card captions, status pills)",
+      "bbox": [
+        295,
+        500,
+        595,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The month labels, captions, and pill text are about 11–12px grey and hard to read.",
+      "fix": "Raise them to at least 12–13px and darken the grey.",
+      "why": "Small low-contrast text hurts legibility."
+    },
+    {
+      "finding_id": "b3-s01-9",
+      "priority": "hygiene",
+      "element": "Sidebar nav icons (Clients and Team)",
+      "bbox": [
+        24,
+        158,
+        20,
+        94
+      ],
+      "category": "consistency",
+      "problem": "Clients and Team use nearly identical people icons.",
+      "fix": "Use distinct icons, e.g. a single person or address book for Clients and a group for Team.",
+      "why": "Distinct icons make the items quicker to tell apart."
+    },
+    {
+      "finding_id": "b3-s01-10",
+      "priority": "hygiene",
+      "element": "Empty area below dashboard content",
+      "bbox": [
+        232,
+        540,
+        1208,
+        360
+      ],
+      "category": "spacing",
+      "problem": "The bottom 40% of the screen is empty, so the content feels top-heavy.",
+      "fix": "Make the chart and table cards taller or add further sections like an activity feed.",
+      "why": "Better use of the space gives the page a more balanced layout."
+    }
+  ]
+}

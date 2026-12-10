@@ -1,0 +1,97 @@
+{
+  "screen": "s14",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading \"Stackhouse builds, previews and deploys every commit to a global edge network — no config files, no servers to babysit.\"",
+      "bbox": [
+        180,
+        314,
+        480,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light gray text on white has very low contrast, making the key value proposition hard to read.",
+      "fix": "Darken the paragraph to a slate around #4B5563 or darker to reach at least 4.5:1 contrast.",
+      "why": "The subheading explains the product, and users who can't read it won't understand the offer."
+    },
+    {
+      "finding_id": "a5-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both CTAs use the same solid dark style, so the primary action doesn't stand out from the secondary one.",
+      "fix": "Make \"Read the docs\" a secondary style, such as an outline or ghost button, and keep \"Deploy now\" solid.",
+      "why": "Equal visual weight forces users to compare the two and weakens the main conversion path."
+    },
+    {
+      "finding_id": "a5-s14-3",
+      "priority": "P1",
+      "element": "Terminal line \"$ stackhouse deploy\"",
+      "bbox": [
+        790,
+        267,
+        150,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The command prompt line is dim gray-blue on near-black and is tiny, so it is barely legible.",
+      "fix": "Lighten the command text to a light gray and increase the terminal font size to 14–15px.",
+      "why": "The command is the first step of the demo, and the rest of the output doesn't make sense without it."
+    },
+    {
+      "finding_id": "a5-s14-4",
+      "priority": "P1",
+      "element": "Terminal preview card",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "alignment",
+      "problem": "The terminal card is vertically centered against the headline and CTAs with a large gap, and it looks small and detached from the left column.",
+      "fix": "Align the card's top with the headline and enlarge it, or reduce the gap so it fills the right column.",
+      "why": "A detached visual weakens the hero composition and wastes the space beside the text."
+    },
+    {
+      "finding_id": "a5-s14-5",
+      "priority": "hygiene",
+      "element": "Feature cards row (\"Deploy on push\", \"Edge everywhere\", \"Know what's slow\")",
+      "bbox": [
+        180,
+        547,
+        1080,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while the outer two are rounded, and its border looks different.",
+      "fix": "Apply the same border radius and border color to all three cards.",
+      "why": "Inconsistent card styling looks like a bug and undermines polish."
+    },
+    {
+      "finding_id": "a5-s14-6",
+      "priority": "hygiene",
+      "element": "Empty area below the feature cards",
+      "bbox": [
+        0,
+        711,
+        1440,
+        189
+      ],
+      "category": "spacing",
+      "problem": "A large empty band sits below the cards, with no social proof or next section to carry the page on.",
+      "fix": "Tighten the vertical spacing or add a logo strip or the next section so the fold feels intentional.",
+      "why": "Dead space makes the page feel unfinished and gives users no cue to keep scrolling."
+    }
+  ]
+}

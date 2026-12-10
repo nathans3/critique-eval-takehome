@@ -1,0 +1,157 @@
+{
+  "screen": "s19",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s19-1",
+      "priority": "P0",
+      "element": "Selected delivery slot option \"Tomorr...\"",
+      "bbox": [
+        40,
+        822,
+        700,
+        94
+      ],
+      "category": "clarity",
+      "problem": "The selected slot label is truncated to \"Tomorr...\", so the user cannot tell which time window they have chosen.",
+      "fix": "Show the full label (e.g. \"Tomorrow morning (8–10am)\") and let it wrap or shrink rather than truncate.",
+      "why": "The selected delivery time is critical information for placing the order with confidence."
+    },
+    {
+      "finding_id": "b1-s19-2",
+      "priority": "P1",
+      "element": "Postcode input field",
+      "bbox": [
+        402,
+        526,
+        338,
+        80
+      ],
+      "category": "alignment",
+      "problem": "The Postcode field sits about 44px lower than the City field beside it, leaving a large gap below its label and misaligning the row.",
+      "fix": "Align both inputs to the same top edge directly under their labels with equal label-to-field spacing.",
+      "why": "Misaligned fields look broken and make the label association unclear."
+    },
+    {
+      "finding_id": "b1-s19-3",
+      "priority": "P1",
+      "element": "Delivery fee helper note",
+      "bbox": [
+        40,
+        1042,
+        700,
+        64
+      ],
+      "category": "contrast",
+      "problem": "The light grey small text on white has low contrast and is hard to read, though it contains fee info.",
+      "fix": "Darken the text to a mid-dark grey that reaches at least 4.5:1 contrast.",
+      "why": "Pricing information that is hard to read can lead to surprise charges and mistrust."
+    },
+    {
+      "finding_id": "b1-s19-4",
+      "priority": "P1",
+      "element": "Delivery slot prices (£2.99, £1.99)",
+      "bbox": [
+        630,
+        740,
+        82,
+        250
+      ],
+      "category": "contrast",
+      "problem": "The prices are in a lighter grey than the labels, which weakens a key decision factor.",
+      "fix": "Use the primary text colour, or a darker grey, for the prices.",
+      "why": "Users compare prices when choosing a slot, so they must be easily legible."
+    },
+    {
+      "finding_id": "b1-s19-5",
+      "priority": "P1",
+      "element": "Total row and \"Place order\" button",
+      "bbox": [
+        40,
+        1470,
+        700,
+        158
+      ],
+      "category": "clarity",
+      "problem": "The total shows only £15.44 with no breakdown of items, delivery fee, or the selected slot's cost.",
+      "fix": "Add a collapsible summary or subtotal and delivery lines above the total.",
+      "why": "Users need to verify what they are paying before committing to the order."
+    },
+    {
+      "finding_id": "b1-s19-6",
+      "priority": "P1",
+      "element": "Back arrow icon at top left",
+      "bbox": [
+        52,
+        116,
+        32,
+        40
+      ],
+      "category": "sizing",
+      "problem": "The icon-only back chevron is small with a tap area that looks under 44px, and it has no label.",
+      "fix": "Enlarge the hit area to at least 44×44px and ensure an accessible label.",
+      "why": "Small targets cause missed taps, especially on a critical navigation control."
+    },
+    {
+      "finding_id": "b1-s19-7",
+      "priority": "P1",
+      "element": "\"Change\" link in Payment card",
+      "bbox": [
+        606,
+        1240,
+        106,
+        32
+      ],
+      "category": "sizing",
+      "problem": "The text link is small and not clearly a button, with no obvious tap area.",
+      "fix": "Give it a larger tap target (44px height) and keep it clearly styled as an action.",
+      "why": "Reduces mis-taps on the payment-change control."
+    },
+    {
+      "finding_id": "b1-s19-8",
+      "priority": "hygiene",
+      "element": "Section headings (\"Delivery address\", \"Delivery slot\", \"Payment\") vs field labels",
+      "bbox": [
+        40,
+        212,
+        244,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Section headings and field labels are similar in weight and only slightly different in size, so the structure is flat.",
+      "fix": "Make field labels lighter or smaller, or make section headings larger with more space above them.",
+      "why": "A clearer hierarchy helps users scan the form."
+    },
+    {
+      "finding_id": "b1-s19-9",
+      "priority": "hygiene",
+      "element": "Empty space above the sticky Total bar",
+      "bbox": [
+        0,
+        1310,
+        780,
+        128
+      ],
+      "category": "spacing",
+      "problem": "A large unexplained blank area separates the Payment card from the footer.",
+      "fix": "Tighten the gap or use the space for an order summary.",
+      "why": "Wasted space feels unfinished and pushes content down."
+    },
+    {
+      "finding_id": "b1-s19-10",
+      "priority": "hygiene",
+      "element": "Status bar battery icon",
+      "bbox": [
+        700,
+        34,
+        38,
+        22
+      ],
+      "category": "consistency",
+      "problem": "The battery icon is an empty outline with no fill or other status icons, which looks unfinished.",
+      "fix": "Use the standard system status bar with signal, wifi and a filled battery.",
+      "why": "Consistency with the platform makes the screen look credible."
+    }
+  ]
+}

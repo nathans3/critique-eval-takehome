@@ -1,0 +1,157 @@
+{
+  "screen": "s02",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s02-1",
+      "priority": "P1",
+      "element": "Due column dates (e.g. \"Dec 02, 2026\")",
+      "bbox": [
+        867,
+        274,
+        100,
+        346
+      ],
+      "category": "contrast",
+      "problem": "Due dates are rendered in a light grey that is much fainter than the Issued dates beside them, with low contrast against white.",
+      "fix": "Use the same text colour as the Issued column (or at least a darker grey meeting 4.5:1), and highlight only overdue dates.",
+      "why": "Due date is key information for invoices and should not be harder to read than the issue date."
+    },
+    {
+      "finding_id": "b5-s02-2",
+      "priority": "P1",
+      "element": "\"Partiall...\" tab",
+      "bbox": [
+        547,
+        115,
+        60,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The tab label is truncated with an ellipsis even though there is empty space to its right, so the filter name is unclear.",
+      "fix": "Show the full label \"Partially paid\" (matching the status badge) and fix the tab widths/spacing.",
+      "why": "Truncated navigation labels force users to guess and mismatch the status name used in the table."
+    },
+    {
+      "finding_id": "b5-s02-3",
+      "priority": "P1",
+      "element": "Tab row spacing (Partiall... to Draft)",
+      "bbox": [
+        547,
+        115,
+        135,
+        20
+      ],
+      "category": "spacing",
+      "problem": "The gap between \"Partiall...\" and \"Draft\" is larger than between the other tabs, making the spacing uneven.",
+      "fix": "Use a uniform gap between all tabs.",
+      "why": "Inconsistent spacing looks like a bug and weakens the grouping of tabs."
+    },
+    {
+      "finding_id": "b5-s02-4",
+      "priority": "P1",
+      "element": "Filter and Export CSV buttons",
+      "bbox": [
+        1161,
+        163,
+        243,
+        44
+      ],
+      "category": "consistency",
+      "problem": "Filter is a pill with a larger radius and height than Export CSV, which has a smaller radius, though both are secondary actions side by side.",
+      "fix": "Give both the same height, corner radius and border treatment.",
+      "why": "Mismatched sibling buttons look inconsistent and unpolished."
+    },
+    {
+      "finding_id": "b5-s02-5",
+      "priority": "P1",
+      "element": "Table rows",
+      "bbox": [
+        269,
+        260,
+        1134,
+        370
+      ],
+      "category": "clarity",
+      "problem": "Rows give no visible affordance for being clickable and have no row actions or menu, so users can't tell how to open, send or edit an invoice.",
+      "fix": "Add a hover state and a trailing overflow (⋯) actions menu with a label or tooltip.",
+      "why": "Users need an obvious path from the list to invoice details and actions."
+    },
+    {
+      "finding_id": "b5-s02-6",
+      "priority": "P1",
+      "element": "Status badges (Paid, Pending, Overdue, Partially paid, Draft)",
+      "bbox": [
+        1216,
+        272,
+        97,
+        346
+      ],
+      "category": "sizing",
+      "problem": "Badges use very small text with pale tinted backgrounds, and the Partially paid badge is a different width and the blue tone is similar to the Draft grey and the primary blue.",
+      "fix": "Increase badge text size slightly and strengthen contrast of the tint/text pairs.",
+      "why": "Status is the main scanning cue in the list and must be legible at a glance."
+    },
+    {
+      "finding_id": "b5-s02-7",
+      "priority": "P1",
+      "element": "Amount and Status columns",
+      "bbox": [
+        1100,
+        232,
+        260,
+        20
+      ],
+      "category": "alignment",
+      "problem": "The right-aligned Amount column sits tight against the left-aligned Status column with little gutter, so numbers nearly touch the badges.",
+      "fix": "Add more padding between Amount and Status.",
+      "why": "Insufficient separation makes the two columns blur together."
+    },
+    {
+      "finding_id": "b5-s02-8",
+      "priority": "hygiene",
+      "element": "Table header labels",
+      "bbox": [
+        283,
+        234,
+        1000,
+        14
+      ],
+      "category": "contrast",
+      "problem": "Header labels are small uppercase grey text with little weight.",
+      "fix": "Slightly increase size or darken the colour.",
+      "why": "Column names help orientation and should be easy to read."
+    },
+    {
+      "finding_id": "b5-s02-9",
+      "priority": "hygiene",
+      "element": "Search invoices or clients input",
+      "bbox": [
+        268,
+        165,
+        320,
+        40
+      ],
+      "category": "contrast",
+      "problem": "Placeholder text and magnifier icon are pale grey on white and the border is faint.",
+      "fix": "Darken the placeholder and border.",
+      "why": "Low contrast makes the primary search affordance less discoverable."
+    },
+    {
+      "finding_id": "b5-s02-10",
+      "priority": "hygiene",
+      "element": "Empty area below table",
+      "bbox": [
+        232,
+        632,
+        1208,
+        268
+      ],
+      "category": "other",
+      "problem": "The table has no pagination or count, even though the header says 132 invoices and only 8 are shown.",
+      "fix": "Add pagination or a \"Showing 1–8 of 132\" footer.",
+      "why": "Users can't tell there are more invoices or how to reach them."
+    }
+  ]
+}

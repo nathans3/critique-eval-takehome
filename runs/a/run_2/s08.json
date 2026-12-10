@@ -1,0 +1,97 @@
+{
+  "screen": "s08",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s08-1",
+      "priority": "P1",
+      "element": "\"Home city\" label and its input field",
+      "bbox": [
+        40,
+        698,
+        700,
+        168
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Home city\" label and its input is about 70px, much larger than the gap on \"Display name\", so the label looks detached from its field.",
+      "fix": "Reduce the label-to-input gap to match the Display name spacing (about 20px).",
+      "why": "Consistent label proximity makes clear which label belongs to which field and keeps the form rhythm even."
+    },
+    {
+      "finding_id": "a2-s08-2",
+      "priority": "P1",
+      "element": "\"Set up your profile\" heading",
+      "bbox": [
+        40,
+        226,
+        640,
+        84
+      ],
+      "category": "hierarchy",
+      "problem": "The screen title is set in the same regular weight and nearly the same size as the grey body text beneath it, so it does not read as a heading.",
+      "fix": "Make the title larger and bold (e.g. 28px semibold) and keep the subtitle smaller and lighter.",
+      "why": "A clear title anchors the screen and tells users what the task is at a glance."
+    },
+    {
+      "finding_id": "a2-s08-3",
+      "priority": "P1",
+      "element": "Travel style chips (\"Slow travel\", \"Packed itinerary\", \"Budget\", \"Luxury\")",
+      "bbox": [
+        40,
+        948,
+        612,
+        144
+      ],
+      "category": "clarity",
+      "problem": "Selected state is only a faint green tint and border, and \"Slow travel\" and \"Packed itinerary\" are conflicting options, yet multi-select is unspecified with no hint or check icon.",
+      "fix": "Add a checkmark and stronger fill or border to selected chips, and add a hint such as \"Choose all that apply\".",
+      "why": "Users need to see clearly what is selected and whether multiple choices are allowed."
+    },
+    {
+      "finding_id": "a2-s08-4",
+      "priority": "P1",
+      "element": "\"Skip for now\" button",
+      "bbox": [
+        40,
+        1540,
+        700,
+        88
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is a tall, full-width outlined button with bold text, nearly as heavy as the primary \"Finish setup\" button.",
+      "fix": "Turn it into a text-style button or a shorter ghost button with regular weight.",
+      "why": "A clear primary/secondary distinction reduces accidental skipping and guides users to the main action."
+    },
+    {
+      "finding_id": "a2-s08-5",
+      "priority": "hygiene",
+      "element": "Usual trip length dropdown arrow",
+      "bbox": [
+        696,
+        1204,
+        24,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The dropdown caret is tiny and looks like a stray glyph compared with the large field and text.",
+      "fix": "Replace it with a larger chevron icon (about 20px) in a darker grey.",
+      "why": "A visible affordance signals that the field is tappable and opens a list."
+    },
+    {
+      "finding_id": "a2-s08-6",
+      "priority": "hygiene",
+      "element": "\"Add photo\" button next to the AM avatar",
+      "bbox": [
+        196,
+        384,
+        200,
+        72
+      ],
+      "category": "consistency",
+      "problem": "The button's bold label and outline style differ from the regular-weight input and chip text elsewhere, and it sits loosely beside the avatar with no hint that the photo is optional.",
+      "fix": "Use a consistent secondary button style, add a camera icon, and mark the photo as optional.",
+      "why": "Consistent control styling and a clear optional cue make the form easier to scan."
+    }
+  ]
+}

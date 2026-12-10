@@ -1,0 +1,97 @@
+{
+  "screen": "s14",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading \"Stackhouse builds, previews and deploys every commit to a global edge network — no config files, no servers to babysit.\"",
+      "bbox": [
+        180,
+        314,
+        480,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light gray text on white has very low contrast, so the main value proposition is hard to read.",
+      "fix": "Darken the paragraph to a mid-dark slate (about #475569 or darker) so it reaches at least 4.5:1 contrast.",
+      "why": "The subheading explains the product, and low contrast makes visitors skip or struggle with it."
+    },
+    {
+      "finding_id": "a2-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons use the same solid dark fill and size, so the primary and secondary actions look equal.",
+      "fix": "Keep \"Deploy now\" solid and restyle \"Read the docs\" as an outline or ghost button.",
+      "why": "A clear primary action guides visitors to the main conversion."
+    },
+    {
+      "finding_id": "a2-s14-3",
+      "priority": "P1",
+      "element": "Terminal code window in the hero",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "sizing",
+      "problem": "The terminal text is very small, and the \"$ stackhouse deploy\" command line is dim gray on near-black, so it is barely readable.",
+      "fix": "Increase the mono font size to about 14–15px and lighten the command line to a clearly legible gray.",
+      "why": "The terminal is the product demo, and its content should be readable at a glance."
+    },
+    {
+      "finding_id": "a2-s14-4",
+      "priority": "P1",
+      "element": "Middle \"Edge everywhere\" feature card",
+      "bbox": [
+        547,
+        547,
+        346,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while the other two cards have rounded corners.",
+      "fix": "Apply the same border radius and border color to all three cards.",
+      "why": "Inconsistent corners look like a bug and weaken polish."
+    },
+    {
+      "finding_id": "a2-s14-5",
+      "priority": "hygiene",
+      "element": "Hero layout and empty space below the feature cards",
+      "bbox": [
+        0,
+        711,
+        1440,
+        189
+      ],
+      "category": "spacing",
+      "problem": "The terminal floats vertically offset from the headline block, and a large empty area sits below the cards.",
+      "fix": "Align the terminal with the headline and CTA block and tighten the vertical rhythm, or add content below the cards.",
+      "why": "Better balance makes the hero feel intentional and keeps key content higher on the page."
+    },
+    {
+      "finding_id": "a2-s14-6",
+      "priority": "hygiene",
+      "element": "\"Free for personal projects. No credit card.\" note",
+      "bbox": [
+        180,
+        482,
+        254,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The small gray note sits close under the buttons and is hard to read.",
+      "fix": "Increase it to 14px with a darker gray and add slightly more space above it.",
+      "why": "This reassurance supports conversion and should be easy to read."
+    }
+  ]
+}

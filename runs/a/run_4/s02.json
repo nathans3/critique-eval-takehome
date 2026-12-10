@@ -1,0 +1,97 @@
+{
+  "screen": "s02",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s02-1",
+      "priority": "P1",
+      "element": "The \"Partiall...\" tab in the status tab bar",
+      "bbox": [
+        546,
+        115,
+        60,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The tab label is truncated with an ellipsis even though there is plenty of horizontal room, and the gap after it is uneven compared with the other tabs.",
+      "fix": "Show the full label \"Partially paid\" (matching the status pill) and space the tabs evenly.",
+      "why": "A truncated filter label is ambiguous and looks broken."
+    },
+    {
+      "finding_id": "a4-s02-2",
+      "priority": "P1",
+      "element": "Due date column values (e.g. \"Dec 02, 2026\")",
+      "bbox": [
+        867,
+        274,
+        100,
+        345
+      ],
+      "category": "contrast",
+      "problem": "Due dates are in a very light gray on white, much fainter than the Issued dates, even though due date matters for overdue tracking.",
+      "fix": "Use the same body text color as the Issued column, and highlight overdue dates instead of fading all of them.",
+      "why": "Low-contrast text is hard to read and de-emphasizes the key date for collections."
+    },
+    {
+      "finding_id": "a4-s02-3",
+      "priority": "P1",
+      "element": "Filter and Export CSV buttons",
+      "bbox": [
+        1161,
+        163,
+        243,
+        44
+      ],
+      "category": "consistency",
+      "problem": "Filter is a tall pill (about 44px, fully rounded) while Export CSV is a shorter, slightly rounded rectangle, so the two adjacent secondary buttons differ in shape and height.",
+      "fix": "Give both the same height, corner radius and border treatment.",
+      "why": "Mismatched sibling controls look unpolished and suggest different roles."
+    },
+    {
+      "finding_id": "a4-s02-4",
+      "priority": "P1",
+      "element": "Status column pills (Paid, Pending, Overdue, Partially paid, Draft)",
+      "bbox": [
+        1216,
+        272,
+        97,
+        346
+      ],
+      "category": "contrast",
+      "problem": "The pills are small with tiny text and pale tinted fills, and the Draft pill is gray and low in contrast, so status is weak to scan.",
+      "fix": "Increase pill text size and contrast, and use stronger fills or a dot indicator for Overdue and Pending.",
+      "why": "Status is the key information in an invoice list and should be glanceable."
+    },
+    {
+      "finding_id": "a4-s02-5",
+      "priority": "hygiene",
+      "element": "Amount and Status column headers and cells",
+      "bbox": [
+        1117,
+        232,
+        230,
+        18
+      ],
+      "category": "spacing",
+      "problem": "The right-aligned Amount sits right against the left-aligned Status column, leaving only about 28px between them while other columns have large gaps.",
+      "fix": "Add more padding between Amount and Status or rebalance column widths.",
+      "why": "Tight spacing makes the numbers and pills read as one cluster, while the other columns are loosely spaced."
+    },
+    {
+      "finding_id": "a4-s02-6",
+      "priority": "hygiene",
+      "element": "Empty area below the invoices table",
+      "bbox": [
+        268,
+        631,
+        1136,
+        269
+      ],
+      "category": "other",
+      "problem": "The table ends with no pagination or footer showing that only 8 of 132 invoices are displayed.",
+      "fix": "Add a pagination footer with a range count (\"1–8 of 132\") and page controls.",
+      "why": "Users can't tell that more invoices exist or how to reach them."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "screen": "s15",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on api-gateway",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is washed out with pale pink text on a pale pink background, so it looks disabled and is the hardest badge to read.",
+      "fix": "Use a solid dark red text on the light red fill (or a solid red fill with white text) so it meets 4.5:1 contrast.",
+      "why": "Failure is the most important state on the list and it currently reads as the least visible."
+    },
+    {
+      "finding_id": "b4-s15-2",
+      "priority": "P1",
+      "element": "Truncated project name \"marketi...\"",
+      "bbox": [
+        331,
+        178,
+        66,
+        17
+      ],
+      "category": "clarity",
+      "problem": "The name is cut off with an ellipsis even though there is plenty of empty horizontal space in the row, and it conflicts with \"marketing-site-v2\" in activity.",
+      "fix": "Let the name use the available width and truncate only when it actually runs out of room, with a tooltip showing the full name.",
+      "why": "Users can't identify the project and can't match it to the activity feed."
+    },
+    {
+      "finding_id": "b4-s15-3",
+      "priority": "P1",
+      "element": "dashboard-app row (extra blank space)",
+      "bbox": [
+        269,
+        299,
+        687,
+        93
+      ],
+      "category": "spacing",
+      "problem": "This row is about 94px tall with an empty band beneath the text, while other rows are about 68px.",
+      "fix": "Remove the extra height or content gap so all rows share the same fixed height.",
+      "why": "Inconsistent row heights break the list rhythm and look like a rendering bug."
+    },
+    {
+      "finding_id": "b4-s15-4",
+      "priority": "P1",
+      "element": "Three-dot row action buttons",
+      "bbox": [
+        912,
+        187,
+        16,
+        18
+      ],
+      "category": "clarity",
+      "problem": "Icon-only kebab buttons have no label and a tiny hit area, and it's unclear what actions they hold.",
+      "fix": "Add an aria-label and tooltip such as \"Project actions\", and enlarge the hit target to at least 32px with a hover state.",
+      "why": "First-time users can't tell what the control does and small targets are hard to click."
+    },
+    {
+      "finding_id": "b4-s15-5",
+      "priority": "P1",
+      "element": "Usage progress bars",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The bars are black on a very faint track, have no indication of percentage, and Bandwidth (312 GB / 1 TB) shows a fill much larger than its ~30% usage.",
+      "fix": "Make the fill proportional to the value, use a more visible track, and add percentage text.",
+      "why": "Inaccurate or ambiguous bars misrepresent quota consumption."
+    },
+    {
+      "finding_id": "b4-s15-6",
+      "priority": "P1",
+      "element": "Recent activity list",
+      "bbox": [
+        992,
+        331,
+        260,
+        68
+      ],
+      "category": "hierarchy",
+      "problem": "Activity items are small, light gray text with no icons, timestamps or status color, and the failed build looks identical to successes.",
+      "fix": "Add timestamps, status icons (red for the failure), and link project names, with slightly larger text.",
+      "why": "Users scanning for what happened and when can't distinguish important events."
+    },
+    {
+      "finding_id": "b4-s15-7",
+      "priority": "hygiene",
+      "element": "Secondary gray text (\"main · 4m ago\", \"Sorted by last deploy\", subtitle)",
+      "bbox": [
+        331,
+        199,
+        90,
+        16
+      ],
+      "category": "contrast",
+      "problem": "Small 13px light gray metadata has borderline contrast against white.",
+      "fix": "Darken the gray to at least #596070 or increase size to 14px.",
+      "why": "Meta information such as branch and deploy time is key to scanning and should stay legible."
+    },
+    {
+      "finding_id": "b4-s15-8",
+      "priority": "hygiene",
+      "element": "\"Sorted by last deploy\" label",
+      "bbox": [
+        801,
+        125,
+        138,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sort is shown as static text and looks non-interactive, with no way to change it.",
+      "fix": "Turn it into a sort dropdown with a chevron, or style it clearly as a passive label.",
+      "why": "Users expect a sort indicator to be adjustable."
+    },
+    {
+      "finding_id": "b4-s15-9",
+      "priority": "hygiene",
+      "element": "Project avatar letter tiles",
+      "bbox": [
+        287,
+        180,
+        32,
+        32
+      ],
+      "category": "consistency",
+      "problem": "All tiles are identical gray squares with a single letter, so they add no distinguishing value and \"D\" repeats for docs and dashboard-app.",
+      "fix": "Use per-project colors or real icons to differentiate them.",
+      "why": "Distinct visuals speed up scanning of the list."
+    },
+    {
+      "finding_id": "b4-s15-10",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark",
+      "bbox": [
+        20,
+        20,
+        26,
+        26
+      ],
+      "category": "other",
+      "problem": "The logo is a plain black rounded square with no glyph.",
+      "fix": "Use the real brand mark so it reads as a logo rather than a placeholder.",
+      "why": "A blank square looks unfinished and weakens brand recognition."
+    }
+  ]
+}

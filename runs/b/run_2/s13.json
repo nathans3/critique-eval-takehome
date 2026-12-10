@@ -1,0 +1,157 @@
+{
+  "screen": "s13",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s13-1",
+      "priority": "P0",
+      "element": "\"Unlimit…\" feature list item in the Pro card",
+      "bbox": [
+        575,
+        506,
+        92,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The feature label is truncated with an ellipsis, so users cannot tell what the Pro plan includes.",
+      "fix": "Show the full feature text (e.g. 'Unlimited deployments') and let it wrap or shorten the copy so it fits.",
+      "why": "A truncated feature on a pricing card hides what the buyer is paying for and looks broken."
+    },
+    {
+      "finding_id": "b2-s13-2",
+      "priority": "P1",
+      "element": "Pro plan price \"$20 / month\"",
+      "bbox": [
+        575,
+        318,
+        70,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The Pro price is small body-sized text, while Hobby's $0 and Enterprise's Custom are large and bold, so the highlighted plan has the weakest price.",
+      "fix": "Use the same large bold price style for $20 as on the other cards, with '/ month' in muted small text.",
+      "why": "Price is the main comparison point and should be equally scannable across plans."
+    },
+    {
+      "finding_id": "b2-s13-3",
+      "priority": "P1",
+      "element": "Three pricing cards (Hobby, Pro, Enterprise)",
+      "bbox": [
+        180,
+        244,
+        1080,
+        371
+      ],
+      "category": "alignment",
+      "problem": "Card heights, content offsets and CTA buttons sit at different y-positions (Start free ~439, Upgrade ~418, Contact sales ~443), so feature lists start at different heights.",
+      "fix": "Use a shared grid with fixed-height header, price and description zones so buttons and feature lists align across all cards.",
+      "why": "Misaligned rows make side-by-side comparison harder and look unpolished."
+    },
+    {
+      "finding_id": "b2-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "This button is pill-shaped and taller (44px) than the other secondary button \"Start free\" (36px, small radius).",
+      "fix": "Give both outline buttons the same height and corner radius, matching the primary button.",
+      "why": "Inconsistent button styling suggests different meanings and weakens the system."
+    },
+    {
+      "finding_id": "b2-s13-5",
+      "priority": "P1",
+      "element": "Pro card outline and \"Most popular\" badge",
+      "bbox": [
+        547,
+        253,
+        346,
+        362
+      ],
+      "category": "consistency",
+      "problem": "The Pro card is offset 9px lower than its neighbours and has a thick border, making the grid top edge uneven; the badge is low-contrast pale grey.",
+      "fix": "Align card tops and indicate emphasis with border/shadow only, and give the badge a stronger fill or accent color.",
+      "why": "The featured plan should stand out deliberately, not look misplaced."
+    },
+    {
+      "finding_id": "b2-s13-6",
+      "priority": "P1",
+      "element": "Feature descriptions under plan names (e.g. \"For side projects and experiments.\")",
+      "bbox": [
+        207,
+        366,
+        230,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Light grey small text on white has fairly low contrast.",
+      "fix": "Darken the secondary text to at least a 4.5:1 contrast ratio.",
+      "why": "Plan descriptions help users choose and must be readable."
+    },
+    {
+      "finding_id": "b2-s13-7",
+      "priority": "hygiene",
+      "element": "Footer note \"All plans include global edge network, instant rollbacks and DDoS protection.\"",
+      "bbox": [
+        472,
+        646,
+        496,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Small light grey text, easy to miss, followed by a large empty area below.",
+      "fix": "Darken the text and add a bit more size or an icon row; reduce empty space or add FAQ content.",
+      "why": "It carries important shared value but is visually neglected."
+    },
+    {
+      "finding_id": "b2-s13-8",
+      "priority": "hygiene",
+      "element": "Top navigation links (Product, Docs, Customers)",
+      "bbox": [
+        215,
+        27,
+        274,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Inactive links are light grey and small, with only a weight change to show the active \"Pricing\" link.",
+      "fix": "Darken inactive links and add an underline or color to mark the current page.",
+      "why": "Clearer navigation state helps orientation."
+    },
+    {
+      "finding_id": "b2-s13-9",
+      "priority": "hygiene",
+      "element": "Hero subtitle \"Start free. Upgrade when your project takes off.\"",
+      "bbox": [
+        539,
+        185,
+        362,
+        20
+      ],
+      "category": "spacing",
+      "problem": "The subtitle sits very tight under the headline, while the gap to the cards is large.",
+      "fix": "Increase the headline-subtitle gap to about 12-16px.",
+      "why": "Consistent spacing improves rhythm and grouping."
+    },
+    {
+      "finding_id": "b2-s13-10",
+      "priority": "hygiene",
+      "element": "Checkmark icons in feature lists",
+      "bbox": [
+        207,
+        469,
+        16,
+        16
+      ],
+      "category": "consistency",
+      "problem": "List row spacing varies between cards (about 30px vs 30.5px) and the checkmarks are thin and dark, giving no emphasis.",
+      "fix": "Use consistent row height and a tinted accent color for checks.",
+      "why": "Small consistency details make the comparison feel more polished."
+    }
+  ]
+}

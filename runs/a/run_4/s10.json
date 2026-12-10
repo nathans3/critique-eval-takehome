@@ -1,0 +1,97 @@
+{
+  "screen": "s10",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s10-1",
+      "priority": "P0",
+      "element": "\"A document is shared with you\" row (label and toggles)",
+      "bbox": [
+        293,
+        442,
+        868,
+        48
+      ],
+      "category": "alignment",
+      "problem": "This row is indented about 10px and its toggles sit shifted right of the Email/Push columns, with the divider and Push toggle overshooting the card's content edge.",
+      "fix": "Remove the offset so the label aligns at x=293 and the toggles line up with the other rows' columns, ending at x=1151.",
+      "why": "Misaligned toggles break the column grid, so users can mistake which channel a toggle controls."
+    },
+    {
+      "finding_id": "a4-s10-2",
+      "priority": "P1",
+      "element": "\"Reset to defaults\" and \"Save preferences\" buttons",
+      "bbox": [
+        850,
+        719,
+        301,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons use the same solid purple fill, so the secondary destructive-ish reset action competes equally with the primary save.",
+      "fix": "Make Reset to defaults a secondary style (outline or text button) and keep Save preferences as the solid primary.",
+      "why": "Equal emphasis invites accidental resets and hides the primary action."
+    },
+    {
+      "finding_id": "a4-s10-3",
+      "priority": "P1",
+      "element": "\"Choose what Quill tells you about...\" description text",
+      "bbox": [
+        293,
+        186,
+        594,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The light gray helper text on white has low contrast and is hard to read at small size.",
+      "fix": "Darken the text to a mid-gray around #6B7280 or darker to reach at least 4.5:1.",
+      "why": "Text that is hard to read gets skipped, including the tip about pausing notifications."
+    },
+    {
+      "finding_id": "a4-s10-4",
+      "priority": "P1",
+      "element": "EMAIL / PUSH column headers",
+      "bbox": [
+        1043,
+        160,
+        110,
+        16
+      ],
+      "category": "alignment",
+      "problem": "The tiny headers are not centered over their toggle columns (EMAIL sits right of its toggle center, PUSH left), and they are far from the rows below.",
+      "fix": "Center each header over its toggle column and consider making the header sticky or repeating it per section.",
+      "why": "Users need to know which column is email and which is push when scanning down to toggles."
+    },
+    {
+      "finding_id": "a4-s10-5",
+      "priority": "hygiene",
+      "element": "Off-state toggles",
+      "bbox": [
+        1051,
+        361,
+        100,
+        20
+      ],
+      "category": "contrast",
+      "problem": "The light gray off-state track with a white knob has weak contrast against the white card.",
+      "fix": "Darken the off track or add a subtle border so the off state is clearly visible.",
+      "why": "Weak off-state contrast makes the on/off state harder to read at a glance."
+    },
+    {
+      "finding_id": "a4-s10-6",
+      "priority": "hygiene",
+      "element": "Section headings (\"Comments and mentions\", \"Sharing\", \"Product updates\")",
+      "bbox": [
+        293,
+        228,
+        190,
+        16
+      ],
+      "category": "spacing",
+      "problem": "The headings are close in size and weight to row labels and card title, and the gap above each heading is only moderately larger than the row spacing.",
+      "fix": "Increase space above section groups or reduce heading weight/add a muted style to establish a clear three-level hierarchy.",
+      "why": "Clearer grouping makes the long list faster to scan."
+    }
+  ]
+}

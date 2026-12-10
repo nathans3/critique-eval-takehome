@@ -1,0 +1,97 @@
+{
+  "screen": "s17",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s17-1",
+      "priority": "P1",
+      "element": "Add (+) buttons on the product cards, especially the \"Heirloom tomatoes\" card",
+      "bbox": [
+        312,
+        1168,
+        45,
+        43
+      ],
+      "category": "consistency",
+      "problem": "The add button on the Heirloom tomatoes card is a smaller circle (about 44px) than the rounded-square buttons (about 68px) on the other three cards, so the same action looks different and sits at a different baseline.",
+      "fix": "Use one add-button size and shape (at least 44px, ideally the larger one) on every card, and align the price rows across each row of cards.",
+      "why": "Inconsistent controls make the grid look broken and the smaller target is harder to tap."
+    },
+    {
+      "finding_id": "a5-s17-2",
+      "priority": "P1",
+      "element": "Product card image areas (pink, yellow, grey, green blocks)",
+      "bbox": [
+        42,
+        838,
+        696,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The images are flat colour placeholders with no product photography, so the items can't be recognised visually.",
+      "fix": "Replace the placeholders with real product photos on a consistent background.",
+      "why": "Shoppers judge groceries by how they look, and blank blocks weaken trust and the ability to choose."
+    },
+    {
+      "finding_id": "a5-s17-3",
+      "priority": "P1",
+      "element": "Promo banner text \"Code BASIL20 · ends Sunday\"",
+      "bbox": [
+        77,
+        534,
+        353,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Thin white small text on a bright orange gradient has low contrast, especially toward the lighter right side, and the banner has a large empty top half with no call to action.",
+      "fix": "Darken the gradient or add a scrim behind the text, increase the weight of the code line, and add a clear CTA button.",
+      "why": "The offer details and code must be readable for the promo to work."
+    },
+    {
+      "finding_id": "a5-s17-4",
+      "priority": "P1",
+      "element": "Category chips row (\"Pantry\" chip cut off at right edge)",
+      "bbox": [
+        40,
+        670,
+        700,
+        64
+      ],
+      "category": "clarity",
+      "problem": "The \"Pantry\" chip is clipped abruptly at the edge, and the unselected chips have faint borders, so it's unclear that the row scrolls.",
+      "fix": "Let the row bleed to the screen edge with a fade, and strengthen chip borders or add a subtle fill.",
+      "why": "Users may miss the additional categories if scrolling isn't signalled."
+    },
+    {
+      "finding_id": "a5-s17-5",
+      "priority": "hygiene",
+      "element": "Bottom nav labels (\"Search\", \"Saved\", \"Cart\")",
+      "bbox": [
+        250,
+        1770,
+        480,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The inactive tabs use light grey small text and icons that are low contrast against white.",
+      "fix": "Darken inactive labels and icons to at least 4.5:1 contrast.",
+      "why": "Navigation needs to stay legible in all states."
+    },
+    {
+      "finding_id": "a5-s17-6",
+      "priority": "hygiene",
+      "element": "Carousel pagination dots below the banner",
+      "bbox": [
+        333,
+        622,
+        117,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The inactive dots are tiny and pale grey, giving very little visibility.",
+      "fix": "Enlarge the dots slightly and darken the inactive colour.",
+      "why": "Pagination indicators should be noticeable to show that the banner has more slides."
+    }
+  ]
+}

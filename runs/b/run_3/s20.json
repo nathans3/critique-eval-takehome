@@ -1,0 +1,112 @@
+{
+  "screen": "s20",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon button, top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon-only close button is a small glyph about 24px wide with no visible tap area or label.",
+      "fix": "Give it a 44x44px minimum touch target and an accessible label such as 'Close'.",
+      "why": "Small unlabelled targets are easy to miss, and users may not be sure whether X dismisses to home or cancels the order."
+    },
+    {
+      "finding_id": "b3-s20-2",
+      "priority": "P1",
+      "element": "Order summary card (Items: 6 row)",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "clarity",
+      "problem": "The 'Items' row shows only a bare count of 6, so users cannot see what they ordered.",
+      "fix": "Add a 'View items' link or an expandable list of the purchased items next to the count.",
+      "why": "Users want to verify the contents of their order on the confirmation screen."
+    },
+    {
+      "finding_id": "b3-s20-3",
+      "priority": "P1",
+      "element": "Order number \"#BSL-58213\"",
+      "bbox": [
+        538,
+        710,
+        172,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The order number is shown as static text with no way to copy it, and there is no indication of whether a confirmation was sent.",
+      "fix": "Add a copy affordance and a line like 'Confirmation sent to your email'.",
+      "why": "Users often need the order reference for support and reassurance."
+    },
+    {
+      "finding_id": "b3-s20-4",
+      "priority": "hygiene",
+      "element": "Success check circle icon",
+      "bbox": [
+        302,
+        272,
+        176,
+        176
+      ],
+      "category": "consistency",
+      "problem": "The pale peach circle with a dark rust check sits low in contrast against the white background, and the orange-brown tone reads more as a warning than success.",
+      "fix": "Use a stronger success colour or a filled circle with a white check.",
+      "why": "A clear success signal builds confidence that the order went through."
+    },
+    {
+      "finding_id": "b3-s20-5",
+      "priority": "hygiene",
+      "element": "\"You'll get a text when your driver is 10 minutes away.\" note",
+      "bbox": [
+        72,
+        984,
+        636,
+        36
+      ],
+      "category": "contrast",
+      "problem": "This small grey text is low in contrast and visually weak, even though it carries useful information.",
+      "fix": "Darken the text colour and increase its size slightly, or add a bell icon.",
+      "why": "Important delivery expectations should be easy to read."
+    },
+    {
+      "finding_id": "b3-s20-6",
+      "priority": "hygiene",
+      "element": "Empty space between the note and the buttons",
+      "bbox": [
+        40,
+        1040,
+        700,
+        350
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the summary from the actions, leaving content top-heavy and the CTAs disconnected.",
+      "fix": "Distribute spacing more evenly or add useful content such as a delivery tracker preview.",
+      "why": "Balanced layout improves scanning and ties actions to the information they relate to."
+    },
+    {
+      "finding_id": "b3-s20-7",
+      "priority": "hygiene",
+      "element": "\"Delivery to\" row values",
+      "bbox": [
+        72,
+        822,
+        636,
+        38
+      ],
+      "category": "hierarchy",
+      "problem": "The label and value rows use similar weights, so only the order number and total stand out, and the delivery address and slot get little emphasis.",
+      "fix": "Make the address use a medium weight and add a delivery window row to the card.",
+      "why": "Key delivery details should be easy to scan."
+    }
+  ]
+}

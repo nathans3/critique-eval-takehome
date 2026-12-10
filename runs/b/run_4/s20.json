@@ -1,0 +1,127 @@
+{
+  "screen": "s20",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon button, top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon-only close button is a thin glyph about 24px wide with no visible hit area or label, and it is unclear whether it dismisses to home or elsewhere.",
+      "fix": "Enlarge the tap target to at least 44x44 and add an accessible label, or drop it in favour of the existing \"Back to home\" button.",
+      "why": "Small unlabelled icon targets are easy to miss and make users unsure what will happen."
+    },
+    {
+      "finding_id": "b4-s20-2",
+      "priority": "P1",
+      "element": "Order summary card (Order, Items, Delivery to, Total paid)",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "clarity",
+      "problem": "The summary shows \"Items 6\" with no item list, and gives no payment method or breakdown for the total, so users cannot confirm what they ordered.",
+      "fix": "Add a \"View items\" link or expandable list, and show the payment method beside the total.",
+      "why": "Users want to verify their order on a confirmation screen without leaving it."
+    },
+    {
+      "finding_id": "b4-s20-3",
+      "priority": "P1",
+      "element": "Order number \"#BSL-58213\"",
+      "bbox": [
+        538,
+        712,
+        170,
+        34
+      ],
+      "category": "clarity",
+      "problem": "The order number is a reference users may need for support, but it cannot be copied and has no affordance for doing so.",
+      "fix": "Add a copy icon or make it tap-to-copy.",
+      "why": "Reference numbers are often needed later, and retyping them invites errors."
+    },
+    {
+      "finding_id": "b4-s20-4",
+      "priority": "P1",
+      "element": "Text \"You'll get a text when your driver is 10 minutes away.\"",
+      "bbox": [
+        72,
+        984,
+        636,
+        34
+      ],
+      "category": "contrast",
+      "problem": "This important notification note is small, light grey text on white, and it does not say which phone number the text will go to.",
+      "fix": "Darken the text, increase its size slightly, and show the masked phone number.",
+      "why": "Low-emphasis text is easy to overlook and the missing number leaves users unsure.."
+    },
+    {
+      "finding_id": "b4-s20-5",
+      "priority": "hygiene",
+      "element": "Subtitle \"We'll deliver tomorrow between 8 and 10am.\"",
+      "bbox": [
+        68,
+        570,
+        644,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The delivery window gives no specific date and is plain grey, so it does not stand out as the key information.",
+      "fix": "Include the weekday and date, such as \"Thursday 12 June, 8–10am\", and darken or bold the time.",
+      "why": "\"Tomorrow\" becomes ambiguous if the user looks at the screen later."
+    },
+    {
+      "finding_id": "b4-s20-6",
+      "priority": "hygiene",
+      "element": "Large empty gap between the notification note and the buttons",
+      "bbox": [
+        40,
+        1040,
+        700,
+        360
+      ],
+      "category": "spacing",
+      "problem": "A large blank area separates the content from the actions, so the buttons feel disconnected from the summary.",
+      "fix": "Use the space for useful content such as a delivery progress preview, or tighten the layout.",
+      "why": "Unused space weakens the grouping and wastes room for helpful information."
+    },
+    {
+      "finding_id": "b4-s20-7",
+      "priority": "hygiene",
+      "element": "Success checkmark circle",
+      "bbox": [
+        302,
+        272,
+        176,
+        176
+      ],
+      "category": "consistency",
+      "problem": "The success icon uses a pale orange tint with a rust-red check, colours that read as warning or error rather than success.",
+      "fix": "Use a green success palette or a clearly brand-defined confirmation colour.",
+      "why": "Colour conventions help users register the success state instantly."
+    },
+    {
+      "finding_id": "b4-s20-8",
+      "priority": "hygiene",
+      "element": "\"Back to home\" secondary button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "consistency",
+      "problem": "The secondary button has a very faint grey border, so its edge is weak against the white background.",
+      "fix": "Darken the border to meet 3:1 contrast against the background.",
+      "why": "A visible boundary helps users recognise the control as tappable."
+    }
+  ]
+}

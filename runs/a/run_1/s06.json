@@ -1,0 +1,97 @@
+{
+  "screen": "s06",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s06-1",
+      "priority": "P0",
+      "element": "\"Food & ...\" card title",
+      "bbox": [
+        255,
+        307,
+        70,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The title is truncated to \"Food & ...\" even though the card has plenty of free space, so the user can't tell what the category is.",
+      "fix": "Show the full label (e.g. \"Food & drink\") by letting it wrap or widening the text area.",
+      "why": "People can't choose an interest when they can't read its name."
+    },
+    {
+      "finding_id": "a1-s06-2",
+      "priority": "P1",
+      "element": "Subtitle \"Pick at least 3 so we can tailor your recommendations.\"",
+      "bbox": [
+        240,
+        143,
+        352,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The instruction is very light grey on white and small, so it is hard to read.",
+      "fix": "Darken it to a mid-dark grey (about 4.5:1 contrast) and size it at 15–16px.",
+      "why": "It holds the only selection requirement and users may miss it."
+    },
+    {
+      "finding_id": "a1-s06-3",
+      "priority": "P1",
+      "element": "Second-row cards (Wildlife & safari, Road trips) grid alignment",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "The Wildlife & safari card is shifted right about 10px, leaving uneven gutters and nearly touching Road trips, which breaks the grid lines from row one.",
+      "fix": "Snap all cards to the same 4-column grid with equal 16px gaps.",
+      "why": "Irregular spacing looks broken and undermines trust in the polish of the product."
+    },
+    {
+      "finding_id": "a1-s06-4",
+      "priority": "P1",
+      "element": "Unselected radio circles in the cards",
+      "bbox": [
+        675,
+        316,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The empty selection circles have a very faint light-grey outline that nearly disappears against the white card.",
+      "fix": "Use a darker border (e.g. 1.5px mid-grey) on the unselected circles.",
+      "why": "Users need to see that cards are selectable and what state they are in."
+    },
+    {
+      "finding_id": "a1-s06-5",
+      "priority": "P1",
+      "element": "\"Back\" button and \"3 selected\" count",
+      "bbox": [
+        240,
+        586,
+        1000,
+        34
+      ],
+      "category": "hierarchy",
+      "problem": "Back is plain text with no button affordance, and the \"3 selected\" count is small grey text that is easy to miss beside Continue.",
+      "fix": "Style Back as a clear secondary or ghost button and make the count slightly stronger, aligned on the Continue baseline.",
+      "why": "Navigation actions and progress feedback should be recognisable and consistently aligned."
+    },
+    {
+      "finding_id": "a1-s06-6",
+      "priority": "hygiene",
+      "element": "Card color thumbnails",
+      "bbox": [
+        240,
+        189,
+        960,
+        355
+      ],
+      "category": "clarity",
+      "problem": "The cards show flat color blocks with no imagery or icons, so they convey nothing about the category.",
+      "fix": "Replace the blocks with representative photos or illustrations.",
+      "why": "Visuals help people recognise interests quickly and make choosing more engaging."
+    }
+  ]
+}

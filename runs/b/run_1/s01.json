@@ -1,0 +1,157 @@
+{
+  "screen": "s01",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s01-1",
+      "priority": "P0",
+      "element": "Revenue bar chart (Jan–Nov bars)",
+      "bbox": [
+        287,
+        300,
+        616,
+        195
+      ],
+      "category": "contrast",
+      "problem": "The Jan–Nov bars are an extremely pale blue that barely separates from the white card, so the trend is hard to see.",
+      "fix": "Use a mid-tone blue for historical bars (e.g. 40–50% saturation) and keep full blue only for the highlighted month.",
+      "why": "The chart's job is to show revenue over time, and users can't read the trend if most bars nearly disappear."
+    },
+    {
+      "finding_id": "b1-s01-2",
+      "priority": "P1",
+      "element": "Revenue chart bars and axis",
+      "bbox": [
+        287,
+        300,
+        616,
+        220
+      ],
+      "category": "clarity",
+      "problem": "There is no y-axis, gridlines, or value labels, so users cannot tell what any bar is worth.",
+      "fix": "Add a y-axis with currency ticks and light gridlines, plus a hover tooltip showing the exact value.",
+      "why": "Without scale, the chart cannot support quantitative reading or comparison."
+    },
+    {
+      "finding_id": "b1-s01-3",
+      "priority": "P1",
+      "element": "Stat cards row (\"Outstanding\" card)",
+      "bbox": [
+        844,
+        115,
+        272,
+        119
+      ],
+      "category": "alignment",
+      "problem": "The Outstanding card is taller and offset lower than its three neighbours, so the card tops and bottoms do not line up.",
+      "fix": "Give all four cards the same top edge and equal height.",
+      "why": "The misalignment looks like a bug and breaks the scanning rhythm of the KPI row."
+    },
+    {
+      "finding_id": "b1-s01-4",
+      "priority": "P1",
+      "element": "\"Recent transactions\" card title",
+      "bbox": [
+        956,
+        260,
+        130,
+        16
+      ],
+      "category": "consistency",
+      "problem": "The title is regular weight and smaller than the bold \"Revenue\" title in the neighbouring card.",
+      "fix": "Style it with the same font size and weight as \"Revenue\".",
+      "why": "Inconsistent card headers weaken hierarchy and make the panels feel unrelated."
+    },
+    {
+      "finding_id": "b1-s01-5",
+      "priority": "P1",
+      "element": "Recent transactions table",
+      "bbox": [
+        938,
+        295,
+        465,
+        225
+      ],
+      "category": "clarity",
+      "problem": "The table has no column headers, so the invoice number, amount and status columns are unlabeled and rows aren't clearly clickable.",
+      "fix": "Add a muted header row (Client, Invoice, Amount, Status) and a hover state for rows.",
+      "why": "Users shouldn't have to infer what each column means."
+    },
+    {
+      "finding_id": "b1-s01-6",
+      "priority": "P1",
+      "element": "Stat card secondary text (\"+12.4% vs last month\", \"+4.1% vs last month\")",
+      "bbox": [
+        287,
+        190,
+        121,
+        14
+      ],
+      "category": "clarity",
+      "problem": "The positive deltas are small, grey and uncolored, so the trend direction isn't conveyed at a glance.",
+      "fix": "Color positive/negative deltas green/red with an arrow icon and slightly larger text.",
+      "why": "Trend is the key information of the KPI card and it is currently visually buried."
+    },
+    {
+      "finding_id": "b1-s01-7",
+      "priority": "P1",
+      "element": "Empty lower half of the page",
+      "bbox": [
+        232,
+        545,
+        1208,
+        355
+      ],
+      "category": "hierarchy",
+      "problem": "All content ends around y=535, leaving the bottom ~40% of the screen blank.",
+      "fix": "Use the space for more content like overdue invoices or activity, or increase the panel heights.",
+      "why": "The unbalanced layout wastes space and makes the dashboard feel unfinished."
+    },
+    {
+      "finding_id": "b1-s01-8",
+      "priority": "hygiene",
+      "element": "\"Last 12 months\" label",
+      "bbox": [
+        804,
+        263,
+        99,
+        16
+      ],
+      "category": "clarity",
+      "problem": "It looks like static grey text but may be a period selector, with no dropdown affordance.",
+      "fix": "Add a chevron and button styling if interactive, or otherwise keep it clearly as a caption.",
+      "why": "Ambiguous interactivity makes users hesitate."
+    },
+    {
+      "finding_id": "b1-s01-9",
+      "priority": "hygiene",
+      "element": "\"Export\" and \"New invoice\" buttons",
+      "bbox": [
+        1163,
+        28,
+        241,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons use the same solid blue fill, so the primary action isn't distinguished from the secondary one.",
+      "fix": "Make Export a secondary outlined or ghost button and keep New invoice solid.",
+      "why": "A clear primary action speeds decisions."
+    },
+    {
+      "finding_id": "b1-s01-10",
+      "priority": "hygiene",
+      "element": "Sidebar nav text and icons (Invoices, Clients, Reports, Team, Settings)",
+      "bbox": [
+        14,
+        115,
+        203,
+        180
+      ],
+      "category": "contrast",
+      "problem": "Inactive items are thin grey with small icons, and the Clients and Team icons look nearly identical.",
+      "fix": "Darken the inactive text slightly and use a distinct icon for Team or Clients.",
+      "why": "Distinct, legible nav items help with quick recognition."
+    }
+  ]
+}

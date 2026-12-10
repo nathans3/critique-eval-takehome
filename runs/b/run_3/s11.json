@@ -1,0 +1,142 @@
+{
+  "screen": "s11",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s11-1",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "It is a pill-shaped, taller button with a different radius and height from the \"Change plan\" button (rounded rectangle, 36px) in the neighbouring card.",
+      "fix": "Use the same button component, with the same radius and height, for both secondary actions.",
+      "why": "Mismatched buttons side by side look unpolished and imply that the actions differ in kind."
+    },
+    {
+      "finding_id": "b3-s11-2",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" link",
+      "bbox": [
+        420,
+        276,
+        160,
+        24
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive action is styled as plain gray text with no affordance, and it looks like a label rather than a clickable control.",
+      "fix": "Style it as a clear text link or ghost button, such as red or underlined text, with a visible hover state, and keep it visually separate from \"Change plan\".",
+      "why": "Users need to recognise it as clickable and tell it apart from the safe actions."
+    },
+    {
+      "finding_id": "b3-s11-3",
+      "priority": "P1",
+      "element": "\"Payment method\" card title",
+      "bbox": [
+        753,
+        156,
+        111,
+        16
+      ],
+      "category": "consistency",
+      "problem": "The title is small, regular weight, while the \"Pro plan\" title in the neighbouring card is bold and larger.",
+      "fix": "Give both card titles the same size and weight.",
+      "why": "Sibling cards should share a heading style so the page reads consistently."
+    },
+    {
+      "finding_id": "b3-s11-4",
+      "priority": "P1",
+      "element": "Billing history \"Download\" links",
+      "bbox": [
+        1092,
+        452,
+        70,
+        108
+      ],
+      "category": "clarity",
+      "problem": "Each row has an identical bare \"Download\" label that doesn't say what is downloaded, and there is no icon.",
+      "fix": "Add a download icon and an accessible label such as \"Download invoice\" with the date.",
+      "why": "It's unclear whether the download is an invoice or a receipt, and in which format."
+    },
+    {
+      "finding_id": "b3-s11-5",
+      "priority": "P1",
+      "element": "Billing history table columns",
+      "bbox": [
+        269,
+        400,
+        906,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The last column has no header and the table has no status column, so users can't tell whether the charges were paid.",
+      "fix": "Add a Status column (Paid) and a header or label for the actions column.",
+      "why": "Users scanning billing history need confirmation that payments succeeded."
+    },
+    {
+      "finding_id": "b3-s11-6",
+      "priority": "hygiene",
+      "element": "Card layout beneath the cards",
+      "bbox": [
+        268,
+        132,
+        908,
+        443
+      ],
+      "category": "alignment",
+      "problem": "The content is left-aligned at a max width of about 908px, leaving a large empty area on the right and bottom of the 1440px canvas.",
+      "fix": "Center the content column or let it use more of the width.",
+      "why": "The unbalanced layout looks unfinished and wastes space."
+    },
+    {
+      "finding_id": "b3-s11-7",
+      "priority": "hygiene",
+      "element": "\"Active\" badge",
+      "bbox": [
+        636,
+        156,
+        55,
+        21
+      ],
+      "category": "contrast",
+      "problem": "The badge text is tiny, green on pale green, so contrast is low.",
+      "fix": "Use darker green text and a slightly larger font size, such as 12–13px.",
+      "why": "Small status text needs enough contrast to stay legible."
+    },
+    {
+      "finding_id": "b3-s11-8",
+      "priority": "hygiene",
+      "element": "Card icon in Payment method",
+      "bbox": [
+        753,
+        189,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The card brand is only given as text and a generic icon, which carries little information.",
+      "fix": "Show the Visa logo mark in place of the generic card icon.",
+      "why": "A recognisable brand mark makes it faster to identify which card is on file."
+    },
+    {
+      "finding_id": "b3-s11-9",
+      "priority": "hygiene",
+      "element": "Sidebar nav items and tabs",
+      "bbox": [
+        14,
+        78,
+        203,
+        107
+      ],
+      "category": "consistency",
+      "problem": "Inactive nav and tab text is mid-gray at small sizes, with only slight contrast against the off-white background.",
+      "fix": "Darken the inactive text color.",
+      "why": "Navigation must stay easy to read."
+    }
+  ]
+}

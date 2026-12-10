@@ -1,0 +1,97 @@
+{
+  "screen": "s14",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading \"Stackhouse builds, previews and deploys every commit to a global edge network — no config files, no servers to babysit.\"",
+      "bbox": [
+        180,
+        314,
+        480,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light grey text on white has very low contrast, so the main value proposition is hard to read.",
+      "fix": "Darken the paragraph to a slate around #475569 or darker, ideally 7:1 or better against white.",
+      "why": "This copy explains the product, and low contrast makes it hard to read for many users."
+    },
+    {
+      "finding_id": "a1-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both CTAs use the same solid dark style, so the primary action doesn't stand out from the secondary one.",
+      "fix": "Make \"Read the docs\" a secondary style, such as an outline or ghost button, and keep \"Deploy now\" solid.",
+      "why": "A clear primary action guides users and improves conversion."
+    },
+    {
+      "finding_id": "a1-s14-3",
+      "priority": "P1",
+      "element": "Terminal line \"$ stackhouse deploy\"",
+      "bbox": [
+        790,
+        268,
+        150,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The command line is dim grey on near-black and barely legible, though it is the first line of the demo.",
+      "fix": "Lighten the command text to a mid-light grey, such as #94a3b8 or lighter, and consider bumping the 13px mono size.",
+      "why": "The command is what gives the output context, so it needs to be readable."
+    },
+    {
+      "finding_id": "a1-s14-4",
+      "priority": "P1",
+      "element": "Terminal code panel (right of the headline)",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "alignment",
+      "problem": "The panel floats vertically centered against the hero text, with its top and bottom aligned to neither the headline nor the buttons, and the small mono text feels undersized for its box.",
+      "fix": "Align the panel's top to the headline or badge and its bottom to the CTA row, and enlarge the text slightly.",
+      "why": "Shared alignment edges make the two-column hero feel deliberate and balanced."
+    },
+    {
+      "finding_id": "a1-s14-5",
+      "priority": "hygiene",
+      "element": "Middle \"Edge everywhere\" feature card",
+      "bbox": [
+        547,
+        547,
+        346,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while the neighbouring cards are rounded.",
+      "fix": "Apply the same border radius to all three cards.",
+      "why": "Inconsistent styling looks like a bug and weakens polish."
+    },
+    {
+      "finding_id": "a1-s14-6",
+      "priority": "hygiene",
+      "element": "Empty area below the feature cards",
+      "bbox": [
+        0,
+        711,
+        1440,
+        189
+      ],
+      "category": "spacing",
+      "problem": "A large blank band sits below the cards, so the page feels unfinished and the hero is not balanced vertically.",
+      "fix": "Reduce the bottom space or add a following section such as logos or social proof.",
+      "why": "Balanced spacing helps the page feel complete and encourages scrolling."
+    }
+  ]
+}

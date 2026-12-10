@@ -1,0 +1,142 @@
+{
+  "screen": "s11",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s11-1",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" button",
+      "bbox": [
+        420,
+        272,
+        160,
+        32
+      ],
+      "category": "clarity",
+      "problem": "A destructive action is styled as plain gray text with no border or danger cue, so it looks like a label and gives no signal of its consequence.",
+      "fix": "Style it as a clear tertiary link or outline button with destructive (red) text, kept visually separate from \"Change plan\".",
+      "why": "Users should recognise it as a clickable, consequential action and not hit it by accident."
+    },
+    {
+      "finding_id": "b1-s11-2",
+      "priority": "P1",
+      "element": "\"Update card\" button vs \"Change plan\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The two secondary buttons use different shapes (pill with 44px height vs. 4px-radius rectangle with 36px height) in adjacent cards.",
+      "fix": "Use one button component with the same radius, height and padding for both.",
+      "why": "Inconsistent buttons suggest different importance or function and make the UI feel unpolished."
+    },
+    {
+      "finding_id": "b1-s11-3",
+      "priority": "P1",
+      "element": "\"Pro plan\" card and \"Payment method\" card headings",
+      "bbox": [
+        268,
+        132,
+        908,
+        197
+      ],
+      "category": "consistency",
+      "problem": "The \"Pro plan\" title is bold and larger while \"Payment method\" is a regular-weight small label, so the two sibling cards have mismatched headings.",
+      "fix": "Give both card titles the same type style, e.g. semibold 16px like \"Billing history\".",
+      "why": "Same-level headings should look the same to establish a clear hierarchy."
+    },
+    {
+      "finding_id": "b1-s11-4",
+      "priority": "P1",
+      "element": "Billing history \"Download\" links",
+      "bbox": [
+        1092,
+        451,
+        70,
+        110
+      ],
+      "category": "clarity",
+      "problem": "Each row says only \"Download\" with no indication of what file (invoice/receipt, PDF) is downloaded.",
+      "fix": "Label as \"Download invoice\" or add a file/download icon and PDF hint, with an aria-label including the date.",
+      "why": "Users need to know what they are getting, and repeated identical labels are ambiguous."
+    },
+    {
+      "finding_id": "b1-s11-5",
+      "priority": "P1",
+      "element": "Billing history table header, empty last column",
+      "bbox": [
+        269,
+        400,
+        906,
+        38
+      ],
+      "category": "clarity",
+      "problem": "The action column has no header, and the table has no status column to show whether invoices were paid.",
+      "fix": "Add a Status column (Paid) and a header or accessible label for the actions column.",
+      "why": "Payment confirmation is core to billing history and the unlabelled column is ambiguous."
+    },
+    {
+      "finding_id": "b1-s11-6",
+      "priority": "hygiene",
+      "element": "Credit card icon box in Payment method",
+      "bbox": [
+        753,
+        189,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The icon is generic and doesn't show the card brand even though the text says Visa, and its small size makes it hard to recognise.",
+      "fix": "Use the Visa brand mark or enlarge the icon slightly.",
+      "why": "Brand marks let users recognise their card at a glance."
+    },
+    {
+      "finding_id": "b1-s11-7",
+      "priority": "hygiene",
+      "element": "Secondary text such as \"Renews on Dec 1, 2026\" and \"Expires 08/2028\"",
+      "bbox": [
+        291,
+        234,
+        152,
+        16
+      ],
+      "category": "contrast",
+      "problem": "Small light-gray text has relatively low contrast against the white card.",
+      "fix": "Darken the gray to at least 4.5:1 contrast, and consider 14px size.",
+      "why": "Key renewal and expiry dates should be easy to read."
+    },
+    {
+      "finding_id": "b1-s11-8",
+      "priority": "hygiene",
+      "element": "Pro plan card and Payment method card",
+      "bbox": [
+        268,
+        132,
+        908,
+        197
+      ],
+      "category": "alignment",
+      "problem": "The two cards have different corner radii and the left card has an apparently squarer border, and the Payment method card has empty space below the button.",
+      "fix": "Unify card radii and balance vertical padding between the cards.",
+      "why": "Consistent containers look more polished."
+    },
+    {
+      "finding_id": "b1-s11-9",
+      "priority": "hygiene",
+      "element": "Page layout, right side and bottom",
+      "bbox": [
+        1176,
+        0,
+        264,
+        900
+      ],
+      "category": "spacing",
+      "problem": "Content is left-aligned at about 908px wide, leaving a large empty area on the right and below.",
+      "fix": "Center the content column or let it use the available width.",
+      "why": "Unbalanced layout feels unfinished on wide screens."
+    }
+  ]
+}

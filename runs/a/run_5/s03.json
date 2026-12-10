@@ -1,0 +1,97 @@
+{
+  "screen": "s03",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s03-1",
+      "priority": "P0",
+      "element": "The \"Send invoice\" primary button",
+      "bbox": [
+        1288,
+        56,
+        116,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is pale blue on a saturated blue fill, so it has very low contrast and looks disabled.",
+      "fix": "Use white label text on the blue fill, or give the button a clearly disabled state if it really is disabled.",
+      "why": "This is the primary action of the screen and it must be readable and look clickable."
+    },
+    {
+      "finding_id": "a5-s03-2",
+      "priority": "P1",
+      "element": "The \"Website design (8 pages)\" row in the Line items table",
+      "bbox": [
+        269,
+        319,
+        687,
+        74
+      ],
+      "category": "spacing",
+      "problem": "This row is much taller than the other rows (about 74px against about 45px), which makes the table rhythm uneven.",
+      "fix": "Set all rows to the same height and padding, around 45px.",
+      "why": "Uneven row heights look like a bug and make the table harder to scan."
+    },
+    {
+      "finding_id": "a5-s03-3",
+      "priority": "P1",
+      "element": "The \"Notes to client\" card",
+      "bbox": [
+        974,
+        299,
+        429,
+        193
+      ],
+      "category": "consistency",
+      "problem": "The heading is smaller than the \"Bill to\" and \"Payment\" headings, and a large gap separates it from the textarea.",
+      "fix": "Match the card heading size and weight of the other cards and tighten the gap above the field.",
+      "why": "Inconsistent card headings weaken the hierarchy and make the cards feel unrelated."
+    },
+    {
+      "finding_id": "a5-s03-4",
+      "priority": "P1",
+      "element": "The placeholder-style text in the notes textarea (\"Thanks for your business!...\")",
+      "bbox": [
+        992,
+        363,
+        393,
+        88
+      ],
+      "category": "clarity",
+      "problem": "The gray text looks like placeholder text, so it is unclear whether the note is saved content or an empty prompt.",
+      "fix": "Render real content in the dark body text color and keep gray only for true placeholders.",
+      "why": "Users may think the client note is empty and overwrite it or skip it."
+    },
+    {
+      "finding_id": "a5-s03-5",
+      "priority": "P1",
+      "element": "The totals block (Subtotal, Tax, Total due) in the Line items card",
+      "bbox": [
+        269,
+        438,
+        687,
+        182
+      ],
+      "category": "alignment",
+      "problem": "The totals are indented 4px more than the table columns, and a large empty area below them leaves the card unbalanced.",
+      "fix": "Align the totals' left edge and amounts with the table's 14px padding and trim the card's bottom space.",
+      "why": "Edges that don't line up and dead space make the key total look unanchored."
+    },
+    {
+      "finding_id": "a5-s03-6",
+      "priority": "hygiene",
+      "element": "The \"Draft\" status badge next to INV-2042",
+      "bbox": [
+        390,
+        63,
+        48,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The badge is tiny with low-contrast gray text on a near-white background, so the status is easy to miss.",
+      "fix": "Increase the badge size and contrast, or give it a tinted color such as amber.",
+      "why": "The draft state affects whether the invoice has been sent, so it should stand out."
+    }
+  ]
+}

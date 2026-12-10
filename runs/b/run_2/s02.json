@@ -1,0 +1,142 @@
+{
+  "screen": "s02",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s02-1",
+      "priority": "P1",
+      "element": "Due date column values (e.g. \"Dec 02, 2026\")",
+      "bbox": [
+        867,
+        274,
+        100,
+        16
+      ],
+      "category": "contrast",
+      "problem": "Due dates are rendered in light grey that is much fainter than the Issued dates and is low contrast against white.",
+      "fix": "Use the same body text colour as the Issued column, and reserve a distinct colour only for overdue dates.",
+      "why": "Due date is key information for invoices and must be easy to read."
+    },
+    {
+      "finding_id": "b2-s02-2",
+      "priority": "P1",
+      "element": "\"Partiall...\" tab",
+      "bbox": [
+        547,
+        116,
+        60,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The tab label is truncated even though there is empty space to its right, so its meaning is unclear.",
+      "fix": "Show the full label \"Partially paid\" or shorten it, and give the tabs consistent spacing.",
+      "why": "Truncated filter labels make users guess what the tab filters."
+    },
+    {
+      "finding_id": "b2-s02-3",
+      "priority": "P1",
+      "element": "Status filter tabs (All, Paid, Pending, Overdue, Partiall..., Draft)",
+      "bbox": [
+        268,
+        112,
+        420,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The tabs show no counts and the spacing is uneven, with a bigger gap before Draft.",
+      "fix": "Add counts to each tab and make the gaps between tabs equal.",
+      "why": "Counts help users scan the invoice states, and even rhythm makes the tabs look intentional."
+    },
+    {
+      "finding_id": "b2-s02-4",
+      "priority": "P1",
+      "element": "Filter button",
+      "bbox": [
+        1161,
+        163,
+        102,
+        44
+      ],
+      "category": "consistency",
+      "problem": "Filter is a pill shape and taller (44px) than the neighbouring Export CSV button (36px), which has a smaller radius.",
+      "fix": "Give both buttons the same height, radius and border style.",
+      "why": "Mismatched sibling controls look like a mistake and weaken the toolbar."
+    },
+    {
+      "finding_id": "b2-s02-5",
+      "priority": "P1",
+      "element": "Table rows (invoice rows)",
+      "bbox": [
+        269,
+        260,
+        1134,
+        370
+      ],
+      "category": "clarity",
+      "problem": "Rows give no hover or action affordance and there is no row menu, so users cannot tell how to open or act on an invoice.",
+      "fix": "Add hover state, make the invoice number a visible link, and add a row actions menu.",
+      "why": "Users need an obvious way to open, send or edit an invoice."
+    },
+    {
+      "finding_id": "b2-s02-6",
+      "priority": "hygiene",
+      "element": "AMOUNT and STATUS column headers",
+      "bbox": [
+        1130,
+        233,
+        140,
+        16
+      ],
+      "category": "alignment",
+      "problem": "The right-aligned amount sits tight against the left-aligned status badge, with only about 28px between them.",
+      "fix": "Increase the gutter between Amount and Status.",
+      "why": "Adjacent numbers and badges read as one cluster without separation."
+    },
+    {
+      "finding_id": "b2-s02-7",
+      "priority": "hygiene",
+      "element": "Table column headers",
+      "bbox": [
+        283,
+        233,
+        1000,
+        16
+      ],
+      "category": "contrast",
+      "problem": "Small uppercase header labels are grey and low-emphasis, and the sort state is not indicated.",
+      "fix": "Darken the header text slightly and add sort indicators to sortable columns.",
+      "why": "Users cannot tell whether columns can be sorted."
+    },
+    {
+      "finding_id": "b2-s02-8",
+      "priority": "hygiene",
+      "element": "Empty area below the table",
+      "bbox": [
+        268,
+        632,
+        1136,
+        268
+      ],
+      "category": "other",
+      "problem": "The table has no pagination or footer even though the header says 132 invoices and only 8 rows are shown.",
+      "fix": "Add pagination or a \"Showing 1–8 of 132\" control below the table.",
+      "why": "Users need to know there is more data and how to reach it."
+    },
+    {
+      "finding_id": "b2-s02-9",
+      "priority": "hygiene",
+      "element": "Search invoices or clients input",
+      "bbox": [
+        268,
+        165,
+        320,
+        40
+      ],
+      "category": "contrast",
+      "problem": "Placeholder text and the search icon are pale grey with weak contrast against white.",
+      "fix": "Darken the placeholder and icon to meet 4.5:1 contrast.",
+      "why": "Faint placeholder text is hard to read and the input looks disabled."
+    }
+  ]
+}

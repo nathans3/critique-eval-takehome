@@ -1,0 +1,157 @@
+{
+  "screen": "s16",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s16-1",
+      "priority": "P1",
+      "element": "Password field placeholder dots",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field shows grey dots that look like a pre-filled value, so users may think it's already filled or can't tell it's empty.",
+      "fix": "Leave the field visually empty or use a real placeholder like 'Enter your password', and add a show/hide toggle.",
+      "why": "Ambiguous field state causes hesitation and failed sign-in attempts."
+    },
+    {
+      "finding_id": "b5-s16-2",
+      "priority": "P1",
+      "element": "\"Continue with GitHub\" button",
+      "bbox": [
+        553,
+        340,
+        334,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The GitHub button has no GitHub logo, so the provider is only recognised from text and the button looks like a plain secondary action.",
+      "fix": "Add the GitHub mark at the left of the label.",
+      "why": "Recognisable brand icons speed up identifying SSO options."
+    },
+    {
+      "finding_id": "b5-s16-3",
+      "priority": "P1",
+      "element": "Input borders for Email and Password fields",
+      "bbox": [
+        553,
+        464,
+        334,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The light grey borders on the white card have low contrast, so the input boundaries are faint.",
+      "fix": "Darken the input border to at least 3:1 against the background.",
+      "why": "Users need to see clearly where to click and type."
+    },
+    {
+      "finding_id": "b5-s16-4",
+      "priority": "P1",
+      "element": "Email placeholder \"you@company.com\"",
+      "bbox": [
+        566,
+        475,
+        130,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The placeholder is light grey on white and low in contrast.",
+      "fix": "Darken the placeholder text to at least 4.5:1 contrast.",
+      "why": "Low-contrast hint text is hard to read for many users."
+    },
+    {
+      "finding_id": "b5-s16-5",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The link is the same dark colour and weight as the field label and has no underline, so it doesn't read as a link and is small.",
+      "fix": "Give it a link style (accent colour or underline) and enlarge the hit area.",
+      "why": "Recovery links need to be discoverable for users who are locked out."
+    },
+    {
+      "finding_id": "b5-s16-6",
+      "priority": "hygiene",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        590,
+        703,
+        260,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sign-up link is distinguished only by bolder weight, with no colour or underline.",
+      "fix": "Add an underline or accent colour to the link.",
+      "why": "Links should be clearly identifiable as interactive."
+    },
+    {
+      "finding_id": "b5-s16-7",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        404,
+        334,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The divider text is tiny and light grey, and the lines are barely visible.",
+      "fix": "Increase the text contrast slightly and use a slightly darker rule.",
+      "why": "Subtle separators should still be legible."
+    },
+    {
+      "finding_id": "b5-s16-8",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark",
+      "bbox": [
+        654,
+        178,
+        26,
+        26
+      ],
+      "category": "other",
+      "problem": "The logo is a plain dark rounded square with no glyph, so it looks like a placeholder.",
+      "fix": "Replace with the actual brand mark.",
+      "why": "A placeholder logo undermines trust on a sign-in page."
+    },
+    {
+      "finding_id": "b5-s16-9",
+      "priority": "hygiene",
+      "element": "Field labels \"Email\" and \"Password\"",
+      "bbox": [
+        553,
+        441,
+        334,
+        96
+      ],
+      "category": "sizing",
+      "problem": "The labels are very small (about 12-13px) and tightly set against the inputs.",
+      "fix": "Increase label size to 14px and add slightly more spacing to the field.",
+      "why": "Larger labels improve readability and scanning."
+    },
+    {
+      "finding_id": "b5-s16-10",
+      "priority": "hygiene",
+      "element": "Subtitle \"Welcome back. Pick up where you left off.\"",
+      "bbox": [
+        584,
+        297,
+        272,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The grey subtitle is smallish and moderate in contrast, and it repeats the heading's message with little value.",
+      "fix": "Darken the text slightly or remove it to shorten the form.",
+      "why": "Less noise gets users to the fields faster."
+    }
+  ]
+}

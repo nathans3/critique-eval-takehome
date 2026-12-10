@@ -1,0 +1,97 @@
+{
+  "screen": "s13",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s13-1",
+      "priority": "P0",
+      "element": "Pro card price \"$20 / month\"",
+      "bbox": [
+        575,
+        319,
+        80,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The $20 price is set in small body text while Hobby's \"$0\" and Enterprise's \"Custom\" use large display type, so the recommended plan's price is the weakest.",
+      "fix": "Set \"$20\" in the same large bold size as the other cards' prices, with a smaller \"/ month\" beside it.",
+      "why": "Price is the key comparison point and must be scannable across all three plans, especially the highlighted one."
+    },
+    {
+      "finding_id": "a4-s13-2",
+      "priority": "P0",
+      "element": "Pro feature \"Unlimit...\"",
+      "bbox": [
+        575,
+        506,
+        82,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The feature text is truncated with an ellipsis, so the user can't tell what the plan includes.",
+      "fix": "Show the full feature text, wrapping to two lines if needed, or shorten the copy to fit.",
+      "why": "Truncated feature copy hides what customers are paying for and looks like a bug."
+    },
+    {
+      "finding_id": "a4-s13-3",
+      "priority": "P1",
+      "element": "Pricing cards' buttons and content (Start free, Upgrade to Pro, Contact sales)",
+      "bbox": [
+        180,
+        244,
+        1080,
+        370
+      ],
+      "category": "alignment",
+      "problem": "Descriptions, buttons and feature lists start at different heights on each card because of the inconsistent price blocks and card heights, so buttons sit at y≈439, 418 and 443.",
+      "fix": "Use a shared card structure with fixed-height price and description areas and equal card heights, so the buttons and lists line up.",
+      "why": "Misaligned rows make side-by-side comparison harder and look unpolished."
+    },
+    {
+      "finding_id": "a4-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The button is a fully rounded pill and taller, whereas \"Start free\" and \"Upgrade to Pro\" are 36px high with small-radius corners.",
+      "fix": "Give it the same height and corner radius as the other card buttons.",
+      "why": "Inconsistent button shapes suggest different components and weaken the system."
+    },
+    {
+      "finding_id": "a4-s13-5",
+      "priority": "P1",
+      "element": "Pro card \"Most popular\" badge and header",
+      "bbox": [
+        770,
+        281,
+        95,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The badge is a very light gray pill with small text, so it barely stands out, and the Pro card is offset 9px lower than its neighbors.",
+      "fix": "Give the badge an accent or dark fill with higher contrast, and align the card's top edge with the other cards, using a border or shadow to highlight it.",
+      "why": "The emphasis on the recommended plan should be clear and deliberate, not accidental."
+    },
+    {
+      "finding_id": "a4-s13-6",
+      "priority": "hygiene",
+      "element": "Footer note \"All plans include global edge network...\" and empty area below",
+      "bbox": [
+        472,
+        646,
+        496,
+        18
+      ],
+      "category": "spacing",
+      "problem": "The note is small, light gray text, and the lower ~230px of the viewport is blank.",
+      "fix": "Darken the note slightly and increase its size, then add content such as an FAQ or comparison below, or rebalance the vertical spacing.",
+      "why": "Low-emphasis text is easy to miss and the page feels top-heavy and unfinished."
+    }
+  ]
+}

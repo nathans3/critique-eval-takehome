@@ -1,0 +1,127 @@
+{
+  "screen": "s16",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s16-1",
+      "priority": "P1",
+      "element": "Password field placeholder dots",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field shows grey dots that look like a pre-filled value, so users can't tell whether it is empty and may skip typing or be confused.",
+      "fix": "Make the field visibly empty with a real placeholder such as 'Enter your password', or no placeholder at all.",
+      "why": "Placeholder text styled like entered data causes misreads and form errors."
+    },
+    {
+      "finding_id": "b3-s16-2",
+      "priority": "P1",
+      "element": "Password field (no show/hide toggle)",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "clarity",
+      "problem": "There is no control to reveal the password, so users can't check what they typed.",
+      "fix": "Add an eye icon button inside the right edge of the field with an accessible label such as 'Show password'.",
+      "why": "Revealing the password reduces typos and failed sign-ins."
+    },
+    {
+      "finding_id": "b3-s16-3",
+      "priority": "P1",
+      "element": "\"Continue with GitHub\" button",
+      "bbox": [
+        553,
+        340,
+        334,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The button has no GitHub logo and its outline style looks the same as an input field, so it is less recognisable as a provider button.",
+      "fix": "Add the GitHub mark to the left of the label and give the button a slightly different treatment from the inputs, such as a tinted background.",
+      "why": "A recognisable logo lets users identify the provider and the button at a glance."
+    },
+    {
+      "finding_id": "b3-s16-4",
+      "priority": "hygiene",
+      "element": "Input borders (Email and Password fields)",
+      "bbox": [
+        553,
+        464,
+        334,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The light grey input borders have low contrast against the white card.",
+      "fix": "Darken the borders to at least 3:1 contrast against the card.",
+      "why": "Clearly visible field boundaries help users see where to type."
+    },
+    {
+      "finding_id": "b3-s16-5",
+      "priority": "hygiene",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The link is the same dark colour and weight as the field labels and has no underline, so it doesn't look clickable.",
+      "fix": "Colour it as a link (accent or underlined) and use a regular weight.",
+      "why": "Clear link affordance helps users who are locked out find recovery quickly."
+    },
+    {
+      "finding_id": "b3-s16-6",
+      "priority": "hygiene",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        590,
+        703,
+        260,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The link is distinguished from the surrounding text only by bolder weight, with no underline or colour.",
+      "fix": "Add an underline or accent colour to the link.",
+      "why": "Links should be recognisable without relying on weight alone."
+    },
+    {
+      "finding_id": "b3-s16-7",
+      "priority": "hygiene",
+      "element": "Subtitle \"Welcome back. Pick up where you left off.\"",
+      "bbox": [
+        584,
+        297,
+        272,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The small grey subtitle has fairly low contrast against the white card.",
+      "fix": "Darken the text colour or increase the size slightly.",
+      "why": "Secondary text still needs to be comfortably readable."
+    },
+    {
+      "finding_id": "b3-s16-8",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark and wordmark",
+      "bbox": [
+        654,
+        177,
+        132,
+        27
+      ],
+      "category": "consistency",
+      "problem": "The logo is a blank dark square, and the product name repeats directly below in the \"Sign in to Stackhouse\" heading.",
+      "fix": "Use the real logo glyph and shorten the heading to \"Sign in\".",
+      "why": "A real mark strengthens the brand, and removing the repeated name reduces redundancy."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s04",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s04-1",
+      "priority": "P1",
+      "element": "Resend and Revoke links in Pending invitations",
+      "bbox": [
+        786,
+        570,
+        164,
+        86
+      ],
+      "category": "clarity",
+      "problem": "Resend and Revoke are plain bold text with identical styling, so they don't look clickable and the destructive Revoke isn't distinguished from the safe Resend.",
+      "fix": "Style Resend as a secondary button or link and Revoke as a danger-colored action, with clear spacing between them.",
+      "why": "Users could misclick a destructive action and may not recognize either as interactive."
+    },
+    {
+      "finding_id": "a2-s04-2",
+      "priority": "P1",
+      "element": "Pending invitations card header",
+      "bbox": [
+        269,
+        498,
+        703,
+        50
+      ],
+      "category": "hierarchy",
+      "problem": "The 'Pending invitations' title is small regular-weight text, while the 'Members' title is bold and larger, so the two cards' headers are inconsistent.",
+      "fix": "Use the same semibold heading style as 'Members' and add a count such as '2 pending'.",
+      "why": "Matching headers make the page structure scannable and show both cards are peer sections."
+    },
+    {
+      "finding_id": "a2-s04-3",
+      "priority": "P1",
+      "element": "Role pills (Owner, Admin, Accountant, Member) in Members list",
+      "bbox": [
+        838,
+        183,
+        70,
+        282
+      ],
+      "category": "clarity",
+      "problem": "The role pills are low-contrast gray on near-white and are not obviously editable, and they are right-aligned at varying widths so they look ragged.",
+      "fix": "Give the pills a fixed width or a consistent alignment, increase contrast, and make them a dropdown for editing roles.",
+      "why": "Roles are key info on a permissions screen and should be readable and clearly changeable."
+    },
+    {
+      "finding_id": "a2-s04-4",
+      "priority": "hygiene",
+      "element": "Role select 'Member' dropdown in Invite a teammate",
+      "bbox": [
+        1008,
+        295,
+        377,
+        40
+      ],
+      "category": "consistency",
+      "problem": "The dropdown arrow is tiny and the select's styling differs from the email input's placeholder styling, so it barely reads as a dropdown.",
+      "fix": "Use a larger chevron icon at standard size, consistent with the input styling.",
+      "why": "A clear affordance tells users the field has options."
+    },
+    {
+      "finding_id": "a2-s04-5",
+      "priority": "hygiene",
+      "element": "Kebab menu icons in Members rows",
+      "bbox": [
+        928,
+        184,
+        16,
+        280
+      ],
+      "category": "sizing",
+      "problem": "The three-dot buttons are tiny, with a hit area well under 44px and no visible button boundary.",
+      "fix": "Enlarge the hit area to at least 32–40px with a hover background.",
+      "why": "Small targets are hard to click and are easy to miss."
+    },
+    {
+      "finding_id": "a2-s04-6",
+      "priority": "hygiene",
+      "element": "Invite a teammate card",
+      "bbox": [
+        989,
+        106,
+        415,
+        300
+      ],
+      "category": "consistency",
+      "problem": "The card has square corners and a different border treatment than the rounded Members and Pending cards, and its top edge doesn't match them cleanly.",
+      "fix": "Apply the same corner radius and border style as the other cards.",
+      "why": "Consistent containers make the page look cohesive."
+    }
+  ]
+}

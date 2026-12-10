@@ -1,0 +1,157 @@
+{
+  "screen": "s14",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading paragraph \"Stackhouse builds, previews and deploys every commit...\"",
+      "bbox": [
+        180,
+        314,
+        475,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light grey text on white has very low contrast, so the main value proposition is hard to read.",
+      "fix": "Darken the subheading to a mid-dark slate (about #4B5563 or darker) to reach at least 4.5:1 contrast.",
+      "why": "This paragraph explains the product, and users who can't read it will miss the core message."
+    },
+    {
+      "finding_id": "b2-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons use the same solid dark fill, so the primary and secondary actions look equally important.",
+      "fix": "Make \"Read the docs\" a secondary style, such as an outline or ghost button with dark text.",
+      "why": "A clear primary action speeds up the decision and guides users to the main conversion."
+    },
+    {
+      "finding_id": "b2-s14-3",
+      "priority": "P1",
+      "element": "Terminal first line \"$ stackhouse deploy\"",
+      "bbox": [
+        790,
+        267,
+        150,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The dim grey command text on the near-black terminal background is barely legible.",
+      "fix": "Lighten the command line to a light grey or white, such as #CBD5E1 or brighter.",
+      "why": "The command is the key action the demo illustrates, and the terminal text is already small."
+    },
+    {
+      "finding_id": "b2-s14-4",
+      "priority": "P1",
+      "element": "Terminal code window text",
+      "bbox": [
+        790,
+        267,
+        400,
+        112
+      ],
+      "category": "sizing",
+      "problem": "The monospace text is about 12-13px, which is small for a hero visual and tiring to read.",
+      "fix": "Increase the terminal font to 14-15px with slightly more line spacing.",
+      "why": "The demo supports the pitch only if people can actually read it at a glance."
+    },
+    {
+      "finding_id": "b2-s14-5",
+      "priority": "P1",
+      "element": "Header \"Start deploying\" button and hero \"Deploy now\" button",
+      "bbox": [
+        1260,
+        18,
+        132,
+        36
+      ],
+      "category": "consistency",
+      "problem": "The header CTA says \"Start deploying\" while the hero CTA says \"Deploy now\", so two labels name the same action.",
+      "fix": "Use one label for the sign-up action in both places, such as \"Start deploying\".",
+      "why": "Inconsistent wording makes users wonder whether the buttons lead to different places."
+    },
+    {
+      "finding_id": "b2-s14-6",
+      "priority": "P1",
+      "element": "Feature card icons (rocket, globe, bar chart)",
+      "bbox": [
+        203,
+        570,
+        769,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The icons are small, thin and low-emphasis in pale grey tiles, so they add little meaning or scannability.",
+      "fix": "Make the icons larger and bolder, or give the tiles an accent color tint.",
+      "why": "Stronger icons help users scan the three features quickly."
+    },
+    {
+      "finding_id": "b2-s14-7",
+      "priority": "hygiene",
+      "element": "Middle feature card \"Edge everywhere\"",
+      "bbox": [
+        547,
+        547,
+        346,
+        164
+      ],
+      "category": "consistency",
+      "problem": "This card has square corners and a different border from the rounded neighbouring cards.",
+      "fix": "Apply the same border radius and border color to all three cards.",
+      "why": "Mismatched card styling looks like a bug and weakens polish."
+    },
+    {
+      "finding_id": "b2-s14-8",
+      "priority": "hygiene",
+      "element": "Hero microcopy \"Free for personal projects. No credit card.\"",
+      "bbox": [
+        180,
+        482,
+        254,
+        15
+      ],
+      "category": "sizing",
+      "problem": "The reassurance text is small and light grey, so it is easy to miss next to the buttons.",
+      "fix": "Increase it to 14px and darken the color slightly.",
+      "why": "It addresses a key objection at the moment of decision."
+    },
+    {
+      "finding_id": "b2-s14-9",
+      "priority": "hygiene",
+      "element": "\"New: instant rollbacks\" badge",
+      "bbox": [
+        180,
+        145,
+        149,
+        21
+      ],
+      "category": "clarity",
+      "problem": "The badge is tiny with a faint background and does not look clickable, though such badges often link to details.",
+      "fix": "Add an arrow or link styling if it links somewhere, or increase its size and tint for emphasis.",
+      "why": "Users should know whether it is interactive and be able to notice the announcement."
+    },
+    {
+      "finding_id": "b2-s14-10",
+      "priority": "hygiene",
+      "element": "Hero layout, terminal and empty area below the cards",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "alignment",
+      "problem": "The terminal card is vertically centered against the hero, not aligned to the headline top or button baseline, and a large empty band sits below the cards.",
+      "fix": "Align the terminal's top with the headline and tighten the lower whitespace or add a following section.",
+      "why": "Cleaner alignment and balanced spacing make the page feel intentional."
+    }
+  ]
+}

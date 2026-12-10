@@ -1,0 +1,157 @@
+{
+  "screen": "s03",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s03-1",
+      "priority": "P0",
+      "element": "the \"Send invoice\" button",
+      "bbox": [
+        1288,
+        56,
+        116,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is pale blue on a saturated blue fill, so contrast is very low and the button looks disabled.",
+      "fix": "Use white label text on the blue fill, or give it a clearly disabled state with an explanation if it really is disabled.",
+      "why": "This is the primary action of the screen and users must be able to read it and trust it is clickable."
+    },
+    {
+      "finding_id": "b1-s03-2",
+      "priority": "P1",
+      "element": "Line items table rows (\"Website design (8 pages)\" and \"Copywriting\")",
+      "bbox": [
+        269,
+        319,
+        687,
+        119
+      ],
+      "category": "spacing",
+      "problem": "Row heights are inconsistent: the Website design row is about 74px tall versus about 45px for the others.",
+      "fix": "Use one fixed row height for all line items.",
+      "why": "Uneven rows look like a bug and make the table harder to scan."
+    },
+    {
+      "finding_id": "b1-s03-3",
+      "priority": "P1",
+      "element": "Line items table (no per-row unit price, no edit/delete controls)",
+      "bbox": [
+        269,
+        190,
+        687,
+        248
+      ],
+      "category": "clarity",
+      "problem": "The draft invoice offers no visible way to edit, remove or add line items, and shows no unit price column.",
+      "fix": "Add row actions or an edit control and an \"Add line item\" button, plus a rate column.",
+      "why": "A draft should be editable and users need to see how each amount is derived."
+    },
+    {
+      "finding_id": "b1-s03-4",
+      "priority": "P1",
+      "element": "\"Notes to client\" text box",
+      "bbox": [
+        992,
+        363,
+        393,
+        88
+      ],
+      "category": "clarity",
+      "problem": "The note text is grey like placeholder text and the field has a faint border, so it is unclear whether it is editable or real content.",
+      "fix": "Use full-contrast text for entered content, and give the field a clear input style with a visible focus state.",
+      "why": "Users cannot tell if the note is saved content or a hint."
+    },
+    {
+      "finding_id": "b1-s03-5",
+      "priority": "P1",
+      "element": "\"Draft\" status badge",
+      "bbox": [
+        390,
+        63,
+        48,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The badge is small with low-contrast grey text on a near-white fill, so the invoice status is easy to miss.",
+      "fix": "Increase the size and contrast, e.g. a stronger tinted background with darker text.",
+      "why": "Status determines which actions are valid and should be seen at once."
+    },
+    {
+      "finding_id": "b1-s03-6",
+      "priority": "P1",
+      "element": "Totals block (\"Subtotal\", \"Tax (0%)\", \"Total due\")",
+      "bbox": [
+        269,
+        450,
+        687,
+        170
+      ],
+      "category": "alignment",
+      "problem": "Totals labels are indented differently from the table text above (287px vs 283px), amounts right-align at 938 rather than the 942 of the Amount column, and a large empty gap sits below.",
+      "fix": "Align the totals to the table's column edges and padding, and trim the empty space at the card bottom.",
+      "why": "Misaligned numbers weaken the scan from line amounts down to the total."
+    },
+    {
+      "finding_id": "b1-s03-7",
+      "priority": "hygiene",
+      "element": "Card section headings (\"Line items\", \"Bill to\", \"Notes to client\", \"Payment\")",
+      "bbox": [
+        287,
+        153,
+        90,
+        20
+      ],
+      "category": "consistency",
+      "problem": "Heading sizes and weights vary, and \"Notes to client\" is smaller and has a larger gap beneath it than the others.",
+      "fix": "Apply a single card-title style and consistent header spacing.",
+      "why": "Consistent headings give the right column a predictable rhythm."
+    },
+    {
+      "finding_id": "b1-s03-8",
+      "priority": "hygiene",
+      "element": "Sidebar nav icons and labels",
+      "bbox": [
+        14,
+        76,
+        203,
+        220
+      ],
+      "category": "contrast",
+      "problem": "Inactive items use thin light-grey icons and text that are low in contrast, and the icons for Clients and Team are nearly identical.",
+      "fix": "Darken the inactive text and icons, and give Team a distinct icon.",
+      "why": "Similar icons and faint labels slow navigation."
+    },
+    {
+      "finding_id": "b1-s03-9",
+      "priority": "hygiene",
+      "element": "Header buttons \"Preview PDF\" and \"Save draft\"",
+      "bbox": [
+        1051,
+        56,
+        225,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The two secondary buttons have identical styling, with nothing to show which is the more important one.",
+      "fix": "Make \"Save draft\" a clearer secondary and \"Preview PDF\" a quieter tertiary or icon-led button.",
+      "why": "Clear action hierarchy reduces hesitation."
+    },
+    {
+      "finding_id": "b1-s03-10",
+      "priority": "hygiene",
+      "element": "Breadcrumb \"Invoices / INV-2042\" and the helper text \"Shown at the bottom of the invoice.\"",
+      "bbox": [
+        268,
+        30,
+        128,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The breadcrumb and helper text are small and light grey, and the breadcrumb does not look clickable.",
+      "fix": "Increase contrast, and style the \"Invoices\" breadcrumb as a link.",
+      "why": "Small low-contrast text is hard to read and the link is hard to discover."
+    }
+  ]
+}

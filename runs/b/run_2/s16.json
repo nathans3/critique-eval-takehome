@@ -1,0 +1,142 @@
+{
+  "screen": "s16",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s16-1",
+      "priority": "P1",
+      "element": "Password input showing dots (\"••••••••\")",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field shows grey dots that look like a filled-in value rather than a placeholder, so it's unclear whether it is prefilled or empty.",
+      "fix": "Use a real text placeholder such as \"Enter your password\", or leave the field empty, and add a show/hide toggle.",
+      "why": "Users may skip typing or be confused about the field state, and cannot verify what they enter."
+    },
+    {
+      "finding_id": "b2-s16-2",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The link has the same weight, size and colour as the field label, so it doesn't read as a link and is easy to miss.",
+      "fix": "Use a link treatment (accent colour or underline) and regular weight, so it differs from the \"Password\" label.",
+      "why": "Users who are locked out need to find recovery quickly."
+    },
+    {
+      "finding_id": "b2-s16-3",
+      "priority": "P1",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        590,
+        703,
+        260,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sign-up link is only bold dark text with no underline or accent colour, and is small and outside the card.",
+      "fix": "Style it as a clear link with an underline or accent colour and increase its size slightly.",
+      "why": "New users need an obvious path to registration."
+    },
+    {
+      "finding_id": "b2-s16-4",
+      "priority": "P1",
+      "element": "\"Continue with GitHub\" button",
+      "bbox": [
+        553,
+        340,
+        334,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The button has no GitHub logo, so the provider is recognisable only from the text.",
+      "fix": "Add the GitHub icon to the left of the label.",
+      "why": "A recognisable provider icon helps users scan the options faster and builds trust."
+    },
+    {
+      "finding_id": "b2-s16-5",
+      "priority": "P1",
+      "element": "Input borders (Email and Password fields)",
+      "bbox": [
+        553,
+        464,
+        334,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The light grey borders on a white card are faint, so the field boundaries are low contrast.",
+      "fix": "Darken the input borders to at least 3:1 against the card background.",
+      "why": "Clear field boundaries make the form easier to see and meet accessibility guidance."
+    },
+    {
+      "finding_id": "b2-s16-6",
+      "priority": "hygiene",
+      "element": "Email placeholder \"you@company.com\"",
+      "bbox": [
+        566,
+        475,
+        130,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The placeholder text is light grey and small, so its contrast is low.",
+      "fix": "Darken the placeholder to meet 4.5:1 contrast.",
+      "why": "Low-contrast hint text is hard to read for many users."
+    },
+    {
+      "finding_id": "b2-s16-7",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        403,
+        334,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The tiny \"or\" label and its pale divider lines are very faint.",
+      "fix": "Darken the text and lines slightly and increase the text size to 13px or more.",
+      "why": "A divider that is hard to see weakens the separation between the two sign-in methods."
+    },
+    {
+      "finding_id": "b2-s16-8",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark and wordmark above the card",
+      "bbox": [
+        654,
+        177,
+        132,
+        28
+      ],
+      "category": "consistency",
+      "problem": "The logo is a blank dark square, which looks like a placeholder, and the \"Stackhouse\" text repeats in the card heading right below it.",
+      "fix": "Use the real logo mark and shorten the heading to \"Sign in\".",
+      "why": "This removes redundancy and makes the brand look finished."
+    },
+    {
+      "finding_id": "b2-s16-9",
+      "priority": "hygiene",
+      "element": "Label and field spacing in the form",
+      "bbox": [
+        553,
+        440,
+        334,
+        145
+      ],
+      "category": "spacing",
+      "problem": "Labels like \"Email\" and \"Password\" are small and tightly packed with the preceding field, and the gap between fields is only slightly larger than the label-to-field gap.",
+      "fix": "Increase the gap between field groups to about 20–24px and keep labels close to their own inputs.",
+      "why": "Clear grouping helps users scan the form."
+    }
+  ]
+}

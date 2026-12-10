@@ -1,0 +1,97 @@
+{
+  "screen": "s05",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s05-1",
+      "priority": "P1",
+      "element": "\"Continue with Google\" button",
+      "bbox": [
+        952,
+        256,
+        416,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "The Google button has the same solid green fill as the \"Create account\" button, so the two primary actions compete and the Google button has no Google branding.",
+      "fix": "Restyle Google as a secondary outlined white button with the Google logo, and keep solid green only for \"Create account\".",
+      "why": "Two identical primary buttons blur the main action and unbranded social login is less recognizable."
+    },
+    {
+      "finding_id": "a2-s05-2",
+      "priority": "P1",
+      "element": "Password field with its \"Password\" label",
+      "bbox": [
+        952,
+        522,
+        416,
+        86
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Password\" label and its input is much larger (about 36px) than on the Full name and Email fields (about 8px).",
+      "fix": "Use the same label-to-input spacing as the other fields, around 8px.",
+      "why": "Inconsistent spacing makes the label look detached from its field and breaks the form's rhythm."
+    },
+    {
+      "finding_id": "a2-s05-3",
+      "priority": "P1",
+      "element": "Placeholder text in the form fields (\"Alex Morgan\", \"you@example.com\", \"At least 8 characters\")",
+      "bbox": [
+        965,
+        396,
+        300,
+        200
+      ],
+      "category": "contrast",
+      "problem": "The light grey placeholder text on white has low contrast, and the \"At least 8 characters\" hint repeats the helper text below it.",
+      "fix": "Darken the placeholder to meet 4.5:1 contrast and drop the redundant placeholder hint in favor of the helper text.",
+      "why": "Faint text is hard to read and duplicated guidance adds noise."
+    },
+    {
+      "finding_id": "a2-s05-4",
+      "priority": "P1",
+      "element": "Left panel quote \"The best trip I've taken in years.\" — Hannah, Lisbon",
+      "bbox": [
+        48,
+        833,
+        337,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Small, semi-transparent light text sits on the bright green end of the gradient, giving weak contrast.",
+      "fix": "Use fully opaque white, increase the size slightly, or darken the gradient behind the text.",
+      "why": "The social proof is hard to read, so it loses its persuasive value."
+    },
+    {
+      "finding_id": "a2-s05-5",
+      "priority": "hygiene",
+      "element": "Terms and Privacy line \"By signing up you agree to our Terms and Privacy Policy.\"",
+      "bbox": [
+        1000,
+        714,
+        320,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The small grey text does not distinguish the Terms and Privacy Policy links from the surrounding copy.",
+      "fix": "Style the links with underline or the brand green, and slightly increase the font size.",
+      "why": "Users can't tell the legal documents are clickable."
+    },
+    {
+      "finding_id": "a2-s05-6",
+      "priority": "hygiene",
+      "element": "Left hero content (headline and subtext) and form column composition",
+      "bbox": [
+        48,
+        384,
+        380,
+        140
+      ],
+      "category": "alignment",
+      "problem": "The hero copy occupies a narrow strip at the far left of a wide panel, leaving a big empty area, and it doesn't align with the form's vertical start.",
+      "fix": "Add a supporting image or illustration, or enlarge and reposition the copy to balance the panel.",
+      "why": "The unused space makes the layout feel unfinished and the panel adds little brand value."
+    }
+  ]
+}

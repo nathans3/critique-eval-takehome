@@ -1,0 +1,97 @@
+{
+  "screen": "s13",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s13-1",
+      "priority": "P0",
+      "element": "Pro card price line \"$20 / month\"",
+      "bbox": [
+        575,
+        318,
+        80,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The Pro price is tiny body-size text, while Hobby's \"$0\" and Enterprise's \"Custom\" are large, so the featured plan has the weakest price.",
+      "fix": "Set \"$20\" in the same large bold style as \"$0\" and \"Custom\", with \"/ month\" as small muted text beside it.",
+      "why": "Price is the main thing people compare on a pricing page, and the recommended plan should not be the hardest to scan."
+    },
+    {
+      "finding_id": "a2-s13-2",
+      "priority": "P0",
+      "element": "Pro feature \"Unlimit...\"",
+      "bbox": [
+        575,
+        506,
+        90,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The feature text is truncated with an ellipsis, so the feature can't be read.",
+      "fix": "Write the full feature copy, wrapping to two lines if needed, and don't truncate list items.",
+      "why": "Users can't judge what the plan includes if a feature is cut off."
+    },
+    {
+      "finding_id": "a2-s13-3",
+      "priority": "P1",
+      "element": "Card contents across Hobby, Pro and Enterprise",
+      "bbox": [
+        180,
+        244,
+        1080,
+        370
+      ],
+      "category": "alignment",
+      "problem": "Buttons and feature lists start at different heights in each card (Start free at 421, Upgrade to Pro at 400, Contact sales at 421 and taller), and the cards have different heights and top edges.",
+      "fix": "Use a shared card structure with fixed rows for title, price, description, button and list, and equal card heights.",
+      "why": "Misaligned rows make side-by-side comparison harder and the layout look broken."
+    },
+    {
+      "finding_id": "a2-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The button is pill-shaped and 44px tall, while \"Start free\" is a 36px button with small radius.",
+      "fix": "Give both secondary buttons the same height and corner radius.",
+      "why": "Inconsistent component styling looks like an error and weakens the system."
+    },
+    {
+      "finding_id": "a2-s13-5",
+      "priority": "P1",
+      "element": "Pro card \"Most popular\" badge and title row",
+      "bbox": [
+        575,
+        281,
+        290,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The badge is a very pale gray pill with small text that barely stands out from the white card.",
+      "fix": "Give the badge a darker fill or brand color with higher-contrast text.",
+      "why": "The badge is the main cue for the recommended plan and is easy to miss."
+    },
+    {
+      "finding_id": "a2-s13-6",
+      "priority": "hygiene",
+      "element": "Footer note \"All plans include global edge network...\"",
+      "bbox": [
+        472,
+        646,
+        496,
+        18
+      ],
+      "category": "spacing",
+      "problem": "Small gray text sits close under the cards, with a large empty area below that fills about a quarter of the viewport.",
+      "fix": "Add more space above the note and tighten the vertical rhythm, or add content such as an FAQ or comparison below.",
+      "why": "The page looks unfinished and the supporting note reads as an afterthought."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s17",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s17-1",
+      "priority": "P1",
+      "element": "Add (+) buttons on the product cards, especially the \"Heirloom tomatoes\" one",
+      "bbox": [
+        311,
+        1167,
+        46,
+        45
+      ],
+      "category": "consistency",
+      "problem": "The add buttons come in two sizes: the tomatoes button is about 45px, while the others are about 68px, and the price rows are misaligned as a result.",
+      "fix": "Use one button size for all cards, at least 44px and ideally about 56–68px, and align the price and button baselines across the row.",
+      "why": "Inconsistent controls look broken and make the main add-to-cart action unpredictable and harder to hit."
+    },
+    {
+      "finding_id": "a4-s17-2",
+      "priority": "P1",
+      "element": "Product card image areas (pink, yellow, grey, green blocks)",
+      "bbox": [
+        42,
+        838,
+        334,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The images are flat color placeholders with no product imagery, so shoppers cannot see what they are buying.",
+      "fix": "Replace the colored blocks with real product photos, with a neutral fallback only while they load.",
+      "why": "Grocery shoppers rely on visuals to judge freshness and recognize products."
+    },
+    {
+      "finding_id": "a4-s17-3",
+      "priority": "P1",
+      "element": "Promo banner subtext \"Code BASIL20 · ends Sunday\"",
+      "bbox": [
+        77,
+        534,
+        352,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Thin white small text on the light orange part of the gradient has weak contrast, and the code is not styled as copyable or tappable.",
+      "fix": "Darken the gradient behind the text or add a scrim, increase the text weight, and style the code as a chip or add a CTA button.",
+      "why": "The offer details are the key information and need to be legible and actionable."
+    },
+    {
+      "finding_id": "a4-s17-4",
+      "priority": "P1",
+      "element": "Bottom tab bar labels \"Search\", \"Saved\", \"Cart\"",
+      "bbox": [
+        0,
+        1756,
+        780,
+        158
+      ],
+      "category": "contrast",
+      "problem": "Inactive tab labels and icons are light grey and small, so they are low contrast against white.",
+      "fix": "Darken inactive items to a mid-dark grey (at least 4.5:1) and increase the label size slightly.",
+      "why": "Navigation must remain readable and discoverable when it is not the active tab."
+    },
+    {
+      "finding_id": "a4-s17-5",
+      "priority": "hygiene",
+      "element": "Duplicate cart and search entry points (top-right cart icon and bottom \"Cart\" tab; search field and \"Search\" tab)",
+      "bbox": [
+        694,
+        120,
+        36,
+        40
+      ],
+      "category": "consistency",
+      "problem": "Cart and search each appear twice in the header and the tab bar, and the header cart has no badge or item count.",
+      "fix": "Remove the redundant header cart, or add an item-count badge to it and keep the tab bar as the primary navigation.",
+      "why": "Redundant controls add clutter and dilute the navigation hierarchy."
+    },
+    {
+      "finding_id": "a4-s17-6",
+      "priority": "hygiene",
+      "element": "Category chips row (\"Pantry\" chip clipped) and \"Fresh this week\" heading",
+      "bbox": [
+        40,
+        670,
+        700,
+        64
+      ],
+      "category": "hierarchy",
+      "problem": "The \"Fresh this week\" section heading is regular weight, so it is weaker than the product names below it, and the Pantry chip is cut off.",
+      "fix": "Make the section heading bold and larger, and keep the chip row's right-edge clipping deliberate with a fade.",
+      "why": "Clear section hierarchy helps scanning, and an abrupt clip looks like a bug."
+    }
+  ]
+}

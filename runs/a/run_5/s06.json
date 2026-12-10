@@ -1,0 +1,97 @@
+{
+  "screen": "s06",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s06-1",
+      "priority": "P1",
+      "element": "\"Pick at least 3 so we can tailor your recommendations.\" helper text",
+      "bbox": [
+        240,
+        143,
+        352,
+        17
+      ],
+      "category": "contrast",
+      "problem": "The instruction is very light grey on white, small, and hard to read.",
+      "fix": "Darken it to a mid-dark grey (about #4B5563) and increase it to 15-16px.",
+      "why": "It carries the key rule for continuing, so users must be able to read it."
+    },
+    {
+      "finding_id": "a5-s06-2",
+      "priority": "P1",
+      "element": "\"Food & ...\" card title",
+      "bbox": [
+        255,
+        308,
+        70,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The title is truncated to \"Food & ...\" although the card has plenty of room, so the category name is unreadable.",
+      "fix": "Show the full name (e.g. \"Food & drink\") or wrap it onto two lines instead of truncating.",
+      "why": "Users can't tell what they selected when the label is cut off."
+    },
+    {
+      "finding_id": "a5-s06-3",
+      "priority": "P1",
+      "element": "Second row cards: \"Wildlife & safari\" and \"Road trips\"",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "The cards are misaligned: Wildlife is shifted right about 10px, leaving an uneven gap, and Road trips touches it with almost no gap.",
+      "fix": "Place all cards on the same grid with equal column widths and 16px gutters, as in the first row.",
+      "why": "Uneven spacing looks broken and undermines trust in the product."
+    },
+    {
+      "finding_id": "a5-s06-4",
+      "priority": "P1",
+      "element": "\"Road trips\" card",
+      "bbox": [
+        728,
+        374,
+        228,
+        170
+      ],
+      "category": "consistency",
+      "problem": "This card has square corners while the others are rounded, so it looks like a different component.",
+      "fix": "Apply the same border radius and border style used on the other cards.",
+      "why": "Inconsistent styling makes the card look like a rendering bug."
+    },
+    {
+      "finding_id": "a5-s06-5",
+      "priority": "hygiene",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        62,
+        24
+      ],
+      "category": "consistency",
+      "problem": "Back is plain text with no button affordance and no visible hit area, and it sits slightly off the vertical center of Continue.",
+      "fix": "Style it as a secondary or ghost button with padding and align it to Continue's centerline.",
+      "why": "Users should recognize it as clickable and see it as part of the same action row."
+    },
+    {
+      "finding_id": "a5-s06-6",
+      "priority": "hygiene",
+      "element": "\"3 selected\" counter",
+      "bbox": [
+        1013,
+        588,
+        70,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The counter is low-emphasis and doesn't relate to the minimum of 3 stated in the helper text.",
+      "fix": "Show progress such as \"3 of 3 minimum selected\", with a stronger color and weight.",
+      "why": "Clear progress feedback tells users whether Continue is satisfied."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s07",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light periwinkle-blue label on the dark green button has low contrast and clashes with the green palette.",
+      "fix": "Set the label to white (or near-white) on the dark green fill.",
+      "why": "The primary call to action must be instantly legible or users hesitate to start."
+    },
+    {
+      "finding_id": "a4-s07-2",
+      "priority": "P1",
+      "element": "Hero gradient card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The large card is an empty gradient with no photo or illustration, so it doesn't show what the product does and takes up over a third of the screen.",
+      "fix": "Fill the card with a Lisbon image or an itinerary preview, and darken the bottom for the caption.",
+      "why": "Onboarding imagery should communicate the value of the app, not act as a placeholder."
+    },
+    {
+      "finding_id": "a4-s07-3",
+      "priority": "P1",
+      "element": "\"Lisbon · 4 days\" caption",
+      "bbox": [
+        88,
+        794,
+        282,
+        46
+      ],
+      "category": "contrast",
+      "problem": "White text sits on the light mint corner of the gradient, which reduces contrast.",
+      "fix": "Add a dark scrim under the caption or use a darker gradient end.",
+      "why": "Text over a gradient needs enough contrast across its whole width to stay readable."
+    },
+    {
+      "finding_id": "a4-s07-4",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "hierarchy",
+      "problem": "The sign-in link is small, gray, and styled like plain body text, so returning users may not see it as tappable.",
+      "fix": "Make it a clear text button with a heavier weight and a brand color, and enlarge the tap target.",
+      "why": "Returning users need a discoverable path to sign in."
+    },
+    {
+      "finding_id": "a4-s07-5",
+      "priority": "P1",
+      "element": "Page indicator dots",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The inactive dots are very pale gray and tiny, so it is hard to tell there are more steps.",
+      "fix": "Darken the inactive dots and enlarge them slightly.",
+      "why": "Users should be able to see that the flow continues."
+    },
+    {
+      "finding_id": "a4-s07-6",
+      "priority": "hygiene",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icon is small and floats alone in the corner, while its meaning on a first welcome screen is unclear.",
+      "fix": "Give it a 44px tap area, or remove it if the welcome step can't be dismissed.",
+      "why": "Small touch targets cause mis-taps, and an unexplained dismiss control confuses users."
+    }
+  ]
+}

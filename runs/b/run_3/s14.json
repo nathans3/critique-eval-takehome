@@ -1,0 +1,157 @@
+{
+  "screen": "s14",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading \"Stackhouse builds, previews and deploys every commit...\"",
+      "bbox": [
+        180,
+        314,
+        475,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light grey text on white has very low contrast, so the main product explanation is hard to read.",
+      "fix": "Darken the subheading to a mid-dark slate (around #4B5563 or darker) to reach at least 4.5:1 contrast.",
+      "why": "This is the only sentence explaining what the product does, and users who can't read it won't understand the offer."
+    },
+    {
+      "finding_id": "b3-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons use the same solid dark style, so the primary and secondary actions look equally important.",
+      "fix": "Make \"Read the docs\" a secondary style, such as an outline or ghost button with dark text.",
+      "why": "A clear primary action speeds up the decision and increases the chance users click the intended one."
+    },
+    {
+      "finding_id": "b3-s14-3",
+      "priority": "P1",
+      "element": "Terminal first line \"$ stackhouse deploy\"",
+      "bbox": [
+        790,
+        268,
+        150,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The command line is dim grey on a near-black background and is barely legible.",
+      "fix": "Lighten the command text to a light grey or white, with the prompt $ in a muted tone.",
+      "why": "The command is the key action the demo illustrates, and the output makes less sense if it can't be read."
+    },
+    {
+      "finding_id": "b3-s14-4",
+      "priority": "P1",
+      "element": "Terminal card code text",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "sizing",
+      "problem": "The monospace text is very small (about 12-13px) for a key product visual.",
+      "fix": "Increase the terminal font size to 14-15px and add line spacing.",
+      "why": "Small text makes the demo hard to scan and harder to read for many users."
+    },
+    {
+      "finding_id": "b3-s14-5",
+      "priority": "P1",
+      "element": "Navigation links \"Pricing\", \"Docs\", \"Customers\"",
+      "bbox": [
+        293,
+        27,
+        196,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The inactive nav links are a light grey and small, so they have weak contrast against white.",
+      "fix": "Darken the inactive links to a stronger slate and keep the active \"Product\" link distinguished by weight or an underline.",
+      "why": "Navigation needs to be easy to read and find, especially for first-time visitors."
+    },
+    {
+      "finding_id": "b3-s14-6",
+      "priority": "P1",
+      "element": "Two \"Start deploying\" / \"Deploy now\" CTAs",
+      "bbox": [
+        1260,
+        18,
+        132,
+        36
+      ],
+      "category": "consistency",
+      "problem": "The header CTA \"Start deploying\" and the hero CTA \"Deploy now\" use different wording for the same action.",
+      "fix": "Use one label for both, such as \"Start deploying\".",
+      "why": "Consistent labels signal that both buttons lead to the same place and reduce hesitation."
+    },
+    {
+      "finding_id": "b3-s14-7",
+      "priority": "hygiene",
+      "element": "Middle feature card \"Edge everywhere\"",
+      "bbox": [
+        547,
+        547,
+        346,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while its neighbours have rounded corners, and its border looks different.",
+      "fix": "Apply the same border radius and border colour to all three cards.",
+      "why": "Inconsistent card styling looks like a bug and weakens polish."
+    },
+    {
+      "finding_id": "b3-s14-8",
+      "priority": "hygiene",
+      "element": "Feature icons in the tiles",
+      "bbox": [
+        203,
+        570,
+        769,
+        36
+      ],
+      "category": "sizing",
+      "problem": "The icons are small and light inside their grey tiles, and the globe, rocket and chart are only loosely tied to their headings.",
+      "fix": "Enlarge the icons slightly and darken their stroke so they read clearly.",
+      "why": "Clearer icons help users scan the three features faster."
+    },
+    {
+      "finding_id": "b3-s14-9",
+      "priority": "hygiene",
+      "element": "\"New: instant rollbacks\" badge",
+      "bbox": [
+        180,
+        145,
+        149,
+        21
+      ],
+      "category": "clarity",
+      "problem": "The badge is tiny, low-contrast and looks like a tag but not like a link, so users don't know whether it's clickable.",
+      "fix": "Add an arrow and a link style if it leads to a page, or enlarge the text slightly.",
+      "why": "An unclear affordance leaves users guessing and may hide a feature announcement."
+    },
+    {
+      "finding_id": "b3-s14-10",
+      "priority": "hygiene",
+      "element": "Empty area below the feature cards",
+      "bbox": [
+        0,
+        711,
+        1440,
+        189
+      ],
+      "category": "spacing",
+      "problem": "A large blank area sits below the cards with no content or transition.",
+      "fix": "Reduce the bottom space or add the next section, such as logos or social proof.",
+      "why": "The empty space makes the page feel unfinished and wastes the viewport."
+    }
+  ]
+}

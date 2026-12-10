@@ -1,0 +1,127 @@
+{
+  "screen": "s06",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s06-1",
+      "priority": "P0",
+      "element": "\"Food & ...\" card label",
+      "bbox": [
+        255,
+        307,
+        100,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The category name is truncated to \"Food & ...\" even though the card has plenty of free space, so users cannot tell what the option is.",
+      "fix": "Show the full name (e.g. \"Food & drink\") by allowing wrapping or removing the truncation.",
+      "why": "A selected interest the user cannot name undermines the choice they are making."
+    },
+    {
+      "finding_id": "b5-s06-2",
+      "priority": "P1",
+      "element": "\"Pick at least 3 so we can tailor your recommendations.\" subtitle",
+      "bbox": [
+        240,
+        143,
+        352,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The instruction is small, light grey on white and nearly illegible, yet it holds the key rule (minimum 3).",
+      "fix": "Darken the text to a mid-dark grey (4.5:1 or better) and increase the size to 15-16px.",
+      "why": "Users who miss the requirement can get stuck or confused about the Continue button."
+    },
+    {
+      "finding_id": "b5-s06-3",
+      "priority": "P1",
+      "element": "Second row cards (Wildlife & safari, Road trips)",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "The Wildlife & safari card is shifted right and sits tight against Road trips, breaking the grid so columns and gutters are uneven.",
+      "fix": "Snap all cards to the same 4-column grid with equal 16px gutters.",
+      "why": "Misaligned cards look broken and reduce trust."
+    },
+    {
+      "finding_id": "b5-s06-4",
+      "priority": "P1",
+      "element": "\"3 selected\" counter and Continue button",
+      "bbox": [
+        1013,
+        576,
+        187,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The counter doesn't communicate the minimum of 3 or what happens when fewer are chosen, and Continue has no visible disabled state.",
+      "fix": "Show \"3 of 3 minimum selected\" and render Continue disabled with a hint until the minimum is met.",
+      "why": "Users need to know whether they can proceed and why not."
+    },
+    {
+      "finding_id": "b5-s06-5",
+      "priority": "P1",
+      "element": "Empty circle selection indicators",
+      "bbox": [
+        675,
+        315,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The unselected circles have very faint thin outlines that barely show against the white card.",
+      "fix": "Use a darker 1.5px border grey on the circles.",
+      "why": "Users may not notice the cards are selectable."
+    },
+    {
+      "finding_id": "b5-s06-6",
+      "priority": "hygiene",
+      "element": "Card borders on unselected cards",
+      "bbox": [
+        484,
+        189,
+        228,
+        169
+      ],
+      "category": "consistency",
+      "problem": "Unselected cards have very faint borders, and Road trips seems to have square corners and different edges than the others.",
+      "fix": "Apply the same border colour and 12px radius to all cards.",
+      "why": "Consistent components look polished and reliable."
+    },
+    {
+      "finding_id": "b5-s06-7",
+      "priority": "hygiene",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        588,
+        60,
+        20
+      ],
+      "category": "hierarchy",
+      "problem": "Back is plain text with no button affordance and is indented from the left content edge.",
+      "fix": "Style as a clear secondary/ghost button aligned flush with the grid's left edge.",
+      "why": "It should be recognisable as a control and align with the layout."
+    },
+    {
+      "finding_id": "b5-s06-8",
+      "priority": "hygiene",
+      "element": "\"Step 2 of 3\" label",
+      "bbox": [
+        1328,
+        24,
+        72,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The progress label is small and mid-grey with no visual progress indicator.",
+      "fix": "Add a progress bar or dots and darken the text.",
+      "why": "Clearer progress feedback helps users orient themselves in the flow."
+    }
+  ]
+}

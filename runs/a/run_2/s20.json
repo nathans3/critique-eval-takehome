@@ -1,0 +1,97 @@
+{
+  "screen": "s20",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        690,
+        116,
+        44,
+        44
+      ],
+      "category": "sizing",
+      "problem": "The close icon is a thin, small glyph with no visible container, so the tap target looks undersized and it sits isolated far from the content.",
+      "fix": "Enlarge the icon and give it a 44px+ tap area, ideally with a subtle circular background or a bolder stroke.",
+      "why": "A small, faint dismiss control is easy to miss and hard to hit on a phone."
+    },
+    {
+      "finding_id": "a2-s20-2",
+      "priority": "P1",
+      "element": "\"You'll get a text when your driver is 10 minutes away.\" note",
+      "bbox": [
+        72,
+        984,
+        636,
+        34
+      ],
+      "category": "contrast",
+      "problem": "This helpful delivery info is small, light grey text that reads as a footnote and is easy to overlook.",
+      "fix": "Darken the text and bump its size, or move it into the summary card or beside the delivery time with an icon.",
+      "why": "Users need to know about the text alert, and low-emphasis styling makes them miss it."
+    },
+    {
+      "finding_id": "a2-s20-3",
+      "priority": "P1",
+      "element": "Large empty gap between the note and the \"Track order\" button",
+      "bbox": [
+        40,
+        1040,
+        700,
+        360
+      ],
+      "category": "spacing",
+      "problem": "A large dead zone separates the content from the actions, while the content is clustered near the top, so the layout feels unbalanced.",
+      "fix": "Vertically distribute the content more evenly, or use the space for an order summary or a map or ETA preview.",
+      "why": "The unused space makes the screen feel unfinished and disconnects the actions from the order information."
+    },
+    {
+      "finding_id": "a2-s20-4",
+      "priority": "hygiene",
+      "element": "\"We'll deliver tomorrow between 8 and 10am.\" subtitle",
+      "bbox": [
+        68,
+        570,
+        644,
+        40
+      ],
+      "category": "hierarchy",
+      "problem": "The delivery window is the key piece of information but is rendered in medium-grey regular text, much weaker than the headline.",
+      "fix": "Darken the colour and use a medium weight so the delivery window stands out.",
+      "why": "The delivery time is what users most want to confirm."
+    },
+    {
+      "finding_id": "a2-s20-5",
+      "priority": "hygiene",
+      "element": "Order summary card labels and values (Order, Items, Delivery to)",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "contrast",
+      "problem": "The card background is nearly indistinguishable from the white page, and grey labels are low in contrast. Values also vary in weight, with only the order number bold.",
+      "fix": "Add a subtle border or slightly darker fill, darken the labels, and use consistent value weights.",
+      "why": "A clearer card and consistent typography make the summary easier to scan."
+    },
+    {
+      "finding_id": "a2-s20-6",
+      "priority": "hygiene",
+      "element": "\"Back to home\" secondary button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "consistency",
+      "problem": "The outline button has a very faint light-grey border and heavy bold text, so it looks weakly defined compared with the primary button.",
+      "fix": "Use a darker border or a text-button style with weight that matches the secondary role.",
+      "why": "A clearer button boundary helps the control read as tappable and keeps the hierarchy consistent."
+    }
+  ]
+}

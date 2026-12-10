@@ -1,0 +1,97 @@
+{
+  "screen": "s12",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s12-1",
+      "priority": "P1",
+      "element": "Interview notes — Maya item in the sidebar recent list",
+      "bbox": [
+        22,
+        205,
+        210,
+        36
+      ],
+      "category": "alignment",
+      "problem": "This item is indented about 10px further right than the other list items, whose text starts at x=22.",
+      "fix": "Align its left edge with the other items so the text starts at the same x position.",
+      "why": "A stray indent makes the list look broken and implies a nesting relationship that does not exist."
+    },
+    {
+      "finding_id": "a2-s12-2",
+      "priority": "P1",
+      "element": "Publish button in the top toolbar",
+      "bbox": [
+        1339,
+        10,
+        81,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The light purple label on the saturated purple fill has low contrast, which weakens the screen's primary action.",
+      "fix": "Use a white label on the purple fill, or darken the fill, to reach at least 4.5:1 contrast.",
+      "why": "The primary call to action must be easy to read at a glance."
+    },
+    {
+      "finding_id": "a2-s12-3",
+      "priority": "P1",
+      "element": "Toolbar icons: bold, italic, link, list, image, more",
+      "bbox": [
+        270,
+        16,
+        222,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The icons are small (about 14px) and light grey, with tight spacing and no visible hit areas or labels.",
+      "fix": "Use 32px hit targets with darker icons, and add hover states and tooltips.",
+      "why": "Low-contrast, tiny controls are hard to see and hit, and they slow down core formatting."
+    },
+    {
+      "finding_id": "a2-s12-4",
+      "priority": "hygiene",
+      "element": "Sidebar secondary text such as \"Edited 2h ago\" and the \"RECENT\" label",
+      "bbox": [
+        22,
+        68,
+        80,
+        12
+      ],
+      "category": "contrast",
+      "problem": "The small grey 12px text has weak contrast against the light grey sidebar background.",
+      "fix": "Darken the metadata and label text to a mid-dark grey and increase the size slightly.",
+      "why": "Small, pale text is hard to read and falls short of accessibility contrast."
+    },
+    {
+      "finding_id": "a2-s12-5",
+      "priority": "hygiene",
+      "element": "Top bar right cluster: Saved, avatars MR/JR, share and more icons",
+      "bbox": [
+        1121,
+        12,
+        200,
+        34
+      ],
+      "category": "spacing",
+      "problem": "The 'Saved' status, the avatars, the share button, and the kebab menu are spaced unevenly, and the avatars sit tight against the status text.",
+      "fix": "Use a consistent 12px gap, group the status and avatars together, and separate them from the actions.",
+      "why": "Even spacing and clear grouping make the cluster read as a deliberate set of controls."
+    },
+    {
+      "finding_id": "a2-s12-6",
+      "priority": "hygiene",
+      "element": "Document meta line \"Newsletter · Draft\" and \"412 words · 2 min read\"",
+      "bbox": [
+        509,
+        107,
+        138,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "The draft status is small grey text that is easy to miss, and the word count is similarly faint.",
+      "fix": "Show the Draft status as a badge or in a darker weight, and keep the word count subtle but legible.",
+      "why": "Document state matters before publishing and should be visible."
+    }
+  ]
+}

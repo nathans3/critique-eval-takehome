@@ -1,0 +1,157 @@
+{
+  "screen": "s02",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s02-1",
+      "priority": "P1",
+      "element": "Due date column values (e.g. \"Dec 02, 2026\")",
+      "bbox": [
+        867,
+        274,
+        100,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Due dates are rendered in a very light grey that is much fainter than the Issued dates beside them.",
+      "fix": "Use the same body text colour as the Issued column, and reserve a distinct colour only for overdue dates.",
+      "why": "Due date is key information for invoices and low contrast makes it hard to read and scan."
+    },
+    {
+      "finding_id": "b4-s02-2",
+      "priority": "P1",
+      "element": "\"Partiall...\" tab",
+      "bbox": [
+        547,
+        116,
+        60,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The tab label is truncated with an ellipsis even though there is empty space to its right, and it has uneven spacing before \"Draft\".",
+      "fix": "Show the full label \"Partially paid\" and space all tabs evenly, or move overflow tabs into a \"More\" menu.",
+      "why": "A truncated filter name is ambiguous and inconsistent with the \"Partially paid\" status badge."
+    },
+    {
+      "finding_id": "b4-s02-3",
+      "priority": "P1",
+      "element": "Status filter tabs (All, Paid, Pending, Overdue, Partiall..., Draft)",
+      "bbox": [
+        268,
+        114,
+        410,
+        34
+      ],
+      "category": "clarity",
+      "problem": "Tabs show no counts, so users can't tell how many invoices each status holds.",
+      "fix": "Add count badges to each tab, e.g. \"Overdue 4\".",
+      "why": "Counts help users prioritise and know whether a tab is worth opening."
+    },
+    {
+      "finding_id": "b4-s02-4",
+      "priority": "P1",
+      "element": "\"Filter\" button",
+      "bbox": [
+        1161,
+        163,
+        102,
+        44
+      ],
+      "category": "consistency",
+      "problem": "Filter is a pill-shaped, taller button while the adjacent \"Export CSV\" button has a small-radius rectangle shape and a different height.",
+      "fix": "Give both buttons the same height, radius and padding.",
+      "why": "Mismatched sibling controls look unintentional and weaken the toolbar's coherence."
+    },
+    {
+      "finding_id": "b4-s02-5",
+      "priority": "P1",
+      "element": "\"Filter\" button",
+      "bbox": [
+        1161,
+        163,
+        102,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The Filter button duplicates the status tabs and it is unclear what extra it filters, with no active-filter indication.",
+      "fix": "Show the filter criteria (e.g. date, client, amount) on open and display an applied-count badge when active.",
+      "why": "Overlapping, unexplained controls make users unsure which filtering mechanism to use."
+    },
+    {
+      "finding_id": "b4-s02-6",
+      "priority": "P1",
+      "element": "Invoice table rows",
+      "bbox": [
+        269,
+        260,
+        1134,
+        370
+      ],
+      "category": "clarity",
+      "problem": "Rows have no visible affordance for being clickable and no row actions (view, send, download, more menu).",
+      "fix": "Add hover state, and a trailing actions column with a kebab menu for common actions.",
+      "why": "Users can't tell how to open or act on an invoice."
+    },
+    {
+      "finding_id": "b4-s02-7",
+      "priority": "hygiene",
+      "element": "Table column headers (INVOICE, CLIENT, ISSUED, DUE, AMOUNT, STATUS)",
+      "bbox": [
+        269,
+        222,
+        1134,
+        38
+      ],
+      "category": "clarity",
+      "problem": "Headers have no sort indicators, though dates and amounts are commonly sorted.",
+      "fix": "Add sort arrows on sortable columns and show the current sort.",
+      "why": "Sortability is undiscoverable without a cue."
+    },
+    {
+      "finding_id": "b4-s02-8",
+      "priority": "hygiene",
+      "element": "Status badges (Paid, Pending, Overdue, Partially paid, Draft)",
+      "bbox": [
+        1216,
+        272,
+        97,
+        346
+      ],
+      "category": "sizing",
+      "problem": "Badge text is very small (~11px) and the pale tinted backgrounds give low contrast, especially Draft and Partially paid.",
+      "fix": "Increase text to 12–13px and darken text or background for at least 4.5:1 contrast.",
+      "why": "Status is the key scan target and must be legible."
+    },
+    {
+      "finding_id": "b4-s02-9",
+      "priority": "hygiene",
+      "element": "Pagination / empty area below the table",
+      "bbox": [
+        269,
+        632,
+        1134,
+        268
+      ],
+      "category": "clarity",
+      "problem": "The header says 132 invoices but only 8 rows show with no pagination or load-more control.",
+      "fix": "Add pagination or a rows-per-page control below the table showing the range, e.g. \"1–8 of 132\".",
+      "why": "Users can't reach the remaining invoices or know the list continues."
+    },
+    {
+      "finding_id": "b4-s02-10",
+      "priority": "hygiene",
+      "element": "Search invoices or clients input",
+      "bbox": [
+        268,
+        165,
+        320,
+        40
+      ],
+      "category": "contrast",
+      "problem": "Placeholder text and magnifier icon are light grey on white with low contrast.",
+      "fix": "Darken the placeholder and icon to at least 4.5:1 contrast.",
+      "why": "Faint input hints are harder to read and the field looks disabled."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s10",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s10-1",
+      "priority": "P0",
+      "element": "\"A document is shared with you\" row (label and toggles)",
+      "bbox": [
+        293,
+        442,
+        868,
+        48
+      ],
+      "category": "alignment",
+      "problem": "This row is indented about 10px and its toggles are shifted right, so they no longer line up with the EMAIL/PUSH columns, and the Push toggle pokes past the card's content edge.",
+      "fix": "Remove the indent and offset so the label starts at x=293 and the toggles sit in the same columns as every other row, ending at x=1151.",
+      "why": "Misaligned toggles break the column scan and make it look like the Email and Push values belong to the wrong columns."
+    },
+    {
+      "finding_id": "a3-s10-2",
+      "priority": "P1",
+      "element": "\"Reset to defaults\" and \"Save preferences\" buttons",
+      "bbox": [
+        850,
+        719,
+        301,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Both buttons use the same solid purple fill, so the destructive-ish secondary action competes equally with the primary Save action.",
+      "fix": "Make Reset to defaults a secondary style (outline or text button) and keep Save preferences as the only filled button.",
+      "why": "A clear primary action reduces accidental resets and speeds up the decision."
+    },
+    {
+      "finding_id": "a3-s10-3",
+      "priority": "P1",
+      "element": "Card description \"Choose what Quill tells you about, and where...\"",
+      "bbox": [
+        293,
+        186,
+        594,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The light gray helper text on white has low contrast and is hard to read.",
+      "fix": "Darken the text to a mid-gray around #6B7280 or darker, meeting 4.5:1 contrast.",
+      "why": "This text explains the whole panel, and low contrast makes it easy to miss for many users."
+    },
+    {
+      "finding_id": "a3-s10-4",
+      "priority": "P1",
+      "element": "EMAIL / PUSH column headers",
+      "bbox": [
+        1040,
+        160,
+        114,
+        18
+      ],
+      "category": "alignment",
+      "problem": "The tiny headers are not centered over their toggles and sit far above the first toggle row, separated by section headings.",
+      "fix": "Center each header over its toggle column and repeat them or make them sticky at each section heading.",
+      "why": "Users have to track the column from the top to know which toggle is Email or Push, especially in the lower sections."
+    },
+    {
+      "finding_id": "a3-s10-5",
+      "priority": "hygiene",
+      "element": "Off-state toggles",
+      "bbox": [
+        1051,
+        360,
+        100,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The pale gray off toggles have weak contrast against the white card, so the off state is faint.",
+      "fix": "Darken the off track and add a subtle border so the control boundary is clearly visible.",
+      "why": "Toggle states should be distinguishable at a glance, and a faint track lowers affordance."
+    },
+    {
+      "finding_id": "a3-s10-6",
+      "priority": "hygiene",
+      "element": "Tab bar (Account, Notifications, Billing, Integrations)",
+      "bbox": [
+        268,
+        84,
+        908,
+        32
+      ],
+      "category": "consistency",
+      "problem": "The inactive tab text is gray and small, and the tabs are only subtly differentiated from the active one, with the tab strip left-aligned and unrelated to the card's width.",
+      "fix": "Slightly darken the inactive tabs and increase the active tab's weight and underline thickness.",
+      "why": "Clearer navigation state helps users know where they are in Settings."
+    }
+  ]
+}

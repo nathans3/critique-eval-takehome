@@ -1,0 +1,97 @@
+{
+  "screen": "s08",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s08-1",
+      "priority": "P1",
+      "element": "\"Home city\" label and its input field",
+      "bbox": [
+        40,
+        698,
+        700,
+        168
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Home city\" label and its input is about 70px, far larger than the label-to-input gap for \"Display name\", so the label looks detached from its field.",
+      "fix": "Reduce the gap to match the \"Display name\" spacing (about 20px) so the label sits directly above its input.",
+      "why": "Consistent label-to-field proximity makes it clear which label belongs to which input."
+    },
+    {
+      "finding_id": "a5-s08-2",
+      "priority": "P1",
+      "element": "\"Set up your profile\" heading and subtitle",
+      "bbox": [
+        40,
+        226,
+        640,
+        80
+      ],
+      "category": "hierarchy",
+      "problem": "The screen title is set at the same size and weight as body text, so it doesn't read as a heading and barely differs from the grey subtitle.",
+      "fix": "Make \"Set up your profile\" a larger, bolder heading (about 28–32px semibold) with more space above the subtitle.",
+      "why": "A clear title anchors the page and tells users what the step is for."
+    },
+    {
+      "finding_id": "a5-s08-3",
+      "priority": "P1",
+      "element": "Travel style chips (\"Slow travel\", \"Packed itinerary\", \"Budget\", \"Luxury\")",
+      "bbox": [
+        40,
+        948,
+        612,
+        144
+      ],
+      "category": "clarity",
+      "problem": "The selected chips (\"Slow travel\", \"Budget\") are distinguished only by a faint mint fill and green outline, and the chips give no hint that multiple can be chosen; \"Slow travel\" and \"Packed itinerary\" are also contradictory.",
+      "fix": "Strengthen the selected state with a stronger fill or a checkmark icon, and add a helper like \"Select all that apply\".",
+      "why": "Users need to see at a glance what is selected and whether multi-select is allowed."
+    },
+    {
+      "finding_id": "a5-s08-4",
+      "priority": "P1",
+      "element": "\"Skip for now\" button",
+      "bbox": [
+        40,
+        1540,
+        700,
+        88
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is as tall and nearly as wide as the primary \"Finish setup\" button, with a bold label, so it competes with the primary CTA.",
+      "fix": "Turn \"Skip for now\" into a text-style button or a smaller one with a regular-weight label and no heavy outline.",
+      "why": "A clear primary/secondary difference guides users to the main action and reduces accidental skips."
+    },
+    {
+      "finding_id": "a5-s08-5",
+      "priority": "hygiene",
+      "element": "\"Add photo\" button and \"AM\" avatar",
+      "bbox": [
+        40,
+        356,
+        356,
+        128
+      ],
+      "category": "consistency",
+      "problem": "The \"Add photo\" button has a bold label and different styling from the other outlined controls and the secondary button, and its small size sits oddly beside the large avatar.",
+      "fix": "Align its label weight and border with the other secondary buttons and vertically center it with the avatar using consistent sizing.",
+      "why": "Consistent control styling makes the UI feel cohesive and predictable."
+    },
+    {
+      "finding_id": "a5-s08-6",
+      "priority": "hygiene",
+      "element": "Dropdown arrow in the \"4–7 days\" field",
+      "bbox": [
+        696,
+        1204,
+        24,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The tiny caret is much smaller than the text and hard to see as a dropdown affordance.",
+      "fix": "Replace it with a larger chevron icon (about 20px) in a mid-grey tone.",
+      "why": "A clear affordance shows that the field opens a list and is easier to tap."
+    }
+  ]
+}

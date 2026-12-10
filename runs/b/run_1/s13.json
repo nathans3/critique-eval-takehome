@@ -1,0 +1,142 @@
+{
+  "screen": "s13",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s13-1",
+      "priority": "P0",
+      "element": "\"Unlimit...\" feature list item in the Pro card",
+      "bbox": [
+        575,
+        506,
+        92,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The feature text is truncated to \"Unlimit...\" so users can't tell what the Pro plan includes.",
+      "fix": "Show the full feature text (e.g. \"Unlimited bandwidth\") and let it wrap if needed, or shorten the copy.",
+      "why": "Truncated copy in a plan comparison hides a selling point and looks broken."
+    },
+    {
+      "finding_id": "b1-s13-2",
+      "priority": "P1",
+      "element": "Pro price \"$20 / month\"",
+      "bbox": [
+        575,
+        318,
+        70,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The Pro price is small body-size text, while Hobby's \"$0\" and Enterprise's \"Custom\" are large, so the featured plan has the weakest price.",
+      "fix": "Render \"$20\" in the same large bold style as \"$0\" with a smaller \"/ month\" suffix.",
+      "why": "Price is the main thing users compare, and it needs a consistent, prominent treatment across cards."
+    },
+    {
+      "finding_id": "b1-s13-3",
+      "priority": "P1",
+      "element": "Pricing cards (Hobby, Pro, Enterprise) layout",
+      "bbox": [
+        180,
+        244,
+        1080,
+        371
+      ],
+      "category": "alignment",
+      "problem": "Cards differ in height and top offset, and the buttons and feature lists start at different y positions (439, 418, 443), so rows don't line up.",
+      "fix": "Use a consistent grid with equal card heights and fixed-height price and description blocks so buttons and feature lists align across cards.",
+      "why": "Misaligned rows make side-by-side comparison harder and look unpolished."
+    },
+    {
+      "finding_id": "b1-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "It is pill-shaped and 44px tall, while \"Start free\" is a 36px button with small radius, so the secondary buttons look inconsistent.",
+      "fix": "Use the same height and corner radius for all outline buttons across cards.",
+      "why": "Inconsistent controls suggest different meanings and weaken the system's polish."
+    },
+    {
+      "finding_id": "b1-s13-5",
+      "priority": "P1",
+      "element": "Pro card's \"Most popular\" badge",
+      "bbox": [
+        770,
+        281,
+        95,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The badge is a very pale gray pill with small text, barely distinguishable from the white card.",
+      "fix": "Give the badge a stronger fill (e.g. dark or brand color with white text) or a visible border, and slightly larger text.",
+      "why": "The recommended-plan signal should be noticeable at a glance."
+    },
+    {
+      "finding_id": "b1-s13-6",
+      "priority": "P1",
+      "element": "Card descriptions and \"/ month\" text in light gray",
+      "bbox": [
+        207,
+        366,
+        223,
+        18
+      ],
+      "category": "contrast",
+      "problem": "Small light-gray secondary text (descriptions, \"/ month\", footnote) has low contrast against white.",
+      "fix": "Darken the secondary text to at least a 4.5:1 contrast ratio and bump size to 14–15px.",
+      "why": "Low-contrast small text is hard to read and fails accessibility guidelines."
+    },
+    {
+      "finding_id": "b1-s13-7",
+      "priority": "hygiene",
+      "element": "Footnote \"All plans include global edge network...\"",
+      "bbox": [
+        472,
+        646,
+        496,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The footnote is small, light, and floats with a large empty area below, so key shared benefits are easy to miss.",
+      "fix": "Increase its size or contrast and consider adding a divider or comparison link beneath.",
+      "why": "Shared inclusions help justify the plans, but they're currently under-emphasised."
+    },
+    {
+      "finding_id": "b1-s13-8",
+      "priority": "hygiene",
+      "element": "Top nav links \"Product\", \"Docs\", \"Customers\"",
+      "bbox": [
+        215,
+        26,
+        274,
+        20
+      ],
+      "category": "contrast",
+      "problem": "Inactive nav links are light gray and small, with only weight to mark \"Pricing\" as active.",
+      "fix": "Darken inactive links and add an underline or indicator for the active \"Pricing\" link.",
+      "why": "Clear current-location cues and legible links improve navigation."
+    },
+    {
+      "finding_id": "b1-s13-9",
+      "priority": "hygiene",
+      "element": "Card spacing between price/description and button",
+      "bbox": [
+        207,
+        385,
+        293,
+        36
+      ],
+      "category": "spacing",
+      "problem": "The gap between description and button varies per card (Hobby and Enterprise have extra gap, while Pro is tight).",
+      "fix": "Standardise vertical spacing between description, button and feature list across all cards.",
+      "why": "Consistent rhythm makes the cards feel like one system."
+    }
+  ]
+}

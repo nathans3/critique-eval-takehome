@@ -1,0 +1,157 @@
+{
+  "screen": "s05",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s05-1",
+      "priority": "P0",
+      "element": "Continue with Google button",
+      "bbox": [
+        952,
+        256,
+        416,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "The Google button is styled identically to the primary \"Create account\" button, with the same solid green fill and white text, and has no Google logo.",
+      "fix": "Make the Google button secondary (white with border and Google logo) and keep the solid green fill only for \"Create account\".",
+      "why": "Two equal primary actions compete, and the missing logo makes the provider less recognisable, which slows the decision."
+    },
+    {
+      "finding_id": "b5-s05-2",
+      "priority": "P1",
+      "element": "Password label and input spacing",
+      "bbox": [
+        952,
+        522,
+        416,
+        86
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Password\" label and its input is about 30px, much larger than the other fields' roughly 8px, so the label looks detached.",
+      "fix": "Reduce the label-to-input gap to match Full name and Email, or put the hint directly under the label.",
+      "why": "Inconsistent spacing breaks the form rhythm and weakens the label-field association."
+    },
+    {
+      "finding_id": "b5-s05-3",
+      "priority": "P1",
+      "element": "Password input",
+      "bbox": [
+        952,
+        567,
+        416,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field has no show/hide toggle, and the requirement hint sits below it in small grey text, duplicating the placeholder.",
+      "fix": "Add an eye icon toggle with an accessible label and merge the hint and placeholder into one clear rule.",
+      "why": "Users can't verify what they typed and may miss the requirements until after an error."
+    },
+    {
+      "finding_id": "b5-s05-4",
+      "priority": "P1",
+      "element": "Input placeholders (Alex Morgan, you@example.com, At least 8 characters)",
+      "bbox": [
+        952,
+        384,
+        416,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The placeholder text is light grey on white with low contrast, and the field borders are faint.",
+      "fix": "Darken placeholder text to at least 4.5:1 contrast and strengthen the input borders.",
+      "why": "Low-contrast fields are hard to see and read, especially for low-vision users."
+    },
+    {
+      "finding_id": "b5-s05-5",
+      "priority": "P1",
+      "element": "Quote \"The best trip I've taken in years.\" — Hannah, Lisbon",
+      "bbox": [
+        48,
+        833,
+        337,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The small, semi-transparent light text sits on the brighter green at the bottom of the gradient, so contrast is weak.",
+      "fix": "Increase the text size and opacity or darken the gradient behind the quote.",
+      "why": "The testimonial is social proof, and it's hard to read as is."
+    },
+    {
+      "finding_id": "b5-s05-6",
+      "priority": "P1",
+      "element": "Terms and Privacy Policy line",
+      "bbox": [
+        1000,
+        714,
+        320,
+        16
+      ],
+      "category": "clarity",
+      "problem": "\"Terms\" and \"Privacy Policy\" appear as plain text with no link styling, and the text is tiny.",
+      "fix": "Style them as underlined or green links and increase the text size to 13–14px.",
+      "why": "Users can't tell the legal documents are clickable."
+    },
+    {
+      "finding_id": "b5-s05-7",
+      "priority": "P1",
+      "element": "Form column vertical placement",
+      "bbox": [
+        952,
+        170,
+        416,
+        562
+      ],
+      "category": "alignment",
+      "problem": "The form block sits low with a large empty area above it and does not align with the left panel's headline or logo.",
+      "fix": "Center the form vertically, or align its top edge to a shared grid with the left content.",
+      "why": "The unbalanced layout makes the two panels feel disconnected."
+    },
+    {
+      "finding_id": "b5-s05-8",
+      "priority": "hygiene",
+      "element": "\"Sign in\" link and \"Already have one?\" line",
+      "bbox": [
+        952,
+        209,
+        168,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The sign-in prompt is small and tight under the heading, with little space between them, and the link is only distinguished by bold green.",
+      "fix": "Add more spacing under the heading and underline the link or enlarge it slightly.",
+      "why": "Returning users need to find the sign-in route easily."
+    },
+    {
+      "finding_id": "b5-s05-9",
+      "priority": "hygiene",
+      "element": "Fernway logo mark",
+      "bbox": [
+        48,
+        48,
+        26,
+        26
+      ],
+      "category": "clarity",
+      "problem": "The logo mark is a blank white rounded square with no glyph.",
+      "fix": "Use the actual brand icon in the mark.",
+      "why": "A blank placeholder looks unfinished and weakens brand recognition."
+    },
+    {
+      "finding_id": "b5-s05-10",
+      "priority": "hygiene",
+      "element": "\"or with email\" divider",
+      "bbox": [
+        952,
+        321,
+        416,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The divider lines are extremely faint and the label is small.",
+      "fix": "Darken the rules slightly and set the label at 13–14px.",
+      "why": "A faint divider weakens the separation between the social and email sign-up options."
+    }
+  ]
+}

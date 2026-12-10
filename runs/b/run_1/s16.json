@@ -1,0 +1,142 @@
+{
+  "screen": "s16",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s16-1",
+      "priority": "P1",
+      "element": "Password field placeholder dots",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field shows grey dots that look like a filled-in value, so it's unclear whether it is empty or prefilled.",
+      "fix": "Leave the field empty or use a text placeholder like 'Enter your password', and add a show/hide toggle.",
+      "why": "Users may skip typing or be unsure the field needs input, and there is no way to check what they typed."
+    },
+    {
+      "finding_id": "b1-s16-2",
+      "priority": "P1",
+      "element": "Email and Password input borders",
+      "bbox": [
+        553,
+        464,
+        334,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The light grey input borders are very faint against the white card and off-white background.",
+      "fix": "Darken the border to a mid grey with at least 3:1 contrast against the card.",
+      "why": "Users need to see clearly where the fields are and where they can type."
+    },
+    {
+      "finding_id": "b1-s16-3",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        17
+      ],
+      "category": "clarity",
+      "problem": "The link is small, bold dark text with no underline or colour, so it looks like a label rather than a link.",
+      "fix": "Style it as a link with an accent colour or underline, and enlarge the tap target.",
+      "why": "Users who are locked out must spot it quickly to recover."
+    },
+    {
+      "finding_id": "b1-s16-4",
+      "priority": "P1",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        590,
+        703,
+        260,
+        19
+      ],
+      "category": "clarity",
+      "problem": "The link is only distinguished by weight, with no link colour or underline, and it sits far below the card in small text.",
+      "fix": "Add an underline or accent colour and bring it closer to the card.",
+      "why": "New users need a clear path to sign up."
+    },
+    {
+      "finding_id": "b1-s16-5",
+      "priority": "P1",
+      "element": "\"Continue with GitHub\" button",
+      "bbox": [
+        553,
+        340,
+        334,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The button has no GitHub logo, so it is only recognisable by its text, and it looks like a plain secondary button.",
+      "fix": "Add the GitHub mark to the left of the label.",
+      "why": "A recognisable icon speeds up scanning of the social sign-in option."
+    },
+    {
+      "finding_id": "b1-s16-6",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        404,
+        334,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The divider lines and the small light-grey 'or' text are very faint.",
+      "fix": "Darken the text and lines slightly.",
+      "why": "The separation between the two sign-in methods should still be visible for low-vision users."
+    },
+    {
+      "finding_id": "b1-s16-7",
+      "priority": "hygiene",
+      "element": "Email placeholder \"you@company.com\"",
+      "bbox": [
+        566,
+        475,
+        130,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The grey placeholder text has low contrast against the white field.",
+      "fix": "Darken the placeholder to meet 4.5:1 contrast.",
+      "why": "Faint text is hard to read and can be mistaken for a disabled field."
+    },
+    {
+      "finding_id": "b1-s16-8",
+      "priority": "hygiene",
+      "element": "Subtitle \"Welcome back. Pick up where you left off.\"",
+      "bbox": [
+        584,
+        297,
+        272,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The subtitle is small and light grey, and it adds little useful information.",
+      "fix": "Increase the size or contrast slightly, or shorten the copy.",
+      "why": "It improves readability without competing with the heading."
+    },
+    {
+      "finding_id": "b1-s16-9",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark",
+      "bbox": [
+        654,
+        178,
+        26,
+        26
+      ],
+      "category": "consistency",
+      "problem": "The logo is a plain dark square with no glyph, and the brand name repeats in the 'Sign in to Stackhouse' heading just below.",
+      "fix": "Use the real logo mark, and consider a simpler heading like 'Sign in'.",
+      "why": "The placeholder looks unfinished and the repeated name is redundant."
+    }
+  ]
+}

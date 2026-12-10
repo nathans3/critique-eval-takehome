@@ -1,0 +1,97 @@
+{
+  "screen": "s13",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s13-1",
+      "priority": "P0",
+      "element": "Pro card price line \"$20 / month\"",
+      "bbox": [
+        575,
+        318,
+        80,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The Pro price is tiny body-size text, while Hobby's \"$0\" and Enterprise's \"Custom\" are large and bold, so the featured plan's most important number is the weakest.",
+      "fix": "Render \"$20\" at the same large bold size as \"$0\" and \"Custom\", with a small \"/ month\" suffix.",
+      "why": "Price is the main thing people compare on a pricing page, and the recommended plan should not be the hardest to read."
+    },
+    {
+      "finding_id": "a1-s13-2",
+      "priority": "P0",
+      "element": "Pro feature \"Unlimit...\"",
+      "bbox": [
+        575,
+        507,
+        82,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The feature text is truncated with an ellipsis, so the user cannot tell what is included.",
+      "fix": "Show the full feature text (e.g. \"Unlimited deployments\") and let it wrap if needed.",
+      "why": "Truncated plan features hide what the customer is paying for and look like a bug."
+    },
+    {
+      "finding_id": "a1-s13-3",
+      "priority": "P1",
+      "element": "Pricing cards (Hobby, Pro, Enterprise) layout",
+      "bbox": [
+        180,
+        244,
+        1080,
+        371
+      ],
+      "category": "alignment",
+      "problem": "The cards have different heights, and the descriptions, buttons and feature lists start at different y-positions across cards (buttons at 421, 400, 421).",
+      "fix": "Use a consistent internal structure with fixed-height price/description blocks and equal-height cards so buttons and lists line up.",
+      "why": "Misaligned rows make the plans hard to compare side by side."
+    },
+    {
+      "finding_id": "a1-s13-4",
+      "priority": "P1",
+      "element": "\"Contact sales\" button",
+      "bbox": [
+        940,
+        421,
+        293,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The button is pill-shaped and taller than the other buttons, which are 36px tall with small rounded corners.",
+      "fix": "Match the 36px height and corner radius of the \"Start free\" button.",
+      "why": "Inconsistent button styling suggests different component sets and weakens polish."
+    },
+    {
+      "finding_id": "a1-s13-5",
+      "priority": "P1",
+      "element": "\"Start free\" and \"Contact sales\" outline buttons",
+      "bbox": [
+        207,
+        421,
+        293,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The pale gray hairline borders on the white outline buttons are barely visible, so they look less like buttons.",
+      "fix": "Use a darker border (e.g. a mid-gray) or a light tinted fill.",
+      "why": "Clear affordances matter for the main call to action on each plan."
+    },
+    {
+      "finding_id": "a1-s13-6",
+      "priority": "hygiene",
+      "element": "Empty area below footnote \"All plans include...\"",
+      "bbox": [
+        0,
+        680,
+        1440,
+        220
+      ],
+      "category": "spacing",
+      "problem": "The content ends at about 670px, leaving a large blank area, and the footnote is small, low-contrast gray text.",
+      "fix": "Add content such as an FAQ or comparison, or vertically balance the layout, and darken the footnote text.",
+      "why": "Dead space makes the page feel unfinished, and the footnote information is easy to miss."
+    }
+  ]
+}

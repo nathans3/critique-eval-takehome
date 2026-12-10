@@ -1,0 +1,97 @@
+{
+  "screen": "s04",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s04-1",
+      "priority": "P1",
+      "element": "Resend and Revoke actions in Pending invitations",
+      "bbox": [
+        786,
+        570,
+        164,
+        86
+      ],
+      "category": "clarity",
+      "problem": "Resend and Revoke are identical plain bold text with no button affordance, and the destructive Revoke looks the same as the safe Resend.",
+      "fix": "Style Resend as a secondary/link button and Revoke as a distinct destructive (red) text button, with more spacing between them.",
+      "why": "Users can't tell these are clickable or distinguish a safe action from a destructive one, risking accidental revokes."
+    },
+    {
+      "finding_id": "a5-s04-2",
+      "priority": "P1",
+      "element": "Pending invitations card header",
+      "bbox": [
+        269,
+        498,
+        703,
+        50
+      ],
+      "category": "hierarchy",
+      "problem": "The 'Pending invitations' title is regular weight and small, while 'Members' is bold and larger, so sibling sections look inconsistent and the title reads like body text.",
+      "fix": "Use the same heading style as 'Members' and add a count such as '2 pending'.",
+      "why": "Matching section headers make the page structure scannable and consistent."
+    },
+    {
+      "finding_id": "a5-s04-3",
+      "priority": "P1",
+      "element": "Role badges (Owner, Admin, Accountant, Member)",
+      "bbox": [
+        820,
+        182,
+        90,
+        282
+      ],
+      "category": "alignment",
+      "problem": "The pills are right-aligned with varying widths, so their left edges are ragged, and the pale gray fill has little contrast against the white card and no differentiation between roles.",
+      "fix": "Use a fixed-width column or left-align the badges, and give the background a slightly darker tint.",
+      "why": "Ragged badges and weak contrast make roles harder to scan down the list."
+    },
+    {
+      "finding_id": "a5-s04-4",
+      "priority": "P1",
+      "element": "Role select dropdown in Invite a teammate",
+      "bbox": [
+        1008,
+        295,
+        377,
+        40
+      ],
+      "category": "consistency",
+      "problem": "The dropdown arrow is tiny and tucked at the far edge, and the field's visual style differs slightly from the email input.",
+      "fix": "Use a larger, clearer chevron with consistent padding and the same border and height as the email input.",
+      "why": "A small arrow weakens the cue that this is a dropdown and makes the form feel inconsistent."
+    },
+    {
+      "finding_id": "a5-s04-5",
+      "priority": "hygiene",
+      "element": "Three-dot overflow menu icons in Members rows",
+      "bbox": [
+        928,
+        184,
+        16,
+        280
+      ],
+      "category": "sizing",
+      "problem": "The kebab icons are small, with a tiny hit target and no visible hover boundary or label.",
+      "fix": "Wrap each in a 32–40px button with a hover state and an aria-label.",
+      "why": "Small targets are hard to click and hide the per-member actions."
+    },
+    {
+      "finding_id": "a5-s04-6",
+      "priority": "hygiene",
+      "element": "Invite a teammate panel",
+      "bbox": [
+        989,
+        106,
+        415,
+        300
+      ],
+      "category": "alignment",
+      "problem": "The invite card has a square-cornered, differently styled border compared with the rounded cards on the left, and its top and heading padding differ from Members.",
+      "fix": "Apply the same corner radius, border color, and header padding as the Members card.",
+      "why": "Consistent card styling makes the page look cohesive."
+    }
+  ]
+}

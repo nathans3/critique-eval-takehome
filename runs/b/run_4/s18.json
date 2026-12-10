@@ -1,0 +1,157 @@
+{
+  "screen": "s18",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s18-1",
+      "priority": "P0",
+      "element": "\"Continue shopping\" button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is styled identically to the primary \"Checkout\" button, with the same fill, size and weight.",
+      "fix": "Restyle it as a secondary action (outline or text button) and keep the solid fill for Checkout only.",
+      "why": "Two equal-weight buttons make the main action ambiguous and invite mis-taps on the wrong one."
+    },
+    {
+      "finding_id": "b4-s18-2",
+      "priority": "P1",
+      "element": "Sourdough loaf card",
+      "bbox": [
+        40,
+        436,
+        700,
+        206
+      ],
+      "category": "consistency",
+      "problem": "This card has square corners while the other two cart cards are rounded.",
+      "fix": "Apply the same corner radius to all cart cards.",
+      "why": "The inconsistency looks like a bug and weakens trust in the product."
+    },
+    {
+      "finding_id": "b4-s18-3",
+      "priority": "P1",
+      "element": "Quantity steppers on tomatoes row vs other rows",
+      "bbox": [
+        219,
+        326,
+        171,
+        64
+      ],
+      "category": "consistency",
+      "problem": "The tomatoes stepper has smaller, narrower buttons (about 43px wide) than the 63px buttons on the bread and milk rows, so the controls are misaligned.",
+      "fix": "Use one stepper component with the same button size and width in every row.",
+      "why": "Mismatched controls look broken and make the tap targets inconsistent."
+    },
+    {
+      "finding_id": "b4-s18-4",
+      "priority": "P1",
+      "element": "Minus/plus stepper buttons",
+      "bbox": [
+        219,
+        326,
+        171,
+        64
+      ],
+      "category": "sizing",
+      "problem": "The tomato minus button is about 43px wide, below the 44px minimum touch target, and the buttons have thin, faint borders.",
+      "fix": "Make every stepper button at least 44×44px with a clearer border.",
+      "why": "Small, low-visibility targets cause mis-taps when changing quantity."
+    },
+    {
+      "finding_id": "b4-s18-5",
+      "priority": "P1",
+      "element": "Cart items (no remove control)",
+      "bbox": [
+        40,
+        208,
+        700,
+        662
+      ],
+      "category": "clarity",
+      "problem": "There is no visible way to remove an item, and the minus button at quantity 1 is ambiguous (does it delete the item?).",
+      "fix": "Add a labelled remove or trash action, or show a trash icon in place of minus at quantity 1.",
+      "why": "Users need a clear way to delete an item without guessing."
+    },
+    {
+      "finding_id": "b4-s18-6",
+      "priority": "P1",
+      "element": "\"Add £11.55 more for free delivery.\" note",
+      "bbox": [
+        40,
+        1138,
+        380,
+        30
+      ],
+      "category": "hierarchy",
+      "problem": "The free-delivery nudge is small grey text sitting below the summary and detached from the Delivery line.",
+      "fix": "Move it into the summary card near Delivery, or turn it into a progress banner with stronger contrast.",
+      "why": "It is a useful incentive that is easy to miss and is not tied to the cost it affects."
+    },
+    {
+      "finding_id": "b4-s18-7",
+      "priority": "P1",
+      "element": "Status bar icon at top right",
+      "bbox": [
+        700,
+        32,
+        38,
+        24
+      ],
+      "category": "clarity",
+      "problem": "The battery icon is an empty rounded outline with no fill or other status icons.",
+      "fix": "Use a standard status bar with a recognisable battery level, signal and wifi.",
+      "why": "An empty-looking battery reads as an error state and distracts from the screen."
+    },
+    {
+      "finding_id": "b4-s18-8",
+      "priority": "hygiene",
+      "element": "Item weight labels (500 g, 800 g, 1 L)",
+      "bbox": [
+        219,
+        280,
+        70,
+        24
+      ],
+      "category": "contrast",
+      "problem": "The light grey secondary text is small and low in contrast on white.",
+      "fix": "Darken the grey to meet 4.5:1 contrast and nudge the size up.",
+      "why": "Pack size is key product info and should be easy to read."
+    },
+    {
+      "finding_id": "b4-s18-9",
+      "priority": "hygiene",
+      "element": "Back arrow at top left",
+      "bbox": [
+        52,
+        116,
+        32,
+        40
+      ],
+      "category": "sizing",
+      "problem": "The icon-only back chevron is small with a thin stroke, and its touch area is not visibly 44px.",
+      "fix": "Enlarge the hit area to at least 44×44px and thicken the stroke slightly.",
+      "why": "A small icon-only control is harder to find and tap, especially one-handed."
+    },
+    {
+      "finding_id": "b4-s18-10",
+      "priority": "hygiene",
+      "element": "Empty space above the bottom action bar",
+      "bbox": [
+        0,
+        1180,
+        780,
+        200
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the summary from the sticky buttons, so the total feels disconnected from Checkout.",
+      "fix": "Tighten the layout or place the summary directly above the action bar.",
+      "why": "Grouping related totals and actions makes the decision flow easier to follow."
+    }
+  ]
+}

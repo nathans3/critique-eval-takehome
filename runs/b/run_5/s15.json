@@ -1,0 +1,157 @@
+{
+  "screen": "s15",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on api-gateway",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is faded with pale red text on a pale red fill, so it looks disabled and is the hardest badge to read.",
+      "fix": "Use full-strength red text (e.g. #B91C1C) on a light red fill with at least 4.5:1 contrast, matching the other badges.",
+      "why": "Failed is the one status that needs attention, and it currently reads as the least important."
+    },
+    {
+      "finding_id": "b5-s15-2",
+      "priority": "P1",
+      "element": "Project name \"marketi...\" in first row",
+      "bbox": [
+        331,
+        178,
+        66,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The project name is truncated even though there is plenty of free space in the row, and it conflicts with the full name \"marketing-site-v2\" in Recent activity.",
+      "fix": "Let the name use the available row width and only truncate with a tooltip when it truly overflows.",
+      "why": "Users can't identify the project and can't match it to the activity feed."
+    },
+    {
+      "finding_id": "b5-s15-3",
+      "priority": "P1",
+      "element": "dashboard-app row",
+      "bbox": [
+        269,
+        299,
+        687,
+        93
+      ],
+      "category": "spacing",
+      "problem": "The row is about 40px taller than the others, leaving a blank gap below its content and breaking the list rhythm.",
+      "fix": "Remove the extra height and use the same 68px row height as the others.",
+      "why": "Inconsistent row heights look like a bug and make the list harder to scan."
+    },
+    {
+      "finding_id": "b5-s15-4",
+      "priority": "P1",
+      "element": "Three-dot row menu buttons",
+      "bbox": [
+        910,
+        186,
+        20,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The icon-only kebab buttons have no label and a small hit area, and it is unclear what actions they offer.",
+      "fix": "Add an aria-label and tooltip such as \"Project actions\", and enlarge the hit area to at least 32px.",
+      "why": "Icon-only controls with small targets are easy to miss and hard to click."
+    },
+    {
+      "finding_id": "b5-s15-5",
+      "priority": "P1",
+      "element": "Recent activity list",
+      "bbox": [
+        992,
+        331,
+        400,
+        68
+      ],
+      "category": "hierarchy",
+      "problem": "The activity items are small, light gray plain text with no timestamps, icons, or links, and the failed build looks the same as the successful deploys.",
+      "fix": "Add status icons, timestamps, and links to the project, and highlight the failure in red.",
+      "why": "Users can't tell when things happened or which events need action."
+    },
+    {
+      "finding_id": "b5-s15-6",
+      "priority": "P1",
+      "element": "Usage progress bars",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The bars have no percentage and no warning color, and the bar widths don't clearly match the values (312 GB of 1 TB is about 30%, while 1,840 of 6,000 is about 31%).",
+      "fix": "Show a percentage label and add warning colors near the limit.",
+      "why": "Users can't quickly see how close they are to their limits."
+    },
+    {
+      "finding_id": "b5-s15-7",
+      "priority": "P1",
+      "element": "Avatar letter tiles (M, D, D, A, B, S)",
+      "bbox": [
+        287,
+        180,
+        32,
+        32
+      ],
+      "category": "clarity",
+      "problem": "The identical gray letter tiles carry no distinguishing color, and docs and dashboard-app both show \"D\".",
+      "fix": "Use unique colors per project or real project icons.",
+      "why": "The tiles add no differentiation, so the rows are harder to scan."
+    },
+    {
+      "finding_id": "b5-s15-8",
+      "priority": "P1",
+      "element": "\"Sorted by last deploy\" label",
+      "bbox": [
+        801,
+        125,
+        138,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sort is shown as static gray text that looks changeable but isn't interactive, and the list order doesn't match it (api-gateway \"yesterday\" is placed before blog \"3d ago\", which is correct, but there is no way to change the sort).",
+      "fix": "Turn it into a sort dropdown with a chevron, or style it clearly as a static caption.",
+      "why": "Static text that looks like a control confuses users."
+    },
+    {
+      "finding_id": "b5-s15-9",
+      "priority": "hygiene",
+      "element": "Search projects input",
+      "bbox": [
+        1001,
+        28,
+        260,
+        40
+      ],
+      "category": "consistency",
+      "problem": "The input has a very light border and light placeholder text, and it is 40px tall vs the 36px New project button, so the two are misaligned.",
+      "fix": "Darken the border and placeholder slightly and match the heights of the input and button.",
+      "why": "Consistent sizing and contrast make the header controls look polished and easier to find."
+    },
+    {
+      "finding_id": "b5-s15-10",
+      "priority": "hygiene",
+      "element": "Sidebar logo mark and nav icons",
+      "bbox": [
+        20,
+        20,
+        26,
+        26
+      ],
+      "category": "consistency",
+      "problem": "The logo mark is a blank dark square, and the nav icons are light gray, so the active-state highlight is subtle.",
+      "fix": "Add the real logo glyph and strengthen the active-item styling and icon contrast.",
+      "why": "A clear brand mark and active state improve orientation."
+    }
+  ]
+}

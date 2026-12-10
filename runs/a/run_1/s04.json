@@ -1,0 +1,97 @@
+{
+  "screen": "s04",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s04-1",
+      "priority": "P1",
+      "element": "\"Resend\" and \"Revoke\" actions in Pending invitations",
+      "bbox": [
+        786,
+        570,
+        164,
+        86
+      ],
+      "category": "clarity",
+      "problem": "Resend and Revoke are plain bold text with identical styling, so they don't look clickable and the destructive Revoke isn't distinguished from the safe Resend.",
+      "fix": "Style them as proper text or ghost buttons, with Resend as a link-style action and Revoke in a destructive color or behind a confirmation.",
+      "why": "Users need to recognise these as actions and avoid revoking an invite by accident."
+    },
+    {
+      "finding_id": "a1-s04-2",
+      "priority": "P1",
+      "element": "\"Pending invitations\" card header",
+      "bbox": [
+        269,
+        498,
+        703,
+        50
+      ],
+      "category": "hierarchy",
+      "problem": "The header is regular weight and smaller than the bold \"Members\" header, so these two sibling cards look inconsistent.",
+      "fix": "Use the same semibold heading style as \"Members\" and add a count such as \"2 pending\".",
+      "why": "Matching headers make the page structure scannable and show both lists are the same level."
+    },
+    {
+      "finding_id": "a1-s04-3",
+      "priority": "P1",
+      "element": "Role dropdown showing \"Member\"",
+      "bbox": [
+        1008,
+        295,
+        377,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The dropdown caret is tiny and faint, so the field barely reads as a select.",
+      "fix": "Use a larger, darker chevron aligned to the right padding.",
+      "why": "A clear affordance tells users they can choose a different role before inviting."
+    },
+    {
+      "finding_id": "a1-s04-4",
+      "priority": "hygiene",
+      "element": "Role badges (Owner, Admin, Accountant, Member)",
+      "bbox": [
+        820,
+        183,
+        86,
+        280
+      ],
+      "category": "alignment",
+      "problem": "The badges have different widths and sit right-aligned, so their left edges are ragged and the role column is hard to scan.",
+      "fix": "Give the badges a fixed min-width or a left-aligned role column.",
+      "why": "Aligned columns make comparing roles faster."
+    },
+    {
+      "finding_id": "a1-s04-5",
+      "priority": "hygiene",
+      "element": "Kebab menu icons (⋮) on member rows",
+      "bbox": [
+        928,
+        184,
+        16,
+        280
+      ],
+      "category": "sizing",
+      "problem": "The three-dot icons are small, with a hit target of only about 16px and no visible button boundary.",
+      "fix": "Wrap each in a 32–40px icon button with hover state and tooltip.",
+      "why": "A larger target is easier to click and more discoverable."
+    },
+    {
+      "finding_id": "a1-s04-6",
+      "priority": "hygiene",
+      "element": "Invite a teammate card",
+      "bbox": [
+        989,
+        106,
+        415,
+        300
+      ],
+      "category": "consistency",
+      "problem": "The card has square corners and a different border treatment, while the Members and Pending cards have rounded corners.",
+      "fix": "Apply the same corner radius and border style to all cards.",
+      "why": "Consistent surfaces make the page feel cohesive."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s12",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s12-1",
+      "priority": "P1",
+      "element": "\"Interview notes — Maya\" item in the Recent sidebar list",
+      "bbox": [
+        22,
+        206,
+        170,
+        36
+      ],
+      "category": "alignment",
+      "problem": "This item is indented about 10px further than the other sidebar items, so its left edge does not line up with them.",
+      "fix": "Align its text to the same 22px left edge as the other list items.",
+      "why": "Stray indentation looks like a bug and suggests a nesting or hierarchy that doesn't exist."
+    },
+    {
+      "finding_id": "a4-s12-2",
+      "priority": "P1",
+      "element": "\"Publish\" button in top bar",
+      "bbox": [
+        1339,
+        10,
+        81,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is light lavender on a mid-purple fill, which gives low contrast on the screen's primary action.",
+      "fix": "Use white label text, or a darker purple fill, to reach at least 4.5:1 contrast.",
+      "why": "A primary CTA with a faint label looks disabled and is harder to read."
+    },
+    {
+      "finding_id": "a4-s12-3",
+      "priority": "P1",
+      "element": "Top bar right cluster: \"Saved\" status, MR/JR avatars, share icon, more icon",
+      "bbox": [
+        1120,
+        10,
+        200,
+        36
+      ],
+      "category": "spacing",
+      "problem": "The 'Saved' text sits tight against the avatars, and the gaps between the avatars, share button and more icon are uneven and unrelated to each other.",
+      "fix": "Group status and avatars with consistent 8px gaps, and separate them from the action buttons with a larger, uniform gap.",
+      "why": "Uneven spacing makes the cluster look cluttered and blurs which items are status and which are actions."
+    },
+    {
+      "finding_id": "a4-s12-4",
+      "priority": "P1",
+      "element": "Formatting toolbar icons (B, I, link, list, image, more)",
+      "bbox": [
+        272,
+        16,
+        214,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The icons are small, about 14–16px, with no visible button bounds, so the click targets are small and hard to tell apart; the italic and bold glyphs are tiny.",
+      "fix": "Give each icon a 32–36px hit area with hover and active states, and bump the glyphs to about 18px.",
+      "why": "Small, unbounded targets are harder to hit and don't read as interactive."
+    },
+    {
+      "finding_id": "a4-s12-5",
+      "priority": "hygiene",
+      "element": "Metadata text: \"Newsletter · Draft\" and \"412 words · 2 min read\"",
+      "bbox": [
+        509,
+        106,
+        108,
+        18
+      ],
+      "category": "contrast",
+      "problem": "This small gray text is about 13px and low in contrast against the white background.",
+      "fix": "Darken the gray to at least 4.5:1 contrast and make the text about 14px.",
+      "why": "Small, pale text is hard to read, and the draft status is useful to see."
+    },
+    {
+      "finding_id": "a4-s12-6",
+      "priority": "hygiene",
+      "element": "Sidebar date lines (\"Edited 2h ago\", etc.) and \"RECENT\" label",
+      "bbox": [
+        22,
+        67,
+        150,
+        285
+      ],
+      "category": "contrast",
+      "problem": "The secondary text is small gray on a light gray sidebar, and the active item's lavender highlight is barely distinguishable from the other rows.",
+      "fix": "Darken the secondary text and strengthen the active-row background or add an accent bar.",
+      "why": "Weak contrast makes the list harder to scan and the current document harder to identify."
+    }
+  ]
+}

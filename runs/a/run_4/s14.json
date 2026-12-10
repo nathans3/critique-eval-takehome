@@ -1,0 +1,97 @@
+{
+  "screen": "s14",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s14-1",
+      "priority": "P0",
+      "element": "Hero subtitle paragraph \"Stackhouse builds, previews and deploys every commit...\"",
+      "bbox": [
+        180,
+        313,
+        475,
+        80
+      ],
+      "category": "contrast",
+      "problem": "The light gray text on white has very low contrast, so the main value explanation is hard to read.",
+      "fix": "Darken the text to a mid-dark slate, around #4B5563 or darker, to reach at least 4.5:1 contrast.",
+      "why": "This is the only copy that explains the product, and low contrast makes it easy to miss."
+    },
+    {
+      "finding_id": "a4-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both CTAs are identical solid dark buttons, so there is no clear primary action.",
+      "fix": "Make \"Read the docs\" a secondary style, such as an outline or ghost button, and keep \"Deploy now\" solid.",
+      "why": "Equal weight makes users decide between actions and dilutes the main conversion path."
+    },
+    {
+      "finding_id": "a4-s14-3",
+      "priority": "P1",
+      "element": "Terminal code block, first line \"$ stackhouse deploy\"",
+      "bbox": [
+        791,
+        268,
+        160,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The command line is dim gray on near-black and the small mono text is barely legible.",
+      "fix": "Lighten the command text and increase the terminal font size slightly.",
+      "why": "The command is the key action the demo illustrates, so it should be readable."
+    },
+    {
+      "finding_id": "a4-s14-4",
+      "priority": "P1",
+      "element": "Terminal code block",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "alignment",
+      "problem": "The terminal is vertically centered against the hero text and floats with a loose gap, so it looks disconnected from the headline and CTAs.",
+      "fix": "Align the terminal's top with the headline or the hero block, and tighten the column gap.",
+      "why": "Clear alignment ties the visual to the message and makes the layout feel intentional."
+    },
+    {
+      "finding_id": "a4-s14-5",
+      "priority": "hygiene",
+      "element": "Middle feature card \"Edge everywhere\"",
+      "bbox": [
+        547,
+        547,
+        346,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners and a different border, while the neighboring cards are rounded.",
+      "fix": "Apply the same border radius and border color to all three cards.",
+      "why": "Inconsistent card styling looks like a bug and weakens polish."
+    },
+    {
+      "finding_id": "a4-s14-6",
+      "priority": "hygiene",
+      "element": "Empty area below the feature cards",
+      "bbox": [
+        0,
+        711,
+        1440,
+        189
+      ],
+      "category": "spacing",
+      "problem": "A large blank region sits below the cards, so the page feels unfinished and the content is top-heavy.",
+      "fix": "Add a section such as social proof or a final CTA, or rebalance the vertical spacing.",
+      "why": "Dead space after the fold gives no next step and reads as incomplete."
+    }
+  ]
+}

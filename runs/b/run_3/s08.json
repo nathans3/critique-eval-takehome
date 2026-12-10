@@ -1,0 +1,157 @@
+{
+  "screen": "s08",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s08-1",
+      "priority": "P1",
+      "element": "Travel style chips (Slow travel, Packed itinerary, Budget, Luxury)",
+      "bbox": [
+        40,
+        948,
+        612,
+        144
+      ],
+      "category": "clarity",
+      "problem": "Selected state is only a faint green tint and border, and it is unclear whether multiple chips can be chosen, especially since Slow travel and Budget are selected while Packed itinerary and Luxury sit unselected and conflict in meaning.",
+      "fix": "Add a checkmark icon and stronger fill to selected chips, and add helper text such as 'Choose all that apply'.",
+      "why": "Users can't tell what is selected or whether the choice is single or multiple."
+    },
+    {
+      "finding_id": "b3-s08-2",
+      "priority": "P1",
+      "element": "Home city label and input",
+      "bbox": [
+        40,
+        696,
+        700,
+        170
+      ],
+      "category": "spacing",
+      "problem": "There is a large gap between the 'Home city' label and its input, unlike the other fields, so the label looks detached from its field.",
+      "fix": "Reduce the gap to match the other labels (about 20px above the input).",
+      "why": "Inconsistent spacing breaks the label–field association and rhythm."
+    },
+    {
+      "finding_id": "b3-s08-3",
+      "priority": "P1",
+      "element": "Set up your profile heading",
+      "bbox": [
+        40,
+        226,
+        640,
+        80
+      ],
+      "category": "hierarchy",
+      "problem": "The screen title has the same size and weight as body text and is hardly distinct from the grey subtitle.",
+      "fix": "Make the title larger and bolder (e.g. 28px semibold) with clear space before the subtitle.",
+      "why": "A weak title gives no clear entry point to the screen."
+    },
+    {
+      "finding_id": "b3-s08-4",
+      "priority": "P1",
+      "element": "Skip for now button",
+      "bbox": [
+        40,
+        1540,
+        700,
+        88
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is a large outlined button with bold text that competes with the primary 'Finish setup' button and is nearly as tall.",
+      "fix": "Turn it into a text button or a lighter, smaller secondary style.",
+      "why": "Competing buttons dilute the primary call to action and invite accidental skipping."
+    },
+    {
+      "finding_id": "b3-s08-5",
+      "priority": "P1",
+      "element": "Home city placeholder text",
+      "bbox": [
+        66,
+        810,
+        210,
+        34
+      ],
+      "category": "contrast",
+      "problem": "The light grey placeholder 'e.g. Manchester' has low contrast on white.",
+      "fix": "Darken the placeholder to meet 4.5:1 contrast.",
+      "why": "Low-contrast text is hard to read for many users."
+    },
+    {
+      "finding_id": "b3-s08-6",
+      "priority": "P1",
+      "element": "Add photo button and AM avatar",
+      "bbox": [
+        40,
+        356,
+        356,
+        128
+      ],
+      "category": "clarity",
+      "problem": "The avatar shows initials 'AM' that don't clearly look like an upload target, and the 'Add photo' button has no camera icon or optional hint.",
+      "fix": "Add a camera badge to the avatar, make it tappable, and mark the photo as optional.",
+      "why": "Users may not realise the avatar is a placeholder or that the photo is optional."
+    },
+    {
+      "finding_id": "b3-s08-7",
+      "priority": "P1",
+      "element": "Step 3 of 3 header and back arrow",
+      "bbox": [
+        56,
+        124,
+        410,
+        40
+      ],
+      "category": "sizing",
+      "problem": "The back chevron is small with a small tap area, and the step indicator is plain grey text with no progress bar.",
+      "fix": "Enlarge the back button hit area to at least 44px and add a progress indicator.",
+      "why": "Small targets are hard to tap and there is no visual sense of progress."
+    },
+    {
+      "finding_id": "b3-s08-8",
+      "priority": "hygiene",
+      "element": "Usual trip length dropdown arrow",
+      "bbox": [
+        696,
+        1204,
+        24,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The dropdown caret is tiny and tucked at the right edge, so it is easy to miss.",
+      "fix": "Use a larger chevron icon (about 20px) with more contrast.",
+      "why": "A clearer affordance signals the field is a select."
+    },
+    {
+      "finding_id": "b3-s08-9",
+      "priority": "hygiene",
+      "element": "Status bar battery icon",
+      "bbox": [
+        700,
+        34,
+        38,
+        20
+      ],
+      "category": "consistency",
+      "problem": "The battery icon is an empty outline with no fill or level, and the status bar has no signal or wifi icons.",
+      "fix": "Use the standard system status bar glyphs.",
+      "why": "Non-standard glyphs look unfinished."
+    },
+    {
+      "finding_id": "b3-s08-10",
+      "priority": "hygiene",
+      "element": "Form labels and field spacing",
+      "bbox": [
+        40,
+        536,
+        700,
+        740
+      ],
+      "category": "spacing",
+      "problem": "The space between the last field and the bottom button area is large and unused while the chips wrap to a lone 'Luxury' on a second row.",
+      "fix": "Tighten the chip widths or spacing so they wrap more evenly and balance the vertical spacing.",
+      "why": "The orphaned chip and uneven white space look unpolished."
+    }
+  ]
+}

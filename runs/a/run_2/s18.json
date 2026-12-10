@@ -1,0 +1,97 @@
+{
+  "screen": "s18",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s18-1",
+      "priority": "P0",
+      "element": "\"Continue shopping\" button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is styled identically to the primary \"Checkout\" button, with the same solid orange fill, size and weight.",
+      "fix": "Restyle \"Continue shopping\" as a secondary action, such as an outline or text button, so \"Checkout\" is the only filled button.",
+      "why": "Two equal-weight buttons hide the main action and make the user stop to decide which one to press."
+    },
+    {
+      "finding_id": "a2-s18-2",
+      "priority": "P1",
+      "element": "Sourdough loaf card (middle cart item)",
+      "bbox": [
+        40,
+        436,
+        700,
+        206
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while the cards above and below it have large rounded corners.",
+      "fix": "Apply the same corner radius and border treatment to all three item cards.",
+      "why": "The mismatch looks like a bug and weakens trust in the screen's polish."
+    },
+    {
+      "finding_id": "a2-s18-3",
+      "priority": "P1",
+      "element": "Quantity steppers (−/+ buttons)",
+      "bbox": [
+        218,
+        326,
+        192,
+        518
+      ],
+      "category": "consistency",
+      "problem": "The first stepper has a narrower minus button and a different layout (minus 42px wide, + at 327) than the other two (minus 62px wide), so the controls don't line up across rows.",
+      "fix": "Use one stepper component with identical button widths and spacing in every row.",
+      "why": "Inconsistent controls look broken and make tap targets unpredictable."
+    },
+    {
+      "finding_id": "a2-s18-4",
+      "priority": "P1",
+      "element": "\"Add £11.55 more for free delivery.\" note",
+      "bbox": [
+        40,
+        1138,
+        380,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The free-delivery nudge is small grey text floating below the summary, easy to miss and detached from the Delivery line it refers to.",
+      "fix": "Move it into the summary card next to Delivery, or show it as a progress bar or highlighted banner with stronger contrast.",
+      "why": "It is a useful incentive that currently reads as a footnote."
+    },
+    {
+      "finding_id": "a2-s18-5",
+      "priority": "P1",
+      "element": "Quantity stepper buttons (−/+)",
+      "bbox": [
+        218,
+        326,
+        172,
+        64
+      ],
+      "category": "sizing",
+      "problem": "The first row's minus button is only about 42px wide, and the thin pale borders make the buttons hard to see.",
+      "fix": "Make every stepper button at least 44×44px, with a darker border or a filled background.",
+      "why": "Small, faint touch targets cause mis-taps on the most-used controls."
+    },
+    {
+      "finding_id": "a2-s18-6",
+      "priority": "hygiene",
+      "element": "Empty gap between the \"Add £11.55 more...\" note and the bottom button bar",
+      "bbox": [
+        0,
+        1180,
+        780,
+        198
+      ],
+      "category": "spacing",
+      "problem": "A large empty area sits between the summary content and the bottom bar, with no remove-item control or other content to use it.",
+      "fix": "Tighten the layout or use the space for a remove option on items, promo code input, or delivery info.",
+      "why": "Unused space makes the layout feel unfinished, and cart items lack a visible way to remove them."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "screen": "s15",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on api-gateway",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is faded with pale red text on a pale pink background, so the most critical status is the hardest to read and looks disabled.",
+      "fix": "Use a solid, high-contrast error style with dark red text on a light red fill (or a white-on-red badge) that meets 4.5:1.",
+      "why": "Failures are the status users most need to spot and act on, and they currently look the least important."
+    },
+    {
+      "finding_id": "b1-s15-2",
+      "priority": "P1",
+      "element": "Project name \"marketi...\" in the first row",
+      "bbox": [
+        331,
+        178,
+        66,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The name is truncated even though there is plenty of empty space in the row, and it does not match the full name \"marketing-site-v2\" in Recent activity.",
+      "fix": "Let the name use the available row width and only truncate with a tooltip when it truly overflows.",
+      "why": "Users can't identify the project, and the inconsistency suggests they are different projects."
+    },
+    {
+      "finding_id": "b1-s15-3",
+      "priority": "P1",
+      "element": "dashboard-app row",
+      "bbox": [
+        269,
+        299,
+        687,
+        94
+      ],
+      "category": "spacing",
+      "problem": "The row is much taller than the others, with a large empty gap below its text, which breaks the list rhythm.",
+      "fix": "Remove the extra height or empty content so the row is the same 68px height as the others.",
+      "why": "Inconsistent row heights look like a rendering bug and make scanning harder."
+    },
+    {
+      "finding_id": "b1-s15-4",
+      "priority": "P1",
+      "element": "Three-dot row action buttons",
+      "bbox": [
+        912,
+        187,
+        16,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The icon-only kebab menus have no label and a small hit area, so users can't tell what actions are available.",
+      "fix": "Add an aria-label and tooltip such as \"Project actions\" and enlarge the hit area to at least 32px with a hover state.",
+      "why": "Icon-only controls with tiny targets slow first-time users and are hard to click."
+    },
+    {
+      "finding_id": "b1-s15-5",
+      "priority": "P1",
+      "element": "Recent activity list",
+      "bbox": [
+        992,
+        331,
+        230,
+        68
+      ],
+      "category": "hierarchy",
+      "problem": "The items are small, light gray plain text with no timestamps, icons, or links, and the failed build looks the same as the successful ones.",
+      "fix": "Add status icons, relative timestamps, and link the project names, with failures emphasized.",
+      "why": "Without time or status cues the feed is hard to scan and not actionable."
+    },
+    {
+      "finding_id": "b1-s15-6",
+      "priority": "P1",
+      "element": "Usage progress bars",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The bars have no percentage or unit context, and the track is very faint, so users can't tell how close they are to the limits.",
+      "fix": "Show percentages, make the track more visible, and change the color as usage nears the limit.",
+      "why": "Users need to quickly see whether they are approaching their quota."
+    },
+    {
+      "finding_id": "b1-s15-7",
+      "priority": "P1",
+      "element": "Search projects input",
+      "bbox": [
+        1001,
+        28,
+        260,
+        40
+      ],
+      "category": "contrast",
+      "problem": "The placeholder text and border are very light gray, and the field is not clearly set apart from the page background.",
+      "fix": "Darken the border and placeholder to meet contrast guidelines and show a visible focus state.",
+      "why": "Low-contrast inputs are easy to miss and hard to read."
+    },
+    {
+      "finding_id": "b1-s15-8",
+      "priority": "hygiene",
+      "element": "Secondary metadata text (\"main · 4m ago\", \"Sorted by last deploy\")",
+      "bbox": [
+        331,
+        199,
+        86,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The small gray text at roughly 12-13px has weak contrast against the white background.",
+      "fix": "Increase the size to 13-14px and darken the gray to meet 4.5:1.",
+      "why": "Branch and time details are useful and should stay legible."
+    },
+    {
+      "finding_id": "b1-s15-9",
+      "priority": "hygiene",
+      "element": "\"Sorted by last deploy\" label",
+      "bbox": [
+        801,
+        125,
+        138,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The label looks like static text, so it is unclear whether users can change the sort order.",
+      "fix": "Turn it into a sort dropdown with a chevron, or make clear it is read-only.",
+      "why": "Users expect a sort control to be interactive."
+    },
+    {
+      "finding_id": "b1-s15-10",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark",
+      "bbox": [
+        20,
+        20,
+        26,
+        26
+      ],
+      "category": "consistency",
+      "problem": "The logo is a plain dark rounded square with no glyph, so it looks like a missing image.",
+      "fix": "Use the real logo mark or a placeholder with a recognizable symbol.",
+      "why": "A blank logo weakens brand trust and looks unfinished."
+    }
+  ]
+}

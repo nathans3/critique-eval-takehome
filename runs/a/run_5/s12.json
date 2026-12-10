@@ -1,0 +1,97 @@
+{
+  "screen": "s12",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s12-1",
+      "priority": "P1",
+      "element": "\"Interview notes — Maya\" item in the sidebar recent list",
+      "bbox": [
+        22,
+        206,
+        170,
+        36
+      ],
+      "category": "alignment",
+      "problem": "This item is indented about 10px further right than the other list items, so its left edge breaks the column.",
+      "fix": "Align its left padding to 22px like the other items, or add a clear nesting cue if it is meant to be a child.",
+      "why": "A stray indent reads as a bug or implies a hierarchy that does not exist."
+    },
+    {
+      "finding_id": "a5-s12-2",
+      "priority": "P1",
+      "element": "\"Publish\" button in the top bar",
+      "bbox": [
+        1339,
+        10,
+        81,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is light lavender on a saturated purple fill, which gives low contrast on the screen's primary action.",
+      "fix": "Use white label text at 600 weight, or darken the purple fill, to reach at least 4.5:1.",
+      "why": "The main call to action must be legible at a glance."
+    },
+    {
+      "finding_id": "a5-s12-3",
+      "priority": "P1",
+      "element": "Top bar right cluster: \"Saved\" text, MR/JR avatars, share icon, kebab menu",
+      "bbox": [
+        1121,
+        10,
+        190,
+        36
+      ],
+      "category": "spacing",
+      "problem": "The Saved label sits tight against the avatars, and the icon-only share and kebab buttons are spaced unevenly, so the cluster looks crowded and ungrouped.",
+      "fix": "Add a consistent 12px gap between the status, avatars and buttons, and label the share icon with a tooltip or text.",
+      "why": "Even grouping makes collaboration status and actions easier to scan and target."
+    },
+    {
+      "finding_id": "a5-s12-4",
+      "priority": "P1",
+      "element": "Formatting toolbar icons (B, I, link, list, image, more)",
+      "bbox": [
+        272,
+        16,
+        214,
+        24
+      ],
+      "category": "sizing",
+      "problem": "The icons are small (about 14px) and look light grey with no visible hit areas, and the 'more' dots are visually different from the other icons.",
+      "fix": "Use 32px hit areas with 16–18px icons in a darker grey and add hover states.",
+      "why": "Small, faint controls are hard to find and click in the core editing tools."
+    },
+    {
+      "finding_id": "a5-s12-5",
+      "priority": "hygiene",
+      "element": "Sidebar secondary text (\"Edited 2h ago\", \"RECENT\" label)",
+      "bbox": [
+        22,
+        67,
+        80,
+        66
+      ],
+      "category": "contrast",
+      "problem": "The small grey metadata and section label have weak contrast against the pale sidebar background.",
+      "fix": "Darken the grey to roughly #6B7280 or darker and increase the size slightly.",
+      "why": "Small low-contrast text is hard to read and fails accessibility guidelines."
+    },
+    {
+      "finding_id": "a5-s12-6",
+      "priority": "hygiene",
+      "element": "Metadata lines \"Newsletter · Draft\" and \"412 words · 2 min read\"",
+      "bbox": [
+        509,
+        106,
+        138,
+        380
+      ],
+      "category": "hierarchy",
+      "problem": "The draft status is tiny and grey, so it is easy to miss, and the word count floats far below the text with no anchoring.",
+      "fix": "Make the Draft status a distinct badge and dock the word count in a footer or the toolbar.",
+      "why": "Status information should be noticeable and consistently located."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s15",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on the api-gateway row",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is washed-out pale pink with faint red text, so it looks disabled and is much less visible than the Ready badges.",
+      "fix": "Use a solid, higher-contrast error style with dark red text on a stronger tint, and consider a leading icon.",
+      "why": "A failed build is the state users most need to notice, and it currently recedes into the page."
+    },
+    {
+      "finding_id": "a3-s15-2",
+      "priority": "P1",
+      "element": "Project name \"marketi...\" in the first row",
+      "bbox": [
+        331,
+        178,
+        64,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The name is truncated even though there is plenty of empty horizontal space in the row.",
+      "fix": "Let the name use the available width and show the full name, with a tooltip only if it truly overflows.",
+      "why": "Users cannot identify the project, and the activity feed refers to it as marketing-site-v2."
+    },
+    {
+      "finding_id": "a3-s15-3",
+      "priority": "P1",
+      "element": "The \"dashboard-app\" row",
+      "bbox": [
+        269,
+        299,
+        687,
+        94
+      ],
+      "category": "spacing",
+      "problem": "The row is taller than the others, with a large empty gap beneath the content, which breaks the list rhythm.",
+      "fix": "Make the row the same 68px height as the others and remove the extra bottom space.",
+      "why": "Inconsistent row heights look like a rendering bug and make scanning harder."
+    },
+    {
+      "finding_id": "a3-s15-4",
+      "priority": "P1",
+      "element": "\"Recent activity\" list items",
+      "bbox": [
+        992,
+        331,
+        230,
+        68
+      ],
+      "category": "hierarchy",
+      "problem": "Activity entries are small, light gray text with no timestamps, icons, or status cues, and the failed build looks the same as the others.",
+      "fix": "Add timestamps and status icons, use darker text, and highlight the failed build entry.",
+      "why": "The feed is hard to scan and does not surface the important event."
+    },
+    {
+      "finding_id": "a3-s15-5",
+      "priority": "P1",
+      "element": "Usage progress bars under \"Usage this month\"",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The bars are monochrome black with no warning states, and the fill lengths (about 30%) do not match the stated usage ratios (312 GB/1 TB, 1,840/6,000).",
+      "fix": "Make the fill widths match the actual percentages and add a color or threshold change as usage nears the limit.",
+      "why": "Inaccurate or ambiguous bars mislead users about their quota."
+    },
+    {
+      "finding_id": "a3-s15-6",
+      "priority": "hygiene",
+      "element": "Project avatar letter tiles",
+      "bbox": [
+        287,
+        180,
+        32,
+        32
+      ],
+      "category": "consistency",
+      "problem": "The gray tiles with a single letter give no distinct identity, and two different projects (docs, dashboard-app) share the letter D.",
+      "fix": "Use distinct colors or project favicons for the tiles.",
+      "why": "Distinct visuals help users find projects faster."
+    }
+  ]
+}

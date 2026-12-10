@@ -1,0 +1,142 @@
+{
+  "screen": "s09",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s09-1",
+      "priority": "P1",
+      "element": "\"Email a...\" field label",
+      "bbox": [
+        293,
+        306,
+        60,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated with an ellipsis, so it is unclear whether the field is \"Email address\" or something else.",
+      "fix": "Show the full label \"Email address\" (there is plenty of room in the column).",
+      "why": "Truncated labels make the form look broken and reduce clarity."
+    },
+    {
+      "finding_id": "b1-s09-2",
+      "priority": "P1",
+      "element": "Time zone and Language row (selects)",
+      "bbox": [
+        293,
+        408,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone and Language fields sit at different vertical offsets (labels at y≈443 vs 417, inputs at 459 vs 433), because the email helper text pushes the left column down.",
+      "fix": "Align both fields on a shared row baseline, with the helper text taking its own space in the Email row so the next row starts at the same y.",
+      "why": "Staggered fields look like a layout bug and make scanning the form harder."
+    },
+    {
+      "finding_id": "b1-s09-3",
+      "priority": "P1",
+      "element": "Delete account button",
+      "bbox": [
+        1021,
+        661,
+        130,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The destructive action sits close to the main form with only a faint red outline, so it is low-emphasis but is placed in the same card style as routine content, with no hint of a confirmation step.",
+      "fix": "Keep it visually separated as a danger zone, and make clear it opens a confirmation dialog (e.g. \"Delete account…\").",
+      "why": "Irreversible actions need clear signalling to prevent accidental clicks."
+    },
+    {
+      "finding_id": "b1-s09-4",
+      "priority": "P1",
+      "element": "Cancel and Save buttons footer",
+      "bbox": [
+        940,
+        556,
+        211,
+        36
+      ],
+      "category": "clarity",
+      "problem": "Save changes is always shown as active, so it is unclear whether there are unsaved changes, while \"Last saved 3 minutes ago\" appears simultaneously.",
+      "fix": "Disable Save and Cancel until the form is edited, and update the status text to \"Unsaved changes\" when dirty.",
+      "why": "Users need feedback on whether their edits are pending or saved."
+    },
+    {
+      "finding_id": "b1-s09-5",
+      "priority": "P1",
+      "element": "Dropdown arrows in Time zone and Language selects",
+      "bbox": [
+        691,
+        474,
+        8,
+        8
+      ],
+      "category": "sizing",
+      "problem": "The chevron indicators are tiny (about 5px) and faint, making the fields hard to recognise as dropdowns.",
+      "fix": "Enlarge the chevrons to about 12–16px with a darker colour.",
+      "why": "Small affordances are easy to miss and look like plain text inputs."
+    },
+    {
+      "finding_id": "b1-s09-6",
+      "priority": "hygiene",
+      "element": "Email helper text \"We'll send a confirmation if you change it.\"",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The helper text is very small (~11px) and light grey, so it is hard to read.",
+      "fix": "Increase it to 12–13px and use a darker grey to reach 4.5:1 contrast.",
+      "why": "Important notice text should remain legible."
+    },
+    {
+      "finding_id": "b1-s09-7",
+      "priority": "hygiene",
+      "element": "Inactive tabs (Notifications, Billing, Integrations)",
+      "bbox": [
+        364,
+        86,
+        268,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The inactive tabs are lighter grey and only subtly different from the active one, with small text.",
+      "fix": "Darken the inactive tab text and bump the weight difference for the active tab.",
+      "why": "Navigation labels need stronger contrast to be found quickly."
+    },
+    {
+      "finding_id": "b1-s09-8",
+      "priority": "hygiene",
+      "element": "Content layout and right side empty space",
+      "bbox": [
+        1176,
+        0,
+        264,
+        900
+      ],
+      "category": "spacing",
+      "problem": "The content column is left-weighted at about 908px wide, leaving a large empty band on the right at wide screens.",
+      "fix": "Center the content within the main area or set a deliberate max width.",
+      "why": "Unbalanced layout feels unfinished."
+    },
+    {
+      "finding_id": "b1-s09-9",
+      "priority": "hygiene",
+      "element": "Delete account card title and description",
+      "bbox": [
+        293,
+        659,
+        350,
+        42
+      ],
+      "category": "spacing",
+      "problem": "The title and description are tightly stacked compared with the Profile card's heading spacing, which is inconsistent.",
+      "fix": "Use the same heading-to-description spacing as the Profile card.",
+      "why": "Consistent rhythm improves polish."
+    }
+  ]
+}

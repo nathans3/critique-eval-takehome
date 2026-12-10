@@ -1,0 +1,97 @@
+{
+  "screen": "s14",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading \"Stackhouse builds, previews and deploys every commit...\"",
+      "bbox": [
+        180,
+        314,
+        475,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light gray subheading text on white has very low contrast, making the key value proposition hard to read.",
+      "fix": "Darken the text to a slate around #4B5563 or darker so it reaches at least 4.5:1 contrast.",
+      "why": "This paragraph explains the product, and visitors who can't read it easily won't understand what it does."
+    },
+    {
+      "finding_id": "a3-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both hero CTAs are identical solid dark buttons, so there's no clear primary action.",
+      "fix": "Make \"Read the docs\" a secondary style such as an outline or ghost button and keep \"Deploy now\" solid.",
+      "why": "Equal visual weight makes users hesitate and weakens the main conversion path."
+    },
+    {
+      "finding_id": "a3-s14-3",
+      "priority": "P1",
+      "element": "Terminal first line \"$ stackhouse deploy\"",
+      "bbox": [
+        790,
+        268,
+        152,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The command line is dim gray on near-black and barely legible, and the terminal text is small.",
+      "fix": "Lighten the command text to a light gray (#9CA3AF or lighter) and increase the monospace size to 14–15px.",
+      "why": "The command is the entry point of the demo, and if it can't be read the terminal loses its explanatory value."
+    },
+    {
+      "finding_id": "a3-s14-4",
+      "priority": "P1",
+      "element": "Hero layout: text column and terminal card",
+      "bbox": [
+        180,
+        140,
+        1080,
+        365
+      ],
+      "category": "alignment",
+      "problem": "The terminal card is vertically centered against the whole text block and floats with an uneven gap, while the layout leaves a large empty area below the feature cards.",
+      "fix": "Align the terminal's top with the headline or badge, and rebalance the vertical spacing so the page doesn't end with a big blank area.",
+      "why": "Clear alignment makes the composition feel deliberate and keeps the content from looking unfinished."
+    },
+    {
+      "finding_id": "a3-s14-5",
+      "priority": "hygiene",
+      "element": "Middle feature card \"Edge everywhere\"",
+      "bbox": [
+        547,
+        547,
+        346,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while the other two have rounded corners, and its border looks different.",
+      "fix": "Apply the same border radius and border color to all three cards.",
+      "why": "Inconsistent components look like a bug and reduce polish."
+    },
+    {
+      "finding_id": "a3-s14-6",
+      "priority": "hygiene",
+      "element": "Small text \"Free for personal projects. No credit card.\" and \"New: instant rollbacks\" badge",
+      "bbox": [
+        180,
+        144,
+        253,
+        356
+      ],
+      "category": "sizing",
+      "problem": "The badge and reassurance note use very small text (about 12–13px) in muted gray.",
+      "fix": "Raise both to 13–14px and use a darker gray for the note.",
+      "why": "Small, muted supporting text is hard to read and the reassurance near the CTA is easy to miss."
+    }
+  ]
+}

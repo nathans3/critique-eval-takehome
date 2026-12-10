@@ -1,0 +1,142 @@
+{
+  "screen": "s16",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s16-1",
+      "priority": "P1",
+      "element": "Password field placeholder dots",
+      "bbox": [
+        553,
+        545,
+        334,
+        40
+      ],
+      "category": "clarity",
+      "problem": "The password field shows grey dots that look like a pre-filled value, so users may think it is already filled in or can't tell it is empty.",
+      "fix": "Leave the field empty or use a clear text placeholder like \"Enter your password\", and add a show/hide toggle.",
+      "why": "Ambiguous empty state causes confusion and failed sign-ins, and no reveal toggle makes typos harder to catch."
+    },
+    {
+      "finding_id": "b4-s16-2",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        17
+      ],
+      "category": "clarity",
+      "problem": "The link is the same dark colour and weight as the field labels and has no underline, so it doesn't look clickable.",
+      "fix": "Style it as a link with an accent colour or underline and a slightly lighter weight than the label.",
+      "why": "Users in trouble need to spot recovery quickly."
+    },
+    {
+      "finding_id": "b4-s16-3",
+      "priority": "P1",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        726,
+        703,
+        124,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sign-up link is only bold dark text inline with grey copy and has no link affordance.",
+      "fix": "Add an underline or accent colour and increase the tap target.",
+      "why": "New users may miss the path to registration."
+    },
+    {
+      "finding_id": "b4-s16-4",
+      "priority": "P1",
+      "element": "\"Continue with GitHub\" button",
+      "bbox": [
+        553,
+        340,
+        334,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The button has no GitHub logo, so the provider is identified only by text, and the button carries little weight beside the primary one.",
+      "fix": "Add the GitHub mark to the left of the label and keep the outline style.",
+      "why": "Recognisable provider icons speed up scanning and build trust in social login."
+    },
+    {
+      "finding_id": "b4-s16-5",
+      "priority": "hygiene",
+      "element": "Field labels \"Email\" and \"Password\"",
+      "bbox": [
+        553,
+        441,
+        334,
+        96
+      ],
+      "category": "sizing",
+      "problem": "Labels are very small (about 12px) and tight to their inputs.",
+      "fix": "Increase to 13–14px with about 6–8px spacing above the input.",
+      "why": "Small labels reduce legibility and accessibility."
+    },
+    {
+      "finding_id": "b4-s16-6",
+      "priority": "hygiene",
+      "element": "Input placeholder \"you@company.com\"",
+      "bbox": [
+        566,
+        475,
+        130,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The light grey placeholder on white has low contrast.",
+      "fix": "Darken the placeholder to meet 4.5:1 contrast.",
+      "why": "Low-contrast text is hard to read for many users."
+    },
+    {
+      "finding_id": "b4-s16-7",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        404,
+        334,
+        15
+      ],
+      "category": "contrast",
+      "problem": "The divider lines and tiny \"or\" label are very faint.",
+      "fix": "Darken the lines and text slightly.",
+      "why": "The separation between the two sign-in methods should stay visible."
+    },
+    {
+      "finding_id": "b4-s16-8",
+      "priority": "hygiene",
+      "element": "Stackhouse logo mark",
+      "bbox": [
+        654,
+        178,
+        26,
+        26
+      ],
+      "category": "other",
+      "problem": "The logo is a plain dark square with no glyph and duplicates the brand name in the heading just below.",
+      "fix": "Use the real logo mark, or drop the redundant brand name from the heading (e.g. \"Sign in\").",
+      "why": "A placeholder-looking logo and repeated brand text weaken polish and the hierarchy."
+    },
+    {
+      "finding_id": "b4-s16-9",
+      "priority": "hygiene",
+      "element": "Subtitle \"Welcome back. Pick up where you left off.\"",
+      "bbox": [
+        584,
+        297,
+        272,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The grey subtitle is small and light against the white card.",
+      "fix": "Darken the grey to a stronger slate.",
+      "why": "Secondary text must still be readable."
+    }
+  ]
+}

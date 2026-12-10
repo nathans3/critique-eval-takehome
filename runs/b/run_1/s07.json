@@ -1,0 +1,142 @@
+{
+  "screen": "s07",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "Light periwinkle-blue text on dark green fill has very low contrast and a clashing hue, making the primary CTA hard to read.",
+      "fix": "Use white text (or very light neutral) on the dark green button.",
+      "why": "The primary action must be instantly legible or users hesitate to start onboarding."
+    },
+    {
+      "finding_id": "b1-s07-2",
+      "priority": "P1",
+      "element": "Hero card illustration with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The large hero is an empty gradient with no imagery, so it conveys nothing about the product and the Lisbon caption looks like a placeholder.",
+      "fix": "Add a real destination photo or itinerary preview in the card and keep the caption over a scrim.",
+      "why": "The hero takes about a third of the screen and should explain the value proposition."
+    },
+    {
+      "finding_id": "b1-s07-3",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The X is unexplained on a first welcome screen and it's unclear whether it dismisses onboarding, skips, or exits the app; the target is also small.",
+      "fix": "Replace with a labelled \"Skip\" text button and enlarge the hit area to at least 44×44.",
+      "why": "Ambiguous exit controls cause hesitation and accidental dismissal."
+    },
+    {
+      "finding_id": "b1-s07-4",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "hierarchy",
+      "problem": "The sign-in option is plain gray text without link styling and has a small touch target, so returning users may miss it.",
+      "fix": "Style as a clear text link (e.g. \"Log in\" in brand green, medium weight) with a 44px tall tap area.",
+      "why": "Returning users need an obvious path or they may get stuck or create duplicate accounts."
+    },
+    {
+      "finding_id": "b1-s07-5",
+      "priority": "P1",
+      "element": "Pagination dots",
+      "bbox": [
+        40,
+        1256,
+        90,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The inactive dots are tiny, very pale gray and low contrast, so it's hard to tell there are further slides.",
+      "fix": "Increase dot size and darken inactive dots; consider also supporting a visible Next affordance.",
+      "why": "Users should discover the carousel and know their progress."
+    },
+    {
+      "finding_id": "b1-s07-6",
+      "priority": "P1",
+      "element": "Subtitle \"Tell us what you love...\"",
+      "bbox": [
+        40,
+        1112,
+        640,
+        90
+      ],
+      "category": "contrast",
+      "problem": "Mid-gray body text is light on white and relatively thin, reducing readability.",
+      "fix": "Darken the text to a stronger slate and slightly increase weight.",
+      "why": "Supporting copy explains the value and should be easily readable."
+    },
+    {
+      "finding_id": "b1-s07-7",
+      "priority": "P1",
+      "element": "Empty space between pagination dots and \"Get started\" button",
+      "bbox": [
+        40,
+        1290,
+        700,
+        170
+      ],
+      "category": "spacing",
+      "problem": "A large unused gap separates the content from the CTA while the top has a similar gap above the hero, making the layout feel unbalanced.",
+      "fix": "Rebalance vertical spacing by reducing the gaps or giving the hero more height and tightening the dots near the text.",
+      "why": "Consistent rhythm groups related content and reduces disconnected feel."
+    },
+    {
+      "finding_id": "b1-s07-8",
+      "priority": "hygiene",
+      "element": "Pagination dots alignment and spacing relative to text",
+      "bbox": [
+        40,
+        1256,
+        90,
+        18
+      ],
+      "category": "alignment",
+      "problem": "The dots are left-aligned while the CTA and its secondary link are centered, creating mixed alignment.",
+      "fix": "Center the dots or left-align the secondary link consistently with other elements.",
+      "why": "A consistent alignment axis looks more polished."
+    },
+    {
+      "finding_id": "b1-s07-9",
+      "priority": "hygiene",
+      "element": "\"Lisbon · 4 days\" caption",
+      "bbox": [
+        88,
+        794,
+        282,
+        46
+      ],
+      "category": "contrast",
+      "problem": "White text sits on the light green end of the gradient where contrast is reduced.",
+      "fix": "Add a dark gradient scrim or shift the gradient darker at the bottom.",
+      "why": "Ensures the caption stays legible."
+    }
+  ]
+}

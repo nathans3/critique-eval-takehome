@@ -1,0 +1,157 @@
+{
+  "screen": "s15",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s15-1",
+      "priority": "P0",
+      "element": "\"Failed\" status badge on api-gateway",
+      "bbox": [
+        836,
+        415,
+        54,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The Failed badge is faded with pale red text on a pale red fill, so the most critical status is the least legible and looks disabled.",
+      "fix": "Use a solid, high-contrast error style such as dark red text on a light red fill, or a filled red badge, at full opacity.",
+      "why": "A failed build is the state users most need to notice, and it currently recedes behind the Ready badges."
+    },
+    {
+      "finding_id": "b3-s15-2",
+      "priority": "P1",
+      "element": "Truncated project name \"marketi...\"",
+      "bbox": [
+        331,
+        178,
+        66,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The name is cut off with an ellipsis even though there is plenty of empty space in the row, so the project cannot be identified.",
+      "fix": "Let the name use the available width and truncate only when it truly runs out of room, and add a tooltip with the full name.",
+      "why": "Users cannot tell which project this is, and the activity feed refers to \"marketing-site-v2\"."
+    },
+    {
+      "finding_id": "b3-s15-3",
+      "priority": "P1",
+      "element": "dashboard-app row",
+      "bbox": [
+        269,
+        299,
+        687,
+        94
+      ],
+      "category": "spacing",
+      "problem": "The row is much taller than the others, with a large empty gap beneath its text, which breaks the list rhythm.",
+      "fix": "Remove the extra height or hidden content so all rows share the same 68px height.",
+      "why": "Inconsistent row heights look like a rendering bug and make the list harder to scan."
+    },
+    {
+      "finding_id": "b3-s15-4",
+      "priority": "P1",
+      "element": "Three-dot row menu buttons",
+      "bbox": [
+        912,
+        187,
+        16,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The icon-only kebab buttons have no label and a very small hit area, and their contents are not obvious.",
+      "fix": "Add an aria-label and tooltip such as \"More actions\", and enlarge the hit target to at least 32px with a hover state.",
+      "why": "First-time users may not recognise the icon, and small targets are hard to click."
+    },
+    {
+      "finding_id": "b3-s15-5",
+      "priority": "P1",
+      "element": "Usage progress bars",
+      "bbox": [
+        992,
+        186,
+        393,
+        60
+      ],
+      "category": "clarity",
+      "problem": "The bars have no percentage, and the track is very faint, so it is hard to judge how much of the quota is used. Both bars use the same neutral color with no warning threshold.",
+      "fix": "Show the percentage used, strengthen the track contrast, and change the fill color as usage nears the limit.",
+      "why": "Users need to see quota status at a glance and be warned before they run out."
+    },
+    {
+      "finding_id": "b3-s15-6",
+      "priority": "P1",
+      "element": "Recent activity list",
+      "bbox": [
+        992,
+        330,
+        300,
+        70
+      ],
+      "category": "hierarchy",
+      "problem": "Entries are small, light gray text with no icons, timestamps or links, and the failed build looks the same as a routine deploy.",
+      "fix": "Add timestamps, status icons or color for failures, and make entries link to their project.",
+      "why": "Without time and severity cues the feed is hard to scan and does not support follow-up."
+    },
+    {
+      "finding_id": "b3-s15-7",
+      "priority": "P1",
+      "element": "Search projects input",
+      "bbox": [
+        1001,
+        28,
+        260,
+        40
+      ],
+      "category": "contrast",
+      "problem": "The placeholder text and the border are very light gray against white, and the field blends into the page.",
+      "fix": "Darken the placeholder and the border so the field reads clearly as an input.",
+      "why": "Low-contrast inputs are harder to find and read."
+    },
+    {
+      "finding_id": "b3-s15-8",
+      "priority": "hygiene",
+      "element": "Project letter avatars",
+      "bbox": [
+        287,
+        180,
+        32,
+        32
+      ],
+      "category": "consistency",
+      "problem": "The avatars show only a gray letter tile, and D appears twice for docs and dashboard-app, which makes them poor identifiers.",
+      "fix": "Use distinct colors or project icons, or drop the avatars.",
+      "why": "Identical tiles add visual noise without helping users tell projects apart."
+    },
+    {
+      "finding_id": "b3-s15-9",
+      "priority": "hygiene",
+      "element": "\"Sorted by last deploy\" label",
+      "bbox": [
+        801,
+        125,
+        138,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The sort label is static gray text with no affordance, so it is unclear whether it can be changed.",
+      "fix": "Turn it into a sort dropdown with a chevron, or make it clearly informational.",
+      "why": "Users will expect to be able to change the sort order."
+    },
+    {
+      "finding_id": "b3-s15-10",
+      "priority": "hygiene",
+      "element": "Sidebar logo mark",
+      "bbox": [
+        20,
+        19,
+        26,
+        26
+      ],
+      "category": "consistency",
+      "problem": "The logo is a plain dark square with no glyph, so it looks like a missing image.",
+      "fix": "Replace it with the real brand mark.",
+      "why": "A placeholder-looking logo undermines trust and brand polish."
+    }
+  ]
+}

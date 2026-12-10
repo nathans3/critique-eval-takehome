@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>Ledgerly — Invoice detail</title><style>:root{--accent:#2563eb;--soft:#eff4ff;--ink:#1d4ed8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#111827;background:#f9fafb;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+svg{display:block}
+.app{display:flex;min-height:900px}
+.sidebar{width:232px;background:#fff;border-right:1px solid #e5e7eb;padding:20px 14px;flex-shrink:0}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px;margin:0 6px 26px}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--accent)}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#374151;text-decoration:none;margin-bottom:2px}
+.nav a.active{background:var(--soft);color:var(--ink);font-weight:600}
+.nav .sect{font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin:18px 10px 6px}
+.main{flex:1;padding:28px 36px;min-width:0}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;gap:16px}
+h1{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+h2{font-size:17px;font-weight:650;line-height:1.3}
+h3{font-size:15px;font-weight:650}
+.sub{color:#4b5563;margin-top:4px}
+.muted{color:#4b5563}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid #d1d5db;background:#fff;color:#111827;white-space:nowrap}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-ghost{border-color:transparent;background:transparent;color:#374151}
+.btn-lg{height:44px;padding:0 20px;font-size:15px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px}
+.grid{display:grid;gap:16px}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stack>*+*{margin-top:12px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:#4b5563;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid #e5e7eb;background:#fafafa}
+td{padding:12px 14px;border-bottom:1px solid #f1f2f4;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.b-green{background:#dcfce7;color:#166534}.b-amber{background:#fef3c7;color:#92400e}.b-gray{background:#f3f4f6;color:#374151}.b-red{background:#fee2e2;color:#991b1b}.b-blue{background:#dbeafe;color:#1e40af}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.input{width:100%;height:40px;border:1px solid #d1d5db;border-radius:8px;padding:0 12px;background:#fff;font-size:14px;display:flex;align-items:center;color:#111827}
+.input.ph{color:#6b7280}
+.textarea{height:88px;align-items:flex-start;padding-top:10px}
+.help{color:#4b5563;font-size:12px;margin-top:5px}
+.icon-btn{width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #e5e7eb;background:#fff;color:#374151;flex-shrink:0}
+.icon-btn.plain{border-color:transparent;background:transparent}
+.avatar{width:32px;height:32px;border-radius:999px;background:#e5e7eb;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;color:#374151;flex-shrink:0}
+.toggle{width:38px;height:22px;border-radius:999px;background:#d1d5db;position:relative;flex-shrink:0}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:999px;background:#fff}
+.toggle.on{background:var(--accent)}.toggle.on::after{left:19px}
+.divider{height:1px;background:#e5e7eb;margin:20px 0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #e5e7eb;margin-bottom:16px}
+.tab{padding:9px 12px;color:#4b5563;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:#111827;border-bottom-color:var(--accent);font-weight:600}
+/* mobile */
+.phone{width:390px;min-height:844px;background:#fff;position:relative;display:flex;flex-direction:column}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:600;font-size:14px}
+.m-head{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
+.m-body{padding:8px 20px 24px;flex:1}
+.m-foot{padding:14px 20px 30px;border-top:1px solid #f1f2f4;background:#fff}
+.m-btn{width:100%;height:50px;border-radius:12px;font-size:16px}
+.chip{display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;height:32px;padding:0 12px;border-radius:999px;border:1px solid #e5e7eb;font-size:13px;font-weight:500;background:#fff}
+.chip.on{background:var(--soft);border-color:var(--accent);color:var(--ink)}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots span{width:7px;height:7px;border-radius:99px;background:#d1d5db}.dots span.on{background:#111827;width:18px}
+</style></head><body><div class="app"><aside class="sidebar"><div class="brand"><span class="logo"></span>Ledgerly</div><nav class="nav"><a class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Overview</a><a class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Invoices</a><a class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>Clients</a><a class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a><a class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>Team</a><a class=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a></nav></aside><main class="main">
+<div class="muted" style="margin-bottom:8px">Invoices / INV-2042</div>
+<div class="topbar"><div><div class="row"><h1>INV-2042</h1><span class="badge b-gray">Draft</span></div>
+<div class="sub">Blue Harbor Co. · Issued Nov 14, 2026 · Due Dec 14, 2026</div></div>
+<div class="row"><button class="btn">Preview PDF</button><button class="btn">Save draft</button><button class="btn btn-primary" style="color:#9db4e8">Send invoice</button></div></div>
+<div class="grid" style="grid-template-columns:1.6fr 1fr">
+<div class="card" style="padding:0"><div style="padding:16px 18px"><h2>Line items</h2></div>
+<table><thead><tr><th>Description</th><th style="text-align:center">Qty</th><th style="text-align:right">Amount</th></tr></thead><tbody><tr><td>Brand strategy workshop</td><td style="text-align:center">1</td><td style="text-align:right">$2,400.00</td></tr><tr><td>Logo refresh — 3 concepts</td><td style="text-align:center">1</td><td style="text-align:right">$1,800.00</td></tr><tr style="height:74px"><td>Website design (8 pages)</td><td style="text-align:center">8</td><td style="text-align:right">$3,200.00</td></tr><tr><td>Copywriting</td><td style="text-align:center">12</td><td style="text-align:right">$1,500.00</td></tr></tbody></table>
+<div style="padding:16px 18px;border-top:1px solid #e5e7eb"><div class="between"><span class="muted">Subtotal</span><span>$8,900.00</span></div>
+<div class="between" style="margin-top:6px"><span class="muted">Tax (0%)</span><span>$0.00</span></div>
+<div class="between" style="margin-top:10px;font-size:17px;font-weight:700"><span>Total due</span><span>$8,900.00</span></div></div></div>
+<div class="stack"><div class="card"><h3 style="margin-bottom:10px">Bill to</h3><div style="font-weight:600">Blue Harbor Co.</div>
+<div class="muted">Attn: Priya Raman<br>220 Harbor Way, Suite 4<br>Portland, OR 97209</div></div>
+<div class="card"><div class="field" style="margin:0"><label style="margin-bottom:28px">Notes to client</label><div class="input textarea ph">Thanks for your business! Payment by bank transfer.</div>
+<div class="help">Shown at the bottom of the invoice.</div></div></div>
+<div class="card"><h3 style="margin-bottom:10px">Payment</h3><div class="between"><span class="muted">Terms</span><span>Net 30</span></div>
+<div class="between" style="margin-top:6px"><span class="muted">Methods</span><span>Bank transfer, Card</span></div></div></div></div></main></div></body></html>

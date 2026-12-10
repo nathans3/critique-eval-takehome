@@ -1,0 +1,127 @@
+{
+  "screen": "s09",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s09-1",
+      "priority": "P1",
+      "element": "The \"Email a...\" field label",
+      "bbox": [
+        293,
+        306,
+        60,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Email a...\" even though there is plenty of room, so the field name is unclear.",
+      "fix": "Show the full label \"Email address\" without truncation.",
+      "why": "Truncated labels look broken and make users guess what the field is."
+    },
+    {
+      "finding_id": "b3-s09-2",
+      "priority": "P1",
+      "element": "The Time zone and Language row",
+      "bbox": [
+        293,
+        407,
+        858,
+        92
+      ],
+      "category": "alignment",
+      "problem": "The Time zone label and select sit about 26px lower than the Language label and select, so the two columns are misaligned.",
+      "fix": "Align both fields to the same baseline and reserve consistent space for the Email helper text.",
+      "why": "Staggered fields look like a layout bug and make the form harder to scan."
+    },
+    {
+      "finding_id": "b3-s09-3",
+      "priority": "P1",
+      "element": "The \"Delete account\" button",
+      "bbox": [
+        1021,
+        661,
+        130,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive action has a pale red outline and little visual weight, and it sits right next to a section heading with the same name.",
+      "fix": "Use a stronger destructive style, such as a solid red fill or a darker red border, and make the section visually distinct. Make sure it opens a confirmation step.",
+      "why": "A dangerous action should be clearly identifiable but also protected against accidental clicks."
+    },
+    {
+      "finding_id": "b3-s09-4",
+      "priority": "P1",
+      "element": "Helper text \"We'll send a confirmation if you change it.\"",
+      "bbox": [
+        293,
+        375,
+        238,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The helper text is small (about 11px) and light grey, so it is hard to read.",
+      "fix": "Increase it to 12–13px and use a darker grey that meets 4.5:1 contrast.",
+      "why": "Small low-contrast text is easy to miss and fails accessibility guidelines."
+    },
+    {
+      "finding_id": "b3-s09-5",
+      "priority": "hygiene",
+      "element": "Dropdown arrows in the Time zone and Language selects",
+      "bbox": [
+        690,
+        473,
+        10,
+        10
+      ],
+      "category": "sizing",
+      "problem": "The caret icons are tiny (about 5px) and far from the text, so they barely read as dropdown affordances.",
+      "fix": "Enlarge the chevrons to about 12–16px with a darker tone.",
+      "why": "Clear affordances help users recognise the fields as interactive selects."
+    },
+    {
+      "finding_id": "b3-s09-6",
+      "priority": "hygiene",
+      "element": "The \"Cancel\" and \"Save changes\" buttons",
+      "bbox": [
+        940,
+        556,
+        211,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The buttons are always active and nothing shows whether there are unsaved changes, while \"Last saved 3 minutes ago\" sits far away on the left in light grey.",
+      "fix": "Disable Save until a field changes and place the saved status closer to the actions.",
+      "why": "Clear state feedback prevents unnecessary saves and uncertainty about what was stored."
+    },
+    {
+      "finding_id": "b3-s09-7",
+      "priority": "hygiene",
+      "element": "The inactive tabs \"Notifications\", \"Billing\" and \"Integrations\"",
+      "bbox": [
+        364,
+        86,
+        268,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The inactive tab labels are medium grey on a light background, and the tab row is narrower than the content with a lot of empty space to the right.",
+      "fix": "Darken the inactive tab text and align the layout width consistently.",
+      "why": "Better contrast makes navigation options easier to find."
+    },
+    {
+      "finding_id": "b3-s09-8",
+      "priority": "hygiene",
+      "element": "The \"Delete account\" card heading and description",
+      "bbox": [
+        293,
+        659,
+        350,
+        42
+      ],
+      "category": "spacing",
+      "problem": "The heading and description are tightly packed (about 4px apart) compared with the Profile card, which has more space between its heading and description.",
+      "fix": "Use the same title-to-description spacing as the Profile card.",
+      "why": "Consistent spacing makes the cards look like part of one system."
+    }
+  ]
+}

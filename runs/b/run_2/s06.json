@@ -1,0 +1,142 @@
+{
+  "screen": "s06",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s06-1",
+      "priority": "P0",
+      "element": "\"Food & ...\" card label",
+      "bbox": [
+        255,
+        307,
+        70,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The label is truncated to \"Food & ...\" even though the card has plenty of free space, so the category name can't be read.",
+      "fix": "Show the full name (e.g. \"Food & drink\") by letting it wrap or by reducing the reserved width, and ensure names never truncate.",
+      "why": "Users can't tell what they have selected if the category name is cut off."
+    },
+    {
+      "finding_id": "b2-s06-2",
+      "priority": "P1",
+      "element": "Subtitle \"Pick at least 3 so we can tailor your recommendations.\"",
+      "bbox": [
+        240,
+        143,
+        352,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The instruction text is very light grey and small on white, so it is hard to read.",
+      "fix": "Darken it to a mid-dark grey (at least 4.5:1 contrast) and increase the size to 15-16px.",
+      "why": "It carries the key requirement (minimum 3) that users need to see."
+    },
+    {
+      "finding_id": "b2-s06-3",
+      "priority": "P1",
+      "element": "Second row cards (Wildlife & safari, Road trips)",
+      "bbox": [
+        494,
+        374,
+        462,
+        170
+      ],
+      "category": "alignment",
+      "problem": "Wildlife & safari is shifted right about 10px off the column grid and nearly touches Road trips, so the gaps are uneven and misaligned with the row above.",
+      "fix": "Snap all cards to the same 4-column grid with a consistent 16px gutter.",
+      "why": "Uneven gaps look broken and undermine trust in the interface."
+    },
+    {
+      "finding_id": "b2-s06-4",
+      "priority": "P1",
+      "element": "\"Continue\" button and \"3 selected\" counter",
+      "bbox": [
+        1013,
+        576,
+        187,
+        44
+      ],
+      "category": "clarity",
+      "problem": "The counter is small grey text and doesn't tie to the \"at least 3\" rule, so it's unclear whether Continue is enabled or what happens with fewer selections.",
+      "fix": "Show progress like \"3 of 3 minimum selected\" and visibly disable Continue until the minimum is reached.",
+      "why": "Users need clear feedback on whether they can proceed."
+    },
+    {
+      "finding_id": "b2-s06-5",
+      "priority": "P1",
+      "element": "Unselected radio-circle indicators on cards",
+      "bbox": [
+        675,
+        316,
+        22,
+        22
+      ],
+      "category": "contrast",
+      "problem": "The empty circles have a very faint light grey outline and are hard to see; they also look like radio buttons although multiple selections are allowed.",
+      "fix": "Use a darker outline and a checkbox-style or plus icon to signal multi-select.",
+      "why": "Users may miss the control or assume only one choice is allowed."
+    },
+    {
+      "finding_id": "b2-s06-6",
+      "priority": "hygiene",
+      "element": "\"Back\" button",
+      "bbox": [
+        240,
+        586,
+        56,
+        24
+      ],
+      "category": "consistency",
+      "problem": "Back is plain text with no button affordance and its left edge sits inset from the card grid.",
+      "fix": "Style it as a ghost/secondary button with an arrow icon and align it to the grid edge.",
+      "why": "Navigation controls should look clickable and align with the layout."
+    },
+    {
+      "finding_id": "b2-s06-7",
+      "priority": "hygiene",
+      "element": "\"Step 2 of 3\" indicator",
+      "bbox": [
+        1328,
+        24,
+        72,
+        18
+      ],
+      "category": "hierarchy",
+      "problem": "The step indicator is small grey text in the corner, offering weak progress cues.",
+      "fix": "Add a progress bar or step dots near the heading and darken the text.",
+      "why": "Clear progress helps onboarding completion."
+    },
+    {
+      "finding_id": "b2-s06-8",
+      "priority": "hygiene",
+      "element": "Card color thumbnails",
+      "bbox": [
+        240,
+        189,
+        960,
+        355
+      ],
+      "category": "clarity",
+      "problem": "The thumbnails are plain flat color blocks with no imagery or icons, so they add no meaning to the categories.",
+      "fix": "Replace them with representative photos or icons for each category.",
+      "why": "Visuals help users recognise and choose categories quickly."
+    },
+    {
+      "finding_id": "b2-s06-9",
+      "priority": "hygiene",
+      "element": "Empty space below the footer",
+      "bbox": [
+        0,
+        640,
+        1440,
+        260
+      ],
+      "category": "spacing",
+      "problem": "The content sits at the top with a large empty area below, and the footer actions float mid-page.",
+      "fix": "Pin the footer actions to the bottom of the viewport or center the content vertically.",
+      "why": "A stable action bar placement improves orientation and reachability."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s01",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s01-1",
+      "priority": "P0",
+      "element": "Revenue bar chart (Jan–Nov bars)",
+      "bbox": [
+        287,
+        300,
+        616,
+        200
+      ],
+      "category": "contrast",
+      "problem": "Bars for Jan–Nov are a very pale blue almost identical to the white card background, so the historical data is barely visible.",
+      "fix": "Use a mid-tone blue (e.g. blue-300/400) for past months and keep the saturated blue only for the highlighted month.",
+      "why": "The chart's main job is showing the revenue trend, which can't be read when most bars nearly vanish."
+    },
+    {
+      "finding_id": "a3-s01-2",
+      "priority": "P1",
+      "element": "Outstanding stat card",
+      "bbox": [
+        844,
+        115,
+        272,
+        119
+      ],
+      "category": "alignment",
+      "problem": "This card is offset 9px lower and is taller than its three neighbors, so the stat row has a broken top edge and uneven heights.",
+      "fix": "Align it to the same top (y=106) and height as the other cards using a consistent grid with stretch alignment.",
+      "why": "Misaligned cards look like a bug and break the scan line across the KPI row."
+    },
+    {
+      "finding_id": "a3-s01-3",
+      "priority": "P1",
+      "element": "Recent transactions card title",
+      "bbox": [
+        956,
+        260,
+        130,
+        16
+      ],
+      "category": "consistency",
+      "problem": "The 'Recent transactions' heading is regular weight and smaller, unlike the bold 'Revenue' heading in the adjacent card, and it is indented differently from the table rows.",
+      "fix": "Style it as the same bold card title as 'Revenue' and align its left edge with the row content.",
+      "why": "Sibling cards should share heading styles so hierarchy is predictable."
+    },
+    {
+      "finding_id": "a3-s01-4",
+      "priority": "P1",
+      "element": "Transactions table rows (no column headers)",
+      "bbox": [
+        938,
+        295,
+        465,
+        225
+      ],
+      "category": "clarity",
+      "problem": "The table has no column headers, and the invoice number, amount and status columns are unlabeled; the client names are heavier than the amounts.",
+      "fix": "Add small muted column headers (Client, Invoice, Amount, Status) and right-align amounts.",
+      "why": "Users must infer what each column means, and unaligned numbers are harder to compare."
+    },
+    {
+      "finding_id": "a3-s01-5",
+      "priority": "P1",
+      "element": "Stat card secondary text (e.g. '+12.4% vs last month')",
+      "bbox": [
+        287,
+        190,
+        125,
+        15
+      ],
+      "category": "contrast",
+      "problem": "Tiny grey 12px helper text carries the trend info with no color or icon to signal positive change.",
+      "fix": "Increase to 13px, color the delta green with an arrow, and darken the remaining grey text.",
+      "why": "Trend deltas are key insights and currently look like low-importance footnotes."
+    },
+    {
+      "finding_id": "a3-s01-6",
+      "priority": "hygiene",
+      "element": "Empty area below dashboard cards",
+      "bbox": [
+        232,
+        535,
+        1208,
+        365
+      ],
+      "category": "spacing",
+      "problem": "The content ends at about y=535, leaving over a third of the viewport blank.",
+      "fix": "Add further content such as an activity or overdue-invoice module, or let the cards grow to fill the height.",
+      "why": "The large dead area makes the layout feel unfinished and top-heavy."
+    }
+  ]
+}

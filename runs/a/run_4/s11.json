@@ -1,0 +1,97 @@
+{
+  "screen": "s11",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s11-1",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "Update card is a pill-shaped button 44px tall, while the neighboring \"Change plan\" button has a small-radius rectangle shape and is 36px tall.",
+      "fix": "Use one button style, with the same radius and height, for all secondary buttons across both cards.",
+      "why": "Mismatched button shapes and sizes side by side look unpolished and suggest the actions differ in kind."
+    },
+    {
+      "finding_id": "a4-s11-2",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" link next to \"Change plan\"",
+      "bbox": [
+        420,
+        270,
+        160,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "Cancel subscription is styled as plain gray bold text with no affordance, so it reads like a label rather than a clickable, destructive action.",
+      "fix": "Style it as a clear text link or ghost button, with a destructive color or an underline on hover, and keep it visually separate from Change plan.",
+      "why": "Users need to recognize it as interactive and understand its consequence."
+    },
+    {
+      "finding_id": "a4-s11-3",
+      "priority": "P1",
+      "element": "Card titles \"Pro plan\" vs \"Payment method\"",
+      "bbox": [
+        291,
+        156,
+        70,
+        20
+      ],
+      "category": "consistency",
+      "problem": "The Pro plan title is bold and larger, while the Payment method title is regular weight and smaller, even though both are sibling card headings.",
+      "fix": "Give both card headings the same size and semibold weight, matching Billing history.",
+      "why": "Inconsistent headings weaken the structure of the page."
+    },
+    {
+      "finding_id": "a4-s11-4",
+      "priority": "P1",
+      "element": "Payment method card vs plan card",
+      "bbox": [
+        730,
+        132,
+        446,
+        197
+      ],
+      "category": "alignment",
+      "problem": "The two top cards have different content rhythm: the Update card button sits higher than the Change plan button row, and the payment card has extra empty space at the bottom.",
+      "fix": "Align the button rows to a common baseline, for example by pinning actions to the card bottom with the same padding.",
+      "why": "Aligned actions across side-by-side cards make the layout feel orderly."
+    },
+    {
+      "finding_id": "a4-s11-5",
+      "priority": "hygiene",
+      "element": "Billing history table \"Download\" links and AMOUNT column",
+      "bbox": [
+        907,
+        410,
+        268,
+        155
+      ],
+      "category": "clarity",
+      "problem": "The Download links are repeated with no invoice context and the actions column has no header, and the Amount column sits far from the Description.",
+      "fix": "Add an accessible column header or label such as \"Download invoice PDF\" and tighten the column spacing.",
+      "why": "Clear labels help users and assistive tech understand what each link does."
+    },
+    {
+      "finding_id": "a4-s11-6",
+      "priority": "hygiene",
+      "element": "Content area below the cards and right of the 1176px column",
+      "bbox": [
+        268,
+        590,
+        908,
+        310
+      ],
+      "category": "spacing",
+      "problem": "The content is left-anchored at a fixed width, which leaves a large empty region on the right and the bottom of the page.",
+      "fix": "Center the content column or let it use the available width responsively.",
+      "why": "Balanced use of the canvas makes the screen feel intentional."
+    }
+  ]
+}

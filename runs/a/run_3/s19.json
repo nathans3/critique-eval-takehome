@@ -1,0 +1,97 @@
+{
+  "screen": "s19",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s19-1",
+      "priority": "P0",
+      "element": "Selected delivery slot option \"Tomorr...\"",
+      "bbox": [
+        40,
+        822,
+        700,
+        94
+      ],
+      "category": "clarity",
+      "problem": "The selected slot label is truncated to \"Tomorr...\" so the user cannot tell which slot (morning/afternoon) is chosen, even though there is plenty of room.",
+      "fix": "Show the full label such as \"Tomorrow morning (8–10am)\" and let it wrap or shrink rather than truncate.",
+      "why": "Users must confirm the delivery time they are paying for before placing the order."
+    },
+    {
+      "finding_id": "a3-s19-2",
+      "priority": "P1",
+      "element": "Postcode input field",
+      "bbox": [
+        402,
+        526,
+        338,
+        80
+      ],
+      "category": "alignment",
+      "problem": "The Postcode field sits about 44px lower than the City field, so the two side-by-side inputs are misaligned and the Postcode label floats far from its input.",
+      "fix": "Align both inputs on the same top edge with an identical label-to-input gap.",
+      "why": "Misaligned paired fields look broken and weaken the link between label and input."
+    },
+    {
+      "finding_id": "a3-s19-3",
+      "priority": "P1",
+      "element": "Delivery fee helper text \"Delivery fee is charged when your order is packed. Free over £25.\"",
+      "bbox": [
+        40,
+        1042,
+        686,
+        66
+      ],
+      "category": "contrast",
+      "problem": "Light grey small text on white has very low contrast and is hard to read, yet it carries fee information.",
+      "fix": "Darken the text to a mid-dark grey with at least 4.5:1 contrast.",
+      "why": "Pricing information that is unreadable causes surprise charges and distrust."
+    },
+    {
+      "finding_id": "a3-s19-4",
+      "priority": "P1",
+      "element": "Delivery slot price labels (£2.99, £1.99)",
+      "bbox": [
+        630,
+        742,
+        82,
+        260
+      ],
+      "category": "contrast",
+      "problem": "Prices are in a lighter grey than the option labels and are weakly emphasised, making cost differences hard to compare.",
+      "fix": "Use the primary text colour and a medium weight for prices.",
+      "why": "Price is a key factor in choosing a slot."
+    },
+    {
+      "finding_id": "a3-s19-5",
+      "priority": "hygiene",
+      "element": "Total row and \"Place order\" bar",
+      "bbox": [
+        0,
+        1440,
+        780,
+        248
+      ],
+      "category": "hierarchy",
+      "problem": "The Total is small and the bar is separated from the form by a large empty gap with only a faint divider, so the summary breakdown (items, delivery) is missing.",
+      "fix": "Show a brief subtotal plus delivery breakdown and make the Total larger, with a stronger separator.",
+      "why": "Users want to see how the total includes the chosen delivery fee before committing."
+    },
+    {
+      "finding_id": "a3-s19-6",
+      "priority": "hygiene",
+      "element": "Radio buttons and card icon in options",
+      "bbox": [
+        68,
+        740,
+        40,
+        520
+      ],
+      "category": "consistency",
+      "problem": "Unselected radio outlines are very pale and the selected card has a different height and border weight from the others.",
+      "fix": "Use consistent card heights and a stronger unselected radio border.",
+      "why": "Consistent, visible controls make the choice state easier to scan."
+    }
+  ]
+}

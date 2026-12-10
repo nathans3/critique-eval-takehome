@@ -1,0 +1,97 @@
+{
+  "screen": "s19",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s19-1",
+      "priority": "P0",
+      "element": "Selected delivery slot option \"Tomorr...\"",
+      "bbox": [
+        40,
+        822,
+        700,
+        94
+      ],
+      "category": "clarity",
+      "problem": "The selected slot label is truncated to \"Tomorr...\" even though there is plenty of room, so the user can't confirm which slot is chosen.",
+      "fix": "Show the full label such as \"Tomorrow morning (8–10am)\" and let it wrap if needed.",
+      "why": "Users must be able to verify the delivery time they are paying for."
+    },
+    {
+      "finding_id": "a5-s19-2",
+      "priority": "P1",
+      "element": "Postcode input field",
+      "bbox": [
+        402,
+        526,
+        338,
+        80
+      ],
+      "category": "alignment",
+      "problem": "The Postcode field sits about 44px lower than the City field beside it, leaving a big gap under its label and misaligning the row.",
+      "fix": "Align both inputs to the same top edge directly under their labels.",
+      "why": "Misaligned side-by-side fields look broken and make the form harder to scan."
+    },
+    {
+      "finding_id": "a5-s19-3",
+      "priority": "P1",
+      "element": "Delivery fee helper text \"Delivery fee is charged when your order is packed...\"",
+      "bbox": [
+        40,
+        1042,
+        684,
+        64
+      ],
+      "category": "contrast",
+      "problem": "The light grey small text on white has low contrast and is hard to read, yet it carries billing information.",
+      "fix": "Darken the text to a mid-dark grey with at least 4.5:1 contrast.",
+      "why": "Important fee information must be legible."
+    },
+    {
+      "finding_id": "a5-s19-4",
+      "priority": "P1",
+      "element": "Delivery slot prices (£2.99, £1.99)",
+      "bbox": [
+        634,
+        742,
+        78,
+        242
+      ],
+      "category": "contrast",
+      "problem": "Prices are in a lighter grey than the labels, making cost differences between slots weaker to compare.",
+      "fix": "Use the primary text color and a medium weight for the prices.",
+      "why": "Price is a key decision factor in choosing a slot."
+    },
+    {
+      "finding_id": "a5-s19-5",
+      "priority": "hygiene",
+      "element": "Empty space between Payment card and Total bar",
+      "bbox": [
+        0,
+        1302,
+        780,
+        136
+      ],
+      "category": "spacing",
+      "problem": "The footer total is separated from the content by an unused gap and the Total row has a faint divider that barely registers.",
+      "fix": "Tighten the spacing, or add a small order summary (items, delivery) in the gap, and strengthen the divider.",
+      "why": "Better grouping makes the total feel connected to the order."
+    },
+    {
+      "finding_id": "a5-s19-6",
+      "priority": "hygiene",
+      "element": "\"Change\" link in Payment card",
+      "bbox": [
+        606,
+        1240,
+        106,
+        32
+      ],
+      "category": "sizing",
+      "problem": "The Change action is a small text-only link with a small tap target.",
+      "fix": "Pad the tap area to at least 44px high and make it a clear secondary button style.",
+      "why": "Small tap targets cause missed taps on mobile."
+    }
+  ]
+}

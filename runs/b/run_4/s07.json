@@ -1,0 +1,142 @@
+{
+  "screen": "s07",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s07-1",
+      "priority": "P0",
+      "element": "\"Get started\" button label",
+      "bbox": [
+        40,
+        1460,
+        700,
+        100
+      ],
+      "category": "contrast",
+      "problem": "The light blue-lavender label on the dark green button has very low contrast and looks disabled.",
+      "fix": "Use white text on the dark green fill, matching the other white-on-green text on this screen.",
+      "why": "The primary call to action must be readable at a glance or users may not notice or trust it."
+    },
+    {
+      "finding_id": "b4-s07-2",
+      "priority": "P1",
+      "element": "Hero card with \"Lisbon · 4 days\"",
+      "bbox": [
+        40,
+        292,
+        700,
+        600
+      ],
+      "category": "clarity",
+      "problem": "The large card is a flat gradient with no image or itinerary content, so it looks like a failed image load and doesn't show what the product does.",
+      "fix": "Fill the card with a Lisbon photo or itinerary preview, and add a dark scrim under the caption.",
+      "why": "A placeholder-looking hero wastes the most prominent space and weakens the value proposition."
+    },
+    {
+      "finding_id": "b4-s07-3",
+      "priority": "P1",
+      "element": "Page indicator dots",
+      "bbox": [
+        40,
+        1257,
+        90,
+        16
+      ],
+      "category": "clarity",
+      "problem": "The inactive dots are very pale grey and tiny, and nothing suggests the screen can be swiped.",
+      "fix": "Darken the inactive dots, enlarge them slightly, and add a Next or Skip affordance or a visible swipe cue.",
+      "why": "Users may not realise there are more onboarding steps."
+    },
+    {
+      "finding_id": "b4-s07-4",
+      "priority": "P1",
+      "element": "\"I already have an account\" link",
+      "bbox": [
+        225,
+        1592,
+        330,
+        34
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is small, light grey plain text with no link or button styling and a small tap target.",
+      "fix": "Style it as a clear text button with a darker or brand colour, a label like \"Log in\", and a tap area of at least 44px height.",
+      "why": "Returning users need to find the sign-in path easily and tap it reliably."
+    },
+    {
+      "finding_id": "b4-s07-5",
+      "priority": "P1",
+      "element": "Close \"X\" icon at top right",
+      "bbox": [
+        708,
+        104,
+        36,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The icon-only X on a first welcome screen is ambiguous: it is unclear what is being closed or where it leads, and the glyph is small.",
+      "fix": "Remove it if the screen is the entry point, or replace it with a labelled \"Skip\" and enlarge the tap target to 44px.",
+      "why": "An unexplained dismiss control can lead users to abandon onboarding or lose their place."
+    },
+    {
+      "finding_id": "b4-s07-6",
+      "priority": "P1",
+      "element": "Subtitle \"Tell us what you love…\"",
+      "bbox": [
+        40,
+        1112,
+        660,
+        90
+      ],
+      "category": "contrast",
+      "problem": "The mid-grey subtitle is lighter and thinner than the headline, so it is somewhat weak for body copy.",
+      "fix": "Darken the grey to around #4B5563 or darker.",
+      "why": "Better contrast keeps the value proposition readable in varied lighting."
+    },
+    {
+      "finding_id": "b4-s07-7",
+      "priority": "hygiene",
+      "element": "Hero caption \"Lisbon · 4 days\"",
+      "bbox": [
+        88,
+        794,
+        282,
+        46
+      ],
+      "category": "contrast",
+      "problem": "White text sits on the light mint corner of the gradient, where contrast drops.",
+      "fix": "Add a bottom gradient overlay or darken the lower part of the card.",
+      "why": "The caption should stay legible regardless of the gradient position."
+    },
+    {
+      "finding_id": "b4-s07-8",
+      "priority": "hygiene",
+      "element": "Vertical spacing between page dots and the button",
+      "bbox": [
+        40,
+        1280,
+        700,
+        180
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the dots from the CTA while the top has a similarly large empty area above the card.",
+      "fix": "Rebalance the spacing by enlarging the hero or tightening the gaps so the content groups cohesively.",
+      "why": "Even rhythm makes the layout feel intentional and keeps the CTA connected to the content."
+    },
+    {
+      "finding_id": "b4-s07-9",
+      "priority": "hygiene",
+      "element": "Status bar battery icon",
+      "bbox": [
+        700,
+        34,
+        38,
+        20
+      ],
+      "category": "consistency",
+      "problem": "The battery icon is an empty outline and looks unlike the system style.",
+      "fix": "Use the standard filled battery glyph.",
+      "why": "Consistency with the OS makes the screen feel polished."
+    }
+  ]
+}

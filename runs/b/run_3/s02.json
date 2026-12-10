@@ -1,0 +1,157 @@
+{
+  "screen": "s02",
+  "prompt": "b",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "b3-s02-1",
+      "priority": "P1",
+      "element": "Due column dates (e.g. \"Dec 02, 2026\")",
+      "bbox": [
+        867,
+        274,
+        90,
+        346
+      ],
+      "category": "contrast",
+      "problem": "The Due dates are light gray on white, much fainter than the Issued dates, so they are hard to read.",
+      "fix": "Use the same text color as the Issued column, and reserve a distinct color (e.g. red) for overdue dates.",
+      "why": "Due date is key information for invoices, and low-contrast text is hard to read and fails accessibility."
+    },
+    {
+      "finding_id": "b3-s02-2",
+      "priority": "P1",
+      "element": "\"Partiall...\" tab",
+      "bbox": [
+        547,
+        115,
+        60,
+        20
+      ],
+      "category": "clarity",
+      "problem": "The tab label is truncated with an ellipsis even though there is empty space to its right, so the filter name is unclear.",
+      "fix": "Show the full label \"Partially paid\" and fix the tab widths and spacing.",
+      "why": "Users should not have to guess what a filter tab means, and the label should match the status badge."
+    },
+    {
+      "finding_id": "b3-s02-3",
+      "priority": "P1",
+      "element": "Tab row (All, Paid, Pending, Overdue, Partiall..., Draft)",
+      "bbox": [
+        268,
+        112,
+        410,
+        24
+      ],
+      "category": "clarity",
+      "problem": "The tabs show no counts, and the uneven gap after \"Partiall...\" makes the row look broken.",
+      "fix": "Add counts to each tab and use even spacing between tabs.",
+      "why": "Counts help users scan the workload at a glance and consistent spacing reads as intentional."
+    },
+    {
+      "finding_id": "b3-s02-4",
+      "priority": "P1",
+      "element": "Filter button",
+      "bbox": [
+        1161,
+        163,
+        102,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The Filter button is pill-shaped and taller than the neighboring Export CSV button and the search field, which are rectangles with different heights.",
+      "fix": "Give Filter, Export CSV and search the same height and corner radius.",
+      "why": "Mismatched controls in one toolbar look unpolished and suggest the buttons differ in function."
+    },
+    {
+      "finding_id": "b3-s02-5",
+      "priority": "P1",
+      "element": "Status column badges",
+      "bbox": [
+        1216,
+        272,
+        97,
+        346
+      ],
+      "category": "hierarchy",
+      "problem": "The status badges are small with tiny text, and the Paid badge is the same weight as Overdue, so problem invoices don't stand out.",
+      "fix": "Make the badges slightly larger, and make Overdue more saturated or add an icon.",
+      "why": "Overdue invoices need attention and should be spotted quickly when scanning."
+    },
+    {
+      "finding_id": "b3-s02-6",
+      "priority": "P1",
+      "element": "Table rows",
+      "bbox": [
+        269,
+        260,
+        1134,
+        370
+      ],
+      "category": "clarity",
+      "problem": "The rows show no hover state, no row actions and no indication that they are clickable or sortable; the column headers show no sort arrows.",
+      "fix": "Add a hover highlight, a row action menu, and sort indicators on the headers.",
+      "why": "Users can't tell how to open, edit or sort invoices."
+    },
+    {
+      "finding_id": "b3-s02-7",
+      "priority": "hygiene",
+      "element": "Search invoices or clients input",
+      "bbox": [
+        268,
+        165,
+        320,
+        40
+      ],
+      "category": "contrast",
+      "problem": "The placeholder text and search icon are low-contrast gray, and the input border is very faint.",
+      "fix": "Darken the placeholder and border to meet contrast guidelines.",
+      "why": "A faint input is harder to find and read."
+    },
+    {
+      "finding_id": "b3-s02-8",
+      "priority": "hygiene",
+      "element": "Table header labels",
+      "bbox": [
+        283,
+        234,
+        985,
+        14
+      ],
+      "category": "sizing",
+      "problem": "The uppercase header labels are very small and light.",
+      "fix": "Increase the size to 12–13px and darken the color.",
+      "why": "Headers anchor the table and need to stay legible."
+    },
+    {
+      "finding_id": "b3-s02-9",
+      "priority": "hygiene",
+      "element": "Amount and Status columns",
+      "bbox": [
+        1100,
+        232,
+        230,
+        20
+      ],
+      "category": "alignment",
+      "problem": "The right-aligned Amount column sits tight against the left-aligned Status column, with little gap between them.",
+      "fix": "Add more padding between Amount and Status.",
+      "why": "Numbers and badges look crowded without space between the columns."
+    },
+    {
+      "finding_id": "b3-s02-10",
+      "priority": "hygiene",
+      "element": "Sidebar nav icons (Clients and Team)",
+      "bbox": [
+        24,
+        158,
+        18,
+        92
+      ],
+      "category": "consistency",
+      "problem": "The Clients and Team icons are nearly identical people icons.",
+      "fix": "Use a distinct icon for each, such as a building or contact card for Clients.",
+      "why": "Similar icons make it harder to tell the items apart."
+    }
+  ]
+}

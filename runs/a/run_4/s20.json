@@ -1,0 +1,97 @@
+{
+  "screen": "s20",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        44
+      ],
+      "category": "sizing",
+      "problem": "The close icon is a thin glyph about 24px wide with no visible container, so the tap target looks small and the control is easy to miss.",
+      "fix": "Enlarge the hit area to at least 44px, and consider a filled circular background or a heavier stroke.",
+      "why": "A small, faint dismiss control is hard to hit and hard to find on a confirmation screen."
+    },
+    {
+      "finding_id": "a4-s20-2",
+      "priority": "P1",
+      "element": "\"You'll get a text when your driver is 10 minutes away.\" note",
+      "bbox": [
+        72,
+        984,
+        637,
+        34
+      ],
+      "category": "contrast",
+      "problem": "This note is small, light grey text set under the card, so it carries little weight even though it explains what happens next.",
+      "fix": "Darken the text to the secondary-text color, increase its size slightly, and group it with the card or put it in an info row with an icon.",
+      "why": "Users need to see what happens next, and low-emphasis text is easily overlooked."
+    },
+    {
+      "finding_id": "a4-s20-3",
+      "priority": "P1",
+      "element": "Empty space between the note and the \"Track order\" button",
+      "bbox": [
+        40,
+        1040,
+        700,
+        360
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the order summary from the buttons, so the content feels top-heavy and the buttons feel disconnected.",
+      "fix": "Spread the content more evenly, for example by centering the hero and card vertically or adding a delivery-status or ETA element in the gap.",
+      "why": "Uneven spacing weakens the grouping between the order details and the actions that relate to them."
+    },
+    {
+      "finding_id": "a4-s20-4",
+      "priority": "hygiene",
+      "element": "Order summary card labels (\"Order\", \"Items\", \"Delivery to\")",
+      "bbox": [
+        72,
+        710,
+        640,
+        150
+      ],
+      "category": "contrast",
+      "problem": "The grey labels are light against the pale grey card, and \"Items\" shows only \"6\" with no unit.",
+      "fix": "Darken the label grey, and change the value to \"6 items\".",
+      "why": "Better contrast and clearer values make the receipt easier to scan."
+    },
+    {
+      "finding_id": "a4-s20-5",
+      "priority": "hygiene",
+      "element": "\"We'll deliver tomorrow between 8 and 10am.\" subtitle",
+      "bbox": [
+        69,
+        570,
+        642,
+        38
+      ],
+      "category": "hierarchy",
+      "problem": "The delivery window is the key information on the screen but is set in light grey regular text, which makes it weaker than it should be.",
+      "fix": "Darken the subtitle and raise its weight to medium, or bold the time window.",
+      "why": "Users came to this screen to learn when their order arrives."
+    },
+    {
+      "finding_id": "a4-s20-6",
+      "priority": "hygiene",
+      "element": "\"Back to home\" secondary button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "consistency",
+      "problem": "The outlined button has a very faint grey border, so its edge is barely visible against the white background.",
+      "fix": "Strengthen the border color to a mid-grey, such as #9CA3AF.",
+      "why": "The button's boundary needs to be perceivable for it to read clearly as a control."
+    }
+  ]
+}

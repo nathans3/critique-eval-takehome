@@ -1,0 +1,142 @@
+{
+  "screen": "s18",
+  "prompt": "b",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "b1-s18-1",
+      "priority": "P0",
+      "element": "\"Continue shopping\" button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is styled identically to the primary \"Checkout\" button, so the two filled orange buttons compete.",
+      "fix": "Restyle \"Continue shopping\" as an outline or text button and keep \"Checkout\" as the only filled button.",
+      "why": "Users need one clear primary action, and an equally strong secondary risks misclicks and slows the decision to pay."
+    },
+    {
+      "finding_id": "b1-s18-2",
+      "priority": "P1",
+      "element": "Sourdough loaf card",
+      "bbox": [
+        40,
+        436,
+        700,
+        206
+      ],
+      "category": "consistency",
+      "problem": "This card has square corners while the cards above and below it have large rounded corners.",
+      "fix": "Apply the same corner radius to the Sourdough card as the other item cards.",
+      "why": "The inconsistency looks like a bug and weakens trust in the screen."
+    },
+    {
+      "finding_id": "b1-s18-3",
+      "priority": "P1",
+      "element": "Quantity steppers (−/+ with count)",
+      "bbox": [
+        219,
+        326,
+        191,
+        64
+      ],
+      "category": "consistency",
+      "problem": "The tomatoes stepper has smaller, narrower buttons (about 43px wide) than the other two (about 63px), so the controls and the count don't line up between rows.",
+      "fix": "Use the same stepper dimensions in every row, with at least 44px touch targets.",
+      "why": "Inconsistent controls look sloppy and the small buttons are harder to tap."
+    },
+    {
+      "finding_id": "b1-s18-4",
+      "priority": "P1",
+      "element": "Quantity decrement (−) buttons",
+      "bbox": [
+        219,
+        340,
+        43,
+        42
+      ],
+      "category": "clarity",
+      "problem": "There is no way to remove an item, and it is unclear whether − at quantity 1 removes the item.",
+      "fix": "Add a labelled remove action, or switch − to a trash icon when the quantity is 1.",
+      "why": "Users expect to remove items without guessing."
+    },
+    {
+      "finding_id": "b1-s18-5",
+      "priority": "P1",
+      "element": "\"Add £11.55 more for free delivery.\" note",
+      "bbox": [
+        40,
+        1138,
+        380,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The free-delivery incentive is small, grey text detached below the totals, so it is easy to miss.",
+      "fix": "Move it into the summary card or a banner with a progress bar and stronger contrast.",
+      "why": "It is a useful nudge that affects the order value and the delivery cost shown above."
+    },
+    {
+      "finding_id": "b1-s18-6",
+      "priority": "P1",
+      "element": "Item weights (500 g, 800 g, 1 L) and summary labels",
+      "bbox": [
+        219,
+        280,
+        66,
+        26
+      ],
+      "category": "contrast",
+      "problem": "The light grey secondary text is small and low in contrast against white and the pale summary background.",
+      "fix": "Darken the grey to at least 4.5:1 contrast and increase the size slightly.",
+      "why": "Readability suffers in bright light, and the labels carry the unit information."
+    },
+    {
+      "finding_id": "b1-s18-7",
+      "priority": "hygiene",
+      "element": "Product image placeholders",
+      "bbox": [
+        66,
+        234,
+        128,
+        128
+      ],
+      "category": "clarity",
+      "problem": "The items show flat colour blocks instead of product images, so they cannot be identified visually.",
+      "fix": "Show real product photos, with a neutral placeholder only while loading.",
+      "why": "Images help users recognise items quickly and confirm their cart."
+    },
+    {
+      "finding_id": "b1-s18-8",
+      "priority": "hygiene",
+      "element": "Back arrow icon",
+      "bbox": [
+        52,
+        116,
+        32,
+        40
+      ],
+      "category": "sizing",
+      "problem": "The chevron is small and has no visible tap area or label.",
+      "fix": "Give it a 44×44 touch target and an accessibility label such as \"Back\".",
+      "why": "Small icon-only targets are harder to hit."
+    },
+    {
+      "finding_id": "b1-s18-9",
+      "priority": "hygiene",
+      "element": "Empty space above the footer buttons",
+      "bbox": [
+        0,
+        1180,
+        780,
+        198
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the summary from the pinned buttons, so the totals feel disconnected from the checkout action.",
+      "fix": "Tighten the layout or place the summary just above the pinned footer.",
+      "why": "Keeping related elements close makes the flow easier to scan."
+    }
+  ]
+}

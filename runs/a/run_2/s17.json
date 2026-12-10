@@ -1,0 +1,97 @@
+{
+  "screen": "s17",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s17-1",
+      "priority": "P1",
+      "element": "Add (+) buttons on the product cards, especially the \"Heirloom tomatoes\" one",
+      "bbox": [
+        311,
+        1167,
+        46,
+        46
+      ],
+      "category": "consistency",
+      "problem": "The add buttons come in different sizes (about 46px on the tomatoes card versus 68px elsewhere), so the price rows are misaligned between neighbouring cards.",
+      "fix": "Use one add-button size, around 48-56px, on every card and align the price rows to the same baseline.",
+      "why": "Inconsistent controls look broken and the smaller target is harder to tap."
+    },
+    {
+      "finding_id": "a2-s17-2",
+      "priority": "P1",
+      "element": "Product images (pink, yellow, grey, green blocks)",
+      "bbox": [
+        42,
+        838,
+        696,
+        220
+      ],
+      "category": "clarity",
+      "problem": "The cards show flat colour placeholders instead of product photos, so the products can't be recognised visually.",
+      "fix": "Replace the blocks with real product photography or illustrations, and use a neutral fallback only while images load.",
+      "why": "People shopping for groceries rely on images to identify and trust products."
+    },
+    {
+      "finding_id": "a2-s17-3",
+      "priority": "P1",
+      "element": "Promo banner text \"Code BASIL20 · ends Sunday\"",
+      "bbox": [
+        77,
+        533,
+        353,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Thin white small text sits on the lighter orange part of the gradient and has low contrast, and the banner has no button or clear action.",
+      "fix": "Darken the gradient or use bolder text, and add a \"Shop now\" or \"Copy code\" button.",
+      "why": "The offer details must be readable, and the banner needs a clear next step to be effective."
+    },
+    {
+      "finding_id": "a2-s17-4",
+      "priority": "P1",
+      "element": "Pagination dots under the banner",
+      "bbox": [
+        333,
+        622,
+        116,
+        18
+      ],
+      "category": "sizing",
+      "problem": "The inactive dots are tiny, light grey and low contrast against the white background.",
+      "fix": "Make the inactive dots larger and darker, for example a mid-grey at 8-10px.",
+      "why": "Users may not notice there are more banners to swipe through."
+    },
+    {
+      "finding_id": "a2-s17-5",
+      "priority": "hygiene",
+      "element": "Weight labels (\"500 g\", \"800 g\", \"1 L\", \"200 g\") and inactive nav labels",
+      "bbox": [
+        63,
+        1122,
+        60,
+        28
+      ],
+      "category": "contrast",
+      "problem": "Light grey secondary text on white is low contrast and fairly small.",
+      "fix": "Darken the grey to meet at least 4.5:1 contrast.",
+      "why": "Quantity is key product information and should be easy to read."
+    },
+    {
+      "finding_id": "a2-s17-6",
+      "priority": "hygiene",
+      "element": "Category chips row (\"Pantry\" chip)",
+      "bbox": [
+        628,
+        670,
+        112,
+        64
+      ],
+      "category": "clarity",
+      "problem": "The last chip is cut off at the right edge with no fade, so it looks like a clipping error rather than a scrollable row.",
+      "fix": "Add an edge fade, or let the row bleed to the screen edge so it clearly scrolls.",
+      "why": "Users should be able to tell that more categories exist."
+    }
+  ]
+}

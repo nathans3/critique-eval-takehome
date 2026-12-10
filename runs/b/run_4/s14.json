@@ -1,0 +1,157 @@
+{
+  "screen": "s14",
+  "prompt": "b",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "b4-s14-1",
+      "priority": "P0",
+      "element": "Hero subheading \"Stackhouse builds, previews and deploys every commit...\"",
+      "bbox": [
+        180,
+        314,
+        475,
+        78
+      ],
+      "category": "contrast",
+      "problem": "The light gray body text on white has very low contrast, so the main value proposition is hard to read.",
+      "fix": "Darken the text to a mid-dark slate (about #4B5563 or darker) to reach at least 4.5:1 contrast.",
+      "why": "Visitors have to read this copy to understand the product, and faint text gets skipped or strains the eyes."
+    },
+    {
+      "finding_id": "b4-s14-2",
+      "priority": "P1",
+      "element": "\"Deploy now\" and \"Read the docs\" buttons",
+      "bbox": [
+        180,
+        422,
+        283,
+        44
+      ],
+      "category": "hierarchy",
+      "problem": "Both hero buttons use the same solid dark style, so the primary action is not distinguished from the secondary one.",
+      "fix": "Make \"Read the docs\" a secondary style (outline or ghost) and keep \"Deploy now\" solid.",
+      "why": "A clear primary CTA speeds up the decision and increases conversions."
+    },
+    {
+      "finding_id": "b4-s14-3",
+      "priority": "P1",
+      "element": "Terminal code card first line \"$ stackhouse deploy\"",
+      "bbox": [
+        790,
+        268,
+        152,
+        16
+      ],
+      "category": "contrast",
+      "problem": "The dim gray-blue command text on the near-black background is barely legible, and the terminal text is small.",
+      "fix": "Lighten the command line to a light gray and increase the terminal font size to 14–15px.",
+      "why": "The command is the key step the demo is meant to show."
+    },
+    {
+      "finding_id": "b4-s14-4",
+      "priority": "P1",
+      "element": "Navigation links \"Pricing\", \"Docs\", \"Customers\"",
+      "bbox": [
+        293,
+        27,
+        196,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The inactive nav links are light gray and small, with only a weak distinction from the active \"Product\" item.",
+      "fix": "Darken the inactive links and mark the active item with an underline or stronger weight.",
+      "why": "Navigation needs to be legible and show the current location."
+    },
+    {
+      "finding_id": "b4-s14-5",
+      "priority": "P1",
+      "element": "Header buttons \"Sign in\" and \"Start deploying\"",
+      "bbox": [
+        1202,
+        18,
+        190,
+        36
+      ],
+      "category": "consistency",
+      "problem": "The header \"Start deploying\" CTA and the hero \"Deploy now\" use different labels for the same action.",
+      "fix": "Use one label for the sign-up action across the page, such as \"Start deploying\".",
+      "why": "Different wording for the same action makes users wonder whether the two lead to different places."
+    },
+    {
+      "finding_id": "b4-s14-6",
+      "priority": "hygiene",
+      "element": "Feature cards row (middle card)",
+      "bbox": [
+        547,
+        547,
+        346,
+        164
+      ],
+      "category": "consistency",
+      "problem": "The middle card has square corners while the neighbouring cards are rounded.",
+      "fix": "Apply the same border radius to all three cards.",
+      "why": "Inconsistent corners look like a bug and weaken polish."
+    },
+    {
+      "finding_id": "b4-s14-7",
+      "priority": "hygiene",
+      "element": "Hero text and terminal card vertical alignment",
+      "bbox": [
+        769,
+        242,
+        491,
+        161
+      ],
+      "category": "alignment",
+      "problem": "The terminal card is vertically centered on its own, so its top and bottom edges don't line up with the headline or the button row.",
+      "fix": "Align the card top with the badge or headline and its bottom with the buttons or the note below them.",
+      "why": "Shared alignment edges make the two-column hero feel deliberate."
+    },
+    {
+      "finding_id": "b4-s14-8",
+      "priority": "hygiene",
+      "element": "Feature card icons",
+      "bbox": [
+        203,
+        570,
+        769,
+        36
+      ],
+      "category": "clarity",
+      "problem": "The icons are tiny, thin-stroked, and low in contrast inside their gray tiles.",
+      "fix": "Increase the icon size and stroke weight, or tint the icons with the brand color.",
+      "why": "Larger, stronger icons help users scan the features."
+    },
+    {
+      "finding_id": "b4-s14-9",
+      "priority": "hygiene",
+      "element": "Note \"Free for personal projects. No credit card.\"",
+      "bbox": [
+        180,
+        482,
+        254,
+        16
+      ],
+      "category": "sizing",
+      "problem": "The reassurance text is very small and gray under the buttons, so it is easy to miss.",
+      "fix": "Increase it to 14px with a darker color.",
+      "why": "This copy reduces sign-up hesitation, but only if people notice it."
+    },
+    {
+      "finding_id": "b4-s14-10",
+      "priority": "hygiene",
+      "element": "Empty space below feature cards",
+      "bbox": [
+        0,
+        720,
+        1440,
+        180
+      ],
+      "category": "spacing",
+      "problem": "A large blank area sits below the cards, with no content or footer.",
+      "fix": "Add a next section such as logos or social proof, or tighten the layout.",
+      "why": "The empty space makes the page feel unfinished and gives no reason to keep scrolling."
+    }
+  ]
+}

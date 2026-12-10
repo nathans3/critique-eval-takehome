@@ -1,0 +1,97 @@
+{
+  "screen": "s18",
+  "prompt": "a",
+  "run": 4,
+  "findings": [
+    {
+      "finding_id": "a4-s18-1",
+      "priority": "P0",
+      "element": "\"Continue shopping\" button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary action is styled identically to the primary \"Checkout · £15.44\" button, with the same solid orange fill, size and white text.",
+      "fix": "Restyle \"Continue shopping\" as an outline or text button, keeping the solid fill only for Checkout.",
+      "why": "Two equal-weight buttons hide the primary action and make the main decision slower and more error-prone."
+    },
+    {
+      "finding_id": "a4-s18-2",
+      "priority": "P1",
+      "element": "Sourdough loaf card (middle item)",
+      "bbox": [
+        40,
+        436,
+        700,
+        206
+      ],
+      "category": "consistency",
+      "problem": "The card has square corners while the cards above and below have large rounded corners.",
+      "fix": "Apply the same corner radius and border treatment to the Sourdough card as the other two.",
+      "why": "The inconsistency looks like a bug and weakens the list's cohesion."
+    },
+    {
+      "finding_id": "a4-s18-3",
+      "priority": "P1",
+      "element": "Quantity steppers on the tomato row",
+      "bbox": [
+        219,
+        326,
+        171,
+        64
+      ],
+      "category": "consistency",
+      "problem": "The tomato stepper's minus button is narrower (about 43px) than the other rows' (about 63px), so the number and plus button sit at different x positions.",
+      "fix": "Use one stepper component with identical button widths and spacing in every row.",
+      "why": "Misaligned controls look sloppy and the tap targets are inconsistent."
+    },
+    {
+      "finding_id": "a4-s18-4",
+      "priority": "P1",
+      "element": "\"Add £11.55 more for free delivery.\" note",
+      "bbox": [
+        40,
+        1138,
+        380,
+        30
+      ],
+      "category": "hierarchy",
+      "problem": "The free-delivery incentive is small, grey, plain text detached below the summary card, so it is easy to miss.",
+      "fix": "Move it into or directly above the summary with a progress bar and stronger text colour.",
+      "why": "It is a useful nudge to raise basket value but is currently overlooked."
+    },
+    {
+      "finding_id": "a4-s18-5",
+      "priority": "P1",
+      "element": "Quantity minus/plus buttons",
+      "bbox": [
+        219,
+        326,
+        171,
+        64
+      ],
+      "category": "sizing",
+      "problem": "The stepper buttons are about 43–63px wide in the 780px-wide screenshot, with thin light borders, and the tomato minus is the smallest; it risks falling under a comfortable touch target.",
+      "fix": "Make all stepper buttons at least 44pt with clearer borders, and add a remove option when quantity reaches 1.",
+      "why": "Small low-contrast targets make quantity edits error-prone, and there is no obvious way to remove an item."
+    },
+    {
+      "finding_id": "a4-s18-6",
+      "priority": "hygiene",
+      "element": "Product image placeholders",
+      "bbox": [
+        66,
+        234,
+        128,
+        128
+      ],
+      "category": "clarity",
+      "problem": "The product images are flat colour blocks (pink, yellow, grey), so they carry no product information.",
+      "fix": "Use real product photos or a consistent placeholder icon.",
+      "why": "Real imagery helps users recognise items and builds trust."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "screen": "s16",
+  "prompt": "a",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "a5-s16-1",
+      "priority": "P1",
+      "element": "\"Forgot password?\" link",
+      "bbox": [
+        773,
+        521,
+        114,
+        17
+      ],
+      "category": "clarity",
+      "problem": "The link is the same dark color and weight as the field labels, with no underline, so it doesn't read as a link.",
+      "fix": "Give it a link treatment, such as an accent color or an underline, and keep the labels in a neutral weight.",
+      "why": "Users who are locked out need to spot the recovery path quickly."
+    },
+    {
+      "finding_id": "a5-s16-2",
+      "priority": "P1",
+      "element": "\"Create an account\" link",
+      "bbox": [
+        726,
+        703,
+        124,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The link is only distinguished from the surrounding text by weight and has no underline or color change, so it looks like emphasized text.",
+      "fix": "Style it as a clear link with an accent color or underline.",
+      "why": "New users need an obvious route to sign up."
+    },
+    {
+      "finding_id": "a5-s16-3",
+      "priority": "P1",
+      "element": "Email and Password input fields",
+      "bbox": [
+        553,
+        464,
+        334,
+        121
+      ],
+      "category": "contrast",
+      "problem": "The input borders are very light gray on white, and the placeholder and dot text are pale, so the fields are barely distinguishable from the card.",
+      "fix": "Darken the borders to about 3:1 contrast and use a darker placeholder color.",
+      "why": "Low-contrast form controls are hard to see and fail accessibility guidelines."
+    },
+    {
+      "finding_id": "a5-s16-4",
+      "priority": "hygiene",
+      "element": "\"or\" divider",
+      "bbox": [
+        553,
+        404,
+        334,
+        15
+      ],
+      "category": "contrast",
+      "problem": "The divider lines and the small gray \"or\" text are very faint.",
+      "fix": "Darken the lines and text a little and increase the text size to 13px.",
+      "why": "Faint dividers are hard to see and weaken the separation between the two sign-in options."
+    },
+    {
+      "finding_id": "a5-s16-5",
+      "priority": "hygiene",
+      "element": "\"Welcome back. Pick up where you left off.\" subtitle",
+      "bbox": [
+        584,
+        297,
+        272,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The small gray subtitle has modest contrast against the white card.",
+      "fix": "Darken the text to a slate-600 or darker tone.",
+      "why": "Secondary text must remain legible at small sizes."
+    },
+    {
+      "finding_id": "a5-s16-6",
+      "priority": "hygiene",
+      "element": "Stackhouse logo header above the card",
+      "bbox": [
+        654,
+        177,
+        132,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The brand name appears above the card and again in the \"Sign in to Stackhouse\" title, and the logo mark is a plain blank square.",
+      "fix": "Remove the repeated brand name from the heading, for example by using \"Sign in\", and use a real logo glyph.",
+      "why": "The repetition adds noise and the placeholder mark weakens the brand."
+    }
+  ]
+}

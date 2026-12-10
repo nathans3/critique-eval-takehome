@@ -1,0 +1,97 @@
+{
+  "screen": "s20",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s20-1",
+      "priority": "P1",
+      "element": "Close (X) icon at top right",
+      "bbox": [
+        690,
+        118,
+        44,
+        44
+      ],
+      "category": "sizing",
+      "problem": "The close icon is a thin glyph about 24px wide with no visible container, so the tap target looks small and weak.",
+      "fix": "Give it a 44px minimum tap area and a slightly heavier stroke or a subtle circular background.",
+      "why": "A small, faint dismiss control is easy to miss and hard to hit on a phone."
+    },
+    {
+      "finding_id": "a1-s20-2",
+      "priority": "P1",
+      "element": "\"You'll get a text when your driver is 10 minutes away.\" note",
+      "bbox": [
+        72,
+        984,
+        638,
+        36
+      ],
+      "category": "contrast",
+      "problem": "This note is small, light gray text on white, which makes it low in contrast, yet it carries useful delivery information.",
+      "fix": "Darken the text to the secondary body color and increase it slightly, or put it in an info row with an icon.",
+      "why": "Users who skip it may miss the text alert and not expect the driver's call."
+    },
+    {
+      "finding_id": "a1-s20-3",
+      "priority": "P1",
+      "element": "Order summary card (Order, Items, Delivery to, Total paid)",
+      "bbox": [
+        40,
+        676,
+        700,
+        274
+      ],
+      "category": "contrast",
+      "problem": "The card's background is almost the same as the white page and it has no border, so it barely reads as a container. The gray labels are also fairly light.",
+      "fix": "Add a 1px border or slightly stronger fill, and darken the label text.",
+      "why": "Order details are the key content on a confirmation screen and should be easy to scan."
+    },
+    {
+      "finding_id": "a1-s20-4",
+      "priority": "P1",
+      "element": "Items value \"6\"",
+      "bbox": [
+        688,
+        768,
+        22,
+        34
+      ],
+      "category": "clarity",
+      "problem": "A bare \"6\" gives no unit, so it is unclear whether it means items or something else.",
+      "fix": "Write \"6 items\" or list a short summary of the items.",
+      "why": "Clear values help users confirm they ordered the right things."
+    },
+    {
+      "finding_id": "a1-s20-5",
+      "priority": "hygiene",
+      "element": "Empty space between the note and the buttons",
+      "bbox": [
+        40,
+        1040,
+        700,
+        360
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the content from the bottom actions, so the page feels top-heavy and the two parts look disconnected.",
+      "fix": "Shift the content group down a little, or use the space for a delivery estimate or map preview.",
+      "why": "Better balance helps the screen read as one flow."
+    },
+    {
+      "finding_id": "a1-s20-6",
+      "priority": "hygiene",
+      "element": "\"Back to home\" secondary button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "consistency",
+      "problem": "The secondary button has a very light gray border that barely stands out from white, and it sits close under the primary button with only 20px between them.",
+      "fix": "Darken the border and increase the gap to about 16–24px or make it a text button.",
+      "why": "A clearer outline makes the button read as tappable and keeps the two actions distinct."
+    }
+  ]
+}

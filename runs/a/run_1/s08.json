@@ -1,0 +1,97 @@
+{
+  "screen": "s08",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s08-1",
+      "priority": "P1",
+      "element": "\"Home city\" label and its input field",
+      "bbox": [
+        40,
+        698,
+        700,
+        168
+      ],
+      "category": "spacing",
+      "problem": "The gap between the \"Home city\" label and its input (~60px) is much larger than the label-to-input gap on \"Display name\" (~16px), so the label looks detached from its field.",
+      "fix": "Reduce the label-to-input gap to match the other fields (about 16px).",
+      "why": "Consistent label proximity groups each label with its field and keeps the form rhythm predictable."
+    },
+    {
+      "finding_id": "a1-s08-2",
+      "priority": "P1",
+      "element": "\"Set up your profile\" heading",
+      "bbox": [
+        40,
+        226,
+        640,
+        84
+      ],
+      "category": "hierarchy",
+      "problem": "The screen title is set in regular weight at nearly body size, so it barely stands out from the subtitle and field labels, which are bolder.",
+      "fix": "Make the title larger and bold (e.g. 28-32px semibold) with more space below it before the subtitle.",
+      "why": "A clear title anchors the page and tells users what the screen is for."
+    },
+    {
+      "finding_id": "a1-s08-3",
+      "priority": "P1",
+      "element": "Travel style chips \"Slow travel\", \"Packed itinerary\", \"Budget\", \"Luxury\"",
+      "bbox": [
+        40,
+        948,
+        612,
+        144
+      ],
+      "category": "clarity",
+      "problem": "The selected state is only a faint green tint and a thin green border, with no checkmark, and \"Slow travel\" and \"Packed itinerary\" conflict, so it's unclear whether multiple selection is allowed.",
+      "fix": "Add a checkmark icon and a stronger fill or border to selected chips, and add a hint such as \"Select all that apply\".",
+      "why": "Users need to see clearly which options are chosen and how many they may choose."
+    },
+    {
+      "finding_id": "a1-s08-4",
+      "priority": "P1",
+      "element": "\"Skip for now\" button",
+      "bbox": [
+        40,
+        1540,
+        700,
+        88
+      ],
+      "category": "hierarchy",
+      "problem": "The secondary button is nearly as tall and heavy as \"Finish setup\", with bold text and a full-width outline, so it competes with the primary action.",
+      "fix": "Turn it into a text-style button or a lighter, smaller secondary with regular-weight text.",
+      "why": "A clear primary/secondary distinction guides users to the intended action."
+    },
+    {
+      "finding_id": "a1-s08-5",
+      "priority": "hygiene",
+      "element": "\"Step 3 of 3\" header and back arrow",
+      "bbox": [
+        60,
+        125,
+        402,
+        40
+      ],
+      "category": "hierarchy",
+      "problem": "The step indicator is small, grey text with no progress bar, and the back chevron is a small, thin tap target.",
+      "fix": "Add a segmented progress bar and enlarge the back button's tap area to at least 44px.",
+      "why": "Visual progress and an easy-to-hit back control improve orientation and navigation."
+    },
+    {
+      "finding_id": "a1-s08-6",
+      "priority": "hygiene",
+      "element": "Dropdown arrow in the \"4–7 days\" select",
+      "bbox": [
+        698,
+        1204,
+        20,
+        22
+      ],
+      "category": "consistency",
+      "problem": "The caret is a tiny solid triangle that doesn't match the chevron style used in the back button and is hard to see.",
+      "fix": "Replace it with a larger chevron-down icon in the same stroke style as the back arrow.",
+      "why": "Consistent, visible iconography signals the field is interactive."
+    }
+  ]
+}

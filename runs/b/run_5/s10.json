@@ -1,0 +1,157 @@
+{
+  "screen": "s10",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s10-1",
+      "priority": "P0",
+      "element": "\"A document is shared with you\" row (label and toggles)",
+      "bbox": [
+        293,
+        442,
+        868,
+        48
+      ],
+      "category": "alignment",
+      "problem": "This row is indented about 10px and its toggles are shifted right, so they no longer sit under the EMAIL and PUSH columns and the push toggle and divider overhang the card's content edge.",
+      "fix": "Remove the offset so the label sits at x=293 and the toggles align with the 1070 and 1132 column centres, with the divider ending at 1151.",
+      "why": "Misaligned toggles in a matrix make it easy to read or change the wrong channel."
+    },
+    {
+      "finding_id": "b5-s10-2",
+      "priority": "P1",
+      "element": "\"Reset to defaults\" button",
+      "bbox": [
+        850,
+        719,
+        143,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive, secondary Reset action has the same solid purple fill as the primary Save button, so the two compete.",
+      "fix": "Restyle Reset as an outline or text button and keep Save preferences as the only filled button.",
+      "why": "Equal emphasis invites accidental resets and hides the primary action."
+    },
+    {
+      "finding_id": "b5-s10-3",
+      "priority": "P1",
+      "element": "Card description \"Choose what Quill tells you about…\"",
+      "bbox": [
+        293,
+        186,
+        594,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The light grey helper text on white has low contrast and is hard to read, even though it explains the bell menu pause option.",
+      "fix": "Darken the text to at least 4.5:1 contrast, such as slate-600.",
+      "why": "Low-contrast instructions are easily missed and fail accessibility guidelines."
+    },
+    {
+      "finding_id": "b5-s10-4",
+      "priority": "P1",
+      "element": "EMAIL / PUSH column headers",
+      "bbox": [
+        1043,
+        160,
+        110,
+        18
+      ],
+      "category": "alignment",
+      "problem": "The tiny header labels are not centred over their toggles and sit far from the rows, which are separated by the whole subtitle and section heading.",
+      "fix": "Centre each header over its toggle column and repeat the headers at each section or make them sticky.",
+      "why": "Users must map each toggle to a channel, and distant misaligned headers make this error-prone."
+    },
+    {
+      "finding_id": "b5-s10-5",
+      "priority": "P1",
+      "element": "Toggle switches (off state)",
+      "bbox": [
+        1051,
+        360,
+        100,
+        22
+      ],
+      "category": "contrast",
+      "problem": "Off toggles are pale grey on white with a faint knob, so state is conveyed by colour alone and is hard to tell from disabled.",
+      "fix": "Use a darker track or border for off state and consider adding On/Off text or an icon.",
+      "why": "Users need to see clearly which notifications are active."
+    },
+    {
+      "finding_id": "b5-s10-6",
+      "priority": "P1",
+      "element": "Toggle switches (no labels)",
+      "bbox": [
+        1051,
+        265,
+        100,
+        22
+      ],
+      "category": "clarity",
+      "problem": "Toggles have no per-row label of the channel and the settings save only on button press, with no indication of unsaved changes.",
+      "fix": "Add accessible labels such as \"Email: Someone mentions you\" and show an unsaved-changes state on Save.",
+      "why": "Users can't tell whether a toggle change is already live or needs saving."
+    },
+    {
+      "finding_id": "b5-s10-7",
+      "priority": "hygiene",
+      "element": "Toggle size",
+      "bbox": [
+        1051,
+        265,
+        100,
+        22
+      ],
+      "category": "sizing",
+      "problem": "Toggles are about 38x22px, a small click target, and rows are tight.",
+      "fix": "Enlarge the hit area to at least 44px high around each toggle.",
+      "why": "Small targets slow down clicking and cause mis-taps."
+    },
+    {
+      "finding_id": "b5-s10-8",
+      "priority": "hygiene",
+      "element": "Footer note \"Changes apply to all your devices.\"",
+      "bbox": [
+        293,
+        728,
+        222,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The note says changes apply to all devices, which is unclear when it appears beside a Save button, since it implies instant effect.",
+      "fix": "Reword it to \"Saved changes apply to all your devices.\"",
+      "why": "Ambiguous wording about when changes take effect causes confusion."
+    },
+    {
+      "finding_id": "b5-s10-9",
+      "priority": "hygiene",
+      "element": "Section headings \"Comments and mentions\", \"Sharing\", \"Product updates\"",
+      "bbox": [
+        293,
+        228,
+        200,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "Section headings are only slightly bolder than the row labels and are close in size to the card title.",
+      "fix": "Add more space above each heading and differentiate their size or weight from rows.",
+      "why": "A clearer hierarchy makes the list quicker to scan."
+    },
+    {
+      "finding_id": "b5-s10-10",
+      "priority": "hygiene",
+      "element": "Sidebar nav icons",
+      "bbox": [
+        24,
+        80,
+        20,
+        98
+      ],
+      "category": "consistency",
+      "problem": "The sidebar icons are small, thin and grey, and the Settings icon is a different style (sun-like) from the document and people icons.",
+      "fix": "Use a consistent icon set, with a gear icon for Settings.",
+      "why": "Inconsistent icons weaken recognition."
+    }
+  ]
+}

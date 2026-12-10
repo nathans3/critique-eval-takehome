@@ -1,0 +1,97 @@
+{
+  "screen": "s01",
+  "prompt": "a",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "a2-s01-1",
+      "priority": "P0",
+      "element": "Revenue bar chart (Jan–Nov bars)",
+      "bbox": [
+        287,
+        300,
+        616,
+        195
+      ],
+      "category": "contrast",
+      "problem": "Non-current bars are an extremely pale blue that barely separates from the white card, so the 11 months of data are almost invisible.",
+      "fix": "Use a mid-tone blue or gray (e.g. 35–50% saturation) for past months and keep full blue only for the highlighted Dec bar.",
+      "why": "The chart's purpose is comparing months, which is impossible when most of the bars can't be seen."
+    },
+    {
+      "finding_id": "a2-s01-2",
+      "priority": "P1",
+      "element": "\"Outstanding\" stat card",
+      "bbox": [
+        844,
+        115,
+        272,
+        119
+      ],
+      "category": "alignment",
+      "problem": "The card is shifted down 9px and is taller than its neighbors, so its top and bottom edges don't line up with the other three cards.",
+      "fix": "Give all four stat cards the same top offset and height, using a grid with equal row alignment.",
+      "why": "Misaligned cards look like a bug and break the clean scanning rhythm of the KPI row."
+    },
+    {
+      "finding_id": "a2-s01-3",
+      "priority": "P1",
+      "element": "Recent transactions table",
+      "bbox": [
+        938,
+        295,
+        465,
+        225
+      ],
+      "category": "clarity",
+      "problem": "The table has no column headers, so the invoice number, amount and status columns are unlabeled.",
+      "fix": "Add a muted header row (Client, Invoice, Amount, Status) and right-align the amounts.",
+      "why": "Users must infer what each column means, and unaligned currency values are harder to compare."
+    },
+    {
+      "finding_id": "a2-s01-4",
+      "priority": "P1",
+      "element": "\"Recent transactions\" card title",
+      "bbox": [
+        956,
+        260,
+        130,
+        16
+      ],
+      "category": "consistency",
+      "problem": "The title is a regular-weight, smaller style while the \"Revenue\" card title is bold and larger, and its padding also differs.",
+      "fix": "Use the same card-title style, size and baseline as \"Revenue\".",
+      "why": "Inconsistent headings for sibling cards weaken hierarchy and make the page feel unpolished."
+    },
+    {
+      "finding_id": "a2-s01-5",
+      "priority": "P1",
+      "element": "Empty area below the cards",
+      "bbox": [
+        232,
+        540,
+        1208,
+        360
+      ],
+      "category": "spacing",
+      "problem": "All content ends at y≈535, leaving the bottom 40% of the page blank and the dashboard feeling unfinished.",
+      "fix": "Make the chart and table cards taller or add more content such as activity or overdue invoices.",
+      "why": "Large dead space wastes the viewport and makes the layout feel top-heavy."
+    },
+    {
+      "finding_id": "a2-s01-6",
+      "priority": "hygiene",
+      "element": "Status pills (Paid, Pending, Overdue) and secondary gray text",
+      "bbox": [
+        1314,
+        308,
+        68,
+        200
+      ],
+      "category": "sizing",
+      "problem": "The pills use very small text (~11px) in tight tinted chips, and the gray captions (\"8 this week\", month labels) are small and light.",
+      "fix": "Raise pill and caption text to 12–13px with darker gray and slightly more padding.",
+      "why": "Small low-contrast text hurts legibility, especially for status which carries key meaning."
+    }
+  ]
+}

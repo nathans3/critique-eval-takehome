@@ -1,0 +1,97 @@
+{
+  "screen": "s11",
+  "prompt": "a",
+  "run": 1,
+  "findings": [
+    {
+      "finding_id": "a1-s11-1",
+      "priority": "P1",
+      "element": "\"Update card\" button",
+      "bbox": [
+        753,
+        245,
+        127,
+        44
+      ],
+      "category": "consistency",
+      "problem": "The pill-shaped, taller button clashes with the small-radius \"Change plan\" button in the neighboring card, though both are secondary actions.",
+      "fix": "Use the same button component, with the same radius and height, for both secondary actions.",
+      "why": "Inconsistent buttons make the UI feel unsystematic and blur the action hierarchy."
+    },
+    {
+      "finding_id": "a1-s11-2",
+      "priority": "P1",
+      "element": "\"Cancel subscription\" link",
+      "bbox": [
+        418,
+        274,
+        162,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "A destructive action is styled as plain gray text with no affordance, and it looks like a label next to \"Change plan\".",
+      "fix": "Style it as a clear text link or ghost button, with a red or destructive tint, and keep clear spacing from \"Change plan\".",
+      "why": "Users need to recognize that it is clickable and that it carries consequences."
+    },
+    {
+      "finding_id": "a1-s11-3",
+      "priority": "P1",
+      "element": "Pro plan and Payment method cards",
+      "bbox": [
+        268,
+        132,
+        908,
+        197
+      ],
+      "category": "consistency",
+      "problem": "The card titles differ: \"Pro plan\" is bold at about 17px, while \"Payment method\" is regular weight and smaller. The cards also differ in internal structure and padding.",
+      "fix": "Give both card headings the same type style and the same top alignment.",
+      "why": "Sibling cards should read as peers within one hierarchy."
+    },
+    {
+      "finding_id": "a1-s11-4",
+      "priority": "P1",
+      "element": "Billing history table \"Download\" links",
+      "bbox": [
+        1090,
+        451,
+        76,
+        110
+      ],
+      "category": "clarity",
+      "problem": "The repeated \"Download\" links give no indication of what they download. They are also right-aligned against the amount column with an unlabeled header column.",
+      "fix": "Add an invoice icon or an aria label such as \"Download invoice\", and label the column header \"Invoice\".",
+      "why": "Clearer labels reduce ambiguity and improve accessibility."
+    },
+    {
+      "finding_id": "a1-s11-5",
+      "priority": "hygiene",
+      "element": "Header cell labels (DATE, DESCRIPTION, AMOUNT)",
+      "bbox": [
+        269,
+        400,
+        906,
+        38
+      ],
+      "category": "contrast",
+      "problem": "The small gray uppercase header text sits on a light gray band, giving low contrast.",
+      "fix": "Darken the header text and increase its size slightly.",
+      "why": "Low-contrast small text is hard to read."
+    },
+    {
+      "finding_id": "a1-s11-6",
+      "priority": "hygiene",
+      "element": "Empty area to the right and below the content",
+      "bbox": [
+        1176,
+        0,
+        264,
+        900
+      ],
+      "category": "spacing",
+      "problem": "The content is left-biased with a max width of about 908px, leaving a large unused strip on the right, and the content ends well above the bottom of the page.",
+      "fix": "Center the content column or let it fill the available width.",
+      "why": "Balanced layout looks intentional."
+    }
+  ]
+}

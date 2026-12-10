@@ -1,0 +1,97 @@
+{
+  "screen": "s03",
+  "prompt": "a",
+  "run": 3,
+  "findings": [
+    {
+      "finding_id": "a3-s03-1",
+      "priority": "P0",
+      "element": "\"Send invoice\" primary button",
+      "bbox": [
+        1288,
+        56,
+        116,
+        36
+      ],
+      "category": "contrast",
+      "problem": "The label is pale blue text on a saturated blue fill, so contrast is very low and the main action looks disabled.",
+      "fix": "Use white label text on the blue fill, or a darker blue fill, to reach at least 4.5:1 contrast.",
+      "why": "Sending the invoice is the screen's primary action and it must read clearly as enabled."
+    },
+    {
+      "finding_id": "a3-s03-2",
+      "priority": "P1",
+      "element": "Line items table rows (\"Website design (8 pages)\" and neighbors)",
+      "bbox": [
+        269,
+        228,
+        687,
+        210
+      ],
+      "category": "spacing",
+      "problem": "Row heights are inconsistent: the Website design row is about 74px tall while the others are about 45px.",
+      "fix": "Set one uniform row height and padding for all line item rows.",
+      "why": "Uneven rows look like a bug and break the rhythm of scanning the table."
+    },
+    {
+      "finding_id": "a3-s03-3",
+      "priority": "P1",
+      "element": "\"Notes to client\" textarea",
+      "bbox": [
+        992,
+        363,
+        393,
+        88
+      ],
+      "category": "clarity",
+      "problem": "The note text is light gray and reads like placeholder text, so it is unclear whether it is real, editable content.",
+      "fix": "Use the standard dark body text color for the entered value and reserve gray for true placeholders.",
+      "why": "Users may think the note is empty or won't be saved."
+    },
+    {
+      "finding_id": "a3-s03-4",
+      "priority": "P1",
+      "element": "Totals block (Subtotal, Tax, \"Total due\")",
+      "bbox": [
+        269,
+        438,
+        687,
+        182
+      ],
+      "category": "alignment",
+      "problem": "The totals sit at a different left inset (287px) than the table cells (283px), and there is a large empty gap below them inside the card.",
+      "fix": "Align totals to the same 283px padding as the table and trim the card's bottom padding.",
+      "why": "Misaligned edges and dead space make the table and totals feel disconnected."
+    },
+    {
+      "finding_id": "a3-s03-5",
+      "priority": "hygiene",
+      "element": "Card section titles (\"Line items\", \"Bill to\", \"Notes to client\", \"Payment\")",
+      "bbox": [
+        287,
+        153,
+        690,
+        390
+      ],
+      "category": "consistency",
+      "problem": "Heading sizes and weights differ across cards, and \"Notes to client\" is smaller with a larger gap to its content.",
+      "fix": "Use one card-title style and the same title-to-content spacing in every card.",
+      "why": "Consistent headings give the page a clear, predictable hierarchy."
+    },
+    {
+      "finding_id": "a3-s03-6",
+      "priority": "hygiene",
+      "element": "\"Draft\" status badge next to INV-2042",
+      "bbox": [
+        390,
+        62,
+        48,
+        19
+      ],
+      "category": "contrast",
+      "problem": "The badge is tiny with gray text on a near-background gray fill, so the invoice status is easy to miss.",
+      "fix": "Give the badge a more distinct fill, such as amber, and slightly larger text.",
+      "why": "Draft status is important context before sending."
+    }
+  ]
+}

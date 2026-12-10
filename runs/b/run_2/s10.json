@@ -1,0 +1,157 @@
+{
+  "screen": "s10",
+  "prompt": "b",
+  "run": 2,
+  "findings": [
+    {
+      "finding_id": "b2-s10-1",
+      "priority": "P0",
+      "element": "\"A document is shared with you\" row and its toggles",
+      "bbox": [
+        293,
+        442,
+        868,
+        48
+      ],
+      "category": "alignment",
+      "problem": "This row is indented about 10px on the left and its toggles sit about 10px right of the column, so they no longer line up with the EMAIL and PUSH columns, and the push toggle overhangs the card's content edge.",
+      "fix": "Remove the offset so the label starts at x=293 and the toggles sit in the same columns as the other rows, ending at x=1151.",
+      "why": "Misaligned toggles make it unclear which column each one belongs to, which risks setting the wrong channel."
+    },
+    {
+      "finding_id": "b2-s10-2",
+      "priority": "P1",
+      "element": "\"Reset to defaults\" button",
+      "bbox": [
+        850,
+        719,
+        143,
+        36
+      ],
+      "category": "hierarchy",
+      "problem": "The destructive secondary action is styled identically to the primary \"Save preferences\" button, so the two filled purple buttons compete.",
+      "fix": "Make Reset a secondary style (outline or text button) and keep Save as the only filled button.",
+      "why": "Users could click the wrong one and wipe their settings, and the primary action is not clear."
+    },
+    {
+      "finding_id": "b2-s10-3",
+      "priority": "P1",
+      "element": "Toggle switches (off state)",
+      "bbox": [
+        1051,
+        360,
+        100,
+        22
+      ],
+      "category": "contrast",
+      "problem": "Off toggles are pale grey on white with a faint knob, so they barely stand out from the background and the on/off state relies on colour alone.",
+      "fix": "Use a darker grey track or add a border to the off state, and consider adding On/Off text or a check icon on the knob.",
+      "why": "Users need to read the state of each setting at a glance."
+    },
+    {
+      "finding_id": "b2-s10-4",
+      "priority": "P1",
+      "element": "Description text \"Choose what Quill tells you about…\"",
+      "bbox": [
+        293,
+        186,
+        594,
+        18
+      ],
+      "category": "contrast",
+      "problem": "The light grey helper text is low contrast on white, and it mentions a bell menu that isn't visible anywhere on this screen.",
+      "fix": "Darken the text to at least 4.5:1 contrast and clarify or link to where the bell menu is.",
+      "why": "Faint text is hard to read, and a reference to a missing control confuses users."
+    },
+    {
+      "finding_id": "b2-s10-5",
+      "priority": "P1",
+      "element": "EMAIL / PUSH column headers",
+      "bbox": [
+        1043,
+        160,
+        110,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The tiny grey uppercase headers sit far above the first toggle row, separated by the description and section heading, so they are easy to lose when scanning lower rows.",
+      "fix": "Make the headers sticky, repeat them per section, or place them directly above the toggles and increase their size and contrast.",
+      "why": "Without visible column labels near the toggles, users can't tell which channel a toggle controls."
+    },
+    {
+      "finding_id": "b2-s10-6",
+      "priority": "P1",
+      "element": "Toggle switches without individual labels",
+      "bbox": [
+        1051,
+        266,
+        100,
+        22
+      ],
+      "category": "clarity",
+      "problem": "The toggles have no visible text, and the row label sits far to the left, so it is hard to track a row across the wide gap.",
+      "fix": "Add subtle row hover highlighting or zebra rows, and give each toggle an accessible label like \"Email: Someone mentions you\".",
+      "why": "Long distances between label and control cause misclicks on the wrong row."
+    },
+    {
+      "finding_id": "b2-s10-7",
+      "priority": "hygiene",
+      "element": "Settings tabs (Account, Billing, Integrations)",
+      "bbox": [
+        268,
+        84,
+        360,
+        32
+      ],
+      "category": "contrast",
+      "problem": "Inactive tabs are mid-grey and only slightly different from the active tab's text, so the selected state relies mainly on the thin underline.",
+      "fix": "Make the active tab text darker or bolder and the inactive tabs lighter, and thicken the underline.",
+      "why": "A clearer selected state helps orientation within settings."
+    },
+    {
+      "finding_id": "b2-s10-8",
+      "priority": "hygiene",
+      "element": "Section headings \"Comments and mentions\", \"Sharing\", \"Product updates\"",
+      "bbox": [
+        293,
+        228,
+        181,
+        16
+      ],
+      "category": "hierarchy",
+      "problem": "Section headings are only slightly bolder than the row labels and the same small size, so the grouping is weakly differentiated from the rows.",
+      "fix": "Add more space above the headings and increase their size or weight, or use a tinted background.",
+      "why": "Stronger grouping makes the long list faster to scan."
+    },
+    {
+      "finding_id": "b2-s10-9",
+      "priority": "hygiene",
+      "element": "Footer text \"Changes apply to all your devices.\"",
+      "bbox": [
+        293,
+        728,
+        221,
+        18
+      ],
+      "category": "clarity",
+      "problem": "The note suggests changes are applied, but the Save preferences button implies they are not applied until saved, which is contradictory.",
+      "fix": "Reword to something like \"Saved preferences apply to all your devices.\"",
+      "why": "Ambiguous wording leaves users unsure whether toggling takes effect immediately."
+    },
+    {
+      "finding_id": "b2-s10-10",
+      "priority": "hygiene",
+      "element": "Sidebar icons and nav items",
+      "bbox": [
+        14,
+        78,
+        203,
+        107
+      ],
+      "category": "sizing",
+      "problem": "The sidebar icons are small and thin, and the nav text is small and grey for inactive items.",
+      "fix": "Increase icon size to about 20px and darken inactive item text.",
+      "why": "Better legibility and larger targets improve navigation."
+    }
+  ]
+}

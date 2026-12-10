@@ -1,0 +1,157 @@
+{
+  "screen": "s18",
+  "prompt": "b",
+  "run": 5,
+  "findings": [
+    {
+      "finding_id": "b5-s18-1",
+      "priority": "P0",
+      "element": "\"Continue shopping\" button",
+      "bbox": [
+        40,
+        1528,
+        700,
+        100
+      ],
+      "category": "hierarchy",
+      "problem": "It is styled identically to the \"Checkout · £15.44\" button, so two equal-weight primary buttons compete.",
+      "fix": "Restyle \"Continue shopping\" as a secondary outline or text button and keep the filled style for Checkout only.",
+      "why": "Users need one clear primary action, and a mistaken tap on the wrong button slows or derails checkout."
+    },
+    {
+      "finding_id": "b5-s18-2",
+      "priority": "P1",
+      "element": "Sourdough loaf card",
+      "bbox": [
+        40,
+        436,
+        700,
+        206
+      ],
+      "category": "consistency",
+      "problem": "This card has square corners while the tomatoes and oat milk cards have large rounded corners.",
+      "fix": "Apply the same corner radius to all item cards.",
+      "why": "The mismatch looks like a bug and weakens trust in the list."
+    },
+    {
+      "finding_id": "b5-s18-3",
+      "priority": "P1",
+      "element": "Quantity steppers (− / + buttons)",
+      "bbox": [
+        219,
+        326,
+        191,
+        64
+      ],
+      "category": "consistency",
+      "problem": "The tomatoes stepper has narrower buttons (about 43px) and a different layout from the loaf and oat milk steppers (about 63px).",
+      "fix": "Use one stepper component with the same button width and spacing on every row.",
+      "why": "Inconsistent controls look broken and make tap targets unpredictable."
+    },
+    {
+      "finding_id": "b5-s18-4",
+      "priority": "P1",
+      "element": "Quantity stepper minus/plus buttons",
+      "bbox": [
+        219,
+        326,
+        171,
+        64
+      ],
+      "category": "sizing",
+      "problem": "The tomatoes stepper buttons are only about 43px wide, below the recommended 44px minimum touch target, and the − and + sit close together.",
+      "fix": "Make every stepper button at least 44×44px with adequate spacing between them.",
+      "why": "Small adjacent targets cause mis-taps when changing quantities."
+    },
+    {
+      "finding_id": "b5-s18-5",
+      "priority": "P1",
+      "element": "Item thumbnails (pink, yellow, grey squares)",
+      "bbox": [
+        66,
+        234,
+        128,
+        582
+      ],
+      "category": "clarity",
+      "problem": "The thumbnails are flat color blocks with no product imagery, so they carry no information.",
+      "fix": "Show real product photos, or a recognizable icon, in the thumbnails.",
+      "why": "Users scan the cart visually to verify what they are buying."
+    },
+    {
+      "finding_id": "b5-s18-6",
+      "priority": "P1",
+      "element": "Quantity stepper for decrement at quantity 1",
+      "bbox": [
+        219,
+        552,
+        63,
+        64
+      ],
+      "category": "clarity",
+      "problem": "The − button at quantity 1 gives no hint whether it removes the item, and there is no explicit remove or delete control.",
+      "fix": "Swap − for a trash icon at quantity 1 or add a visible \"Remove\" option.",
+      "why": "Users can't tell how to remove an item or what a tap on − will do."
+    },
+    {
+      "finding_id": "b5-s18-7",
+      "priority": "P1",
+      "element": "\"Add £11.55 more for free delivery.\" note",
+      "bbox": [
+        40,
+        1138,
+        380,
+        28
+      ],
+      "category": "hierarchy",
+      "problem": "The free-delivery nudge is small, grey text detached below the summary card, so it is easy to miss.",
+      "fix": "Move it inside or directly above the summary and add emphasis, such as a progress bar or an accent color.",
+      "why": "It is a useful incentive and cost-saving cue that is currently overlooked."
+    },
+    {
+      "finding_id": "b5-s18-8",
+      "priority": "hygiene",
+      "element": "Subtotal and Delivery rows",
+      "bbox": [
+        68,
+        930,
+        644,
+        84
+      ],
+      "category": "contrast",
+      "problem": "The grey labels and values are fairly light on the pale grey summary card.",
+      "fix": "Darken the text to a higher-contrast slate.",
+      "why": "Cost breakdown figures should be easy to read."
+    },
+    {
+      "finding_id": "b5-s18-9",
+      "priority": "hygiene",
+      "element": "Item weight text (\"500 g\", \"800 g\", \"1 L\")",
+      "bbox": [
+        219,
+        280,
+        66,
+        480
+      ],
+      "category": "contrast",
+      "problem": "The secondary text is light grey and small.",
+      "fix": "Darken the grey and enlarge the text slightly.",
+      "why": "It carries product detail and reads weakly."
+    },
+    {
+      "finding_id": "b5-s18-10",
+      "priority": "hygiene",
+      "element": "Empty space above the footer buttons",
+      "bbox": [
+        0,
+        1180,
+        780,
+        200
+      ],
+      "category": "spacing",
+      "problem": "A large empty gap separates the summary from the bottom actions, while the two buttons are stacked tightly.",
+      "fix": "Tighten the layout or group the summary with the checkout action.",
+      "why": "Better grouping keeps the cost and the action visually connected."
+    }
+  ]
+}

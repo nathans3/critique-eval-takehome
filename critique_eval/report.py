@@ -71,6 +71,11 @@ def write_summary(path: str, ev, cfg: dict, labels: Labels, dq: DataQuality, ctx
       f"comparison can move with no prompt change. 'Runs don't overlap' means every {c} run is on the same "
       f"side of every {b} run.\n")
     _labels_section(w, ev, ctx)
+    if ctx.get("second_labeller"):
+        w(ctx["second_labeller"])
+    else:
+        w("Second labeller: the blind sheets in `labelling/` have not been filled in yet, so there is no agreement "
+          "figure for the answer key or the rejection rules (see `labelling/README.md`).\n")
 
     w("## All metrics (pooled over runs; counts are per 20-screen run)\n")
     show = ["findings", "issues_found_strict", "issues_found_lenient", "recall_strict", "recall_lenient",

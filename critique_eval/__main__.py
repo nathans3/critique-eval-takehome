@@ -21,6 +21,7 @@ from .match import Matcher
 from .noise import NoiseEstimate, Themes, annotate, recurring_rejections
 from .metrics import Table, issue_detection, pooled
 from .rejections import RejectionRules
+from .sheets import score as score_sheets
 from .report import write_conflicts_csv, write_detection_csv, write_findings_csv, write_summary
 from .stats import Criterion, Result, aa_gap, judge, overall, paired_bootstrap, separated
 
@@ -145,6 +146,7 @@ def run(args: argparse.Namespace) -> str:
     if os.path.exists(audit_path):
         with open(audit_path, encoding="utf-8") as fh:
             ctx["rule_audit"] = json.load(fh)
+    ctx["second_labeller"] = score_sheets()
     ctx["recurring_rejections"] = recurring_rejections(
         ev.scored, ev.noise.transfers, (data_name(base), data_name(cand)))
     if gold is not None:

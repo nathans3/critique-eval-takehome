@@ -49,6 +49,8 @@ The same comparison with the matcher's links instead of the answer key's:
 
 Overall with the matcher: **keep baseline: candidate is worse on at least one criterion and better on none**.
 
+Second labeller: the blind sheets in `labelling/` have not been filled in yet, so there is no agreement figure for the answer key or the rejection rules (see `labelling/README.md`).
+
 ## All metrics (pooled over runs; counts are per 20-screen run)
 
 | Metric | a all | b all | a @6 | b @6 |

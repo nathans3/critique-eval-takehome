@@ -84,6 +84,18 @@ class Helpers(unittest.TestCase):
 
 
 class EndToEnd(unittest.TestCase):
+    def test_run_selection_flags(self):
+        # a's runs 1,2 against a's runs 3,4,5 through the CLI: no difference, and the summary says which runs
+        with tempfile.TemporaryDirectory() as out:
+            with redirect_stdout(io.StringIO()) as buf:
+                main(["--candidate", os.path.join(ROOT, "runs", "a"), "--baseline-runs", "1,2",
+                      "--candidate-runs", "3,4,5", "--no-checks", "--out", out])
+            self.assertIn("no detectable difference", buf.getvalue())
+            with open(os.path.join(out, "summary.md"), encoding="utf-8") as fh:
+                self.assertIn("Runs: a = 2, a_2 = 3", fh.read())
+        with self.assertRaises(SystemExit):
+            main(["--candidate-runs", "9", "--no-checks", "--out", out])
+
     def test_messy_candidate_runs_with_warnings(self):
         fixtures = os.path.join(ROOT, "tests", "fixtures")
         with tempfile.TemporaryDirectory() as out:
@@ -92,7 +104,7 @@ class EndToEnd(unittest.TestCase):
                            "--prompts", os.path.join(fixtures, "prompts")])
             self.assertEqual(rc, 0)
             self.assertEqual(sorted(os.listdir(out)), ["findings_scored.csv", "issue_detection.csv",
-                                                       "label_conflicts.csv", "summary.md"])
+                                                       "label_conflicts.csv", "review_queue.csv", "summary.md"])
             with open(os.path.join(out, "summary.md"), encoding="utf-8") as fh:
                 summary = fh.read()
             for code in ("screen_missing", "file_unparseable", "priority_unknown", "over_cap"):

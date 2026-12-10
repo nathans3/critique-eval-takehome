@@ -85,7 +85,7 @@ class KeyLinks(unittest.TestCase):
     def test_cli_no_gold_flag(self):
         with tempfile.TemporaryDirectory() as out:
             with redirect_stdout(io.StringIO()):
-                main(["--no-gold", "--out", out])
+                main(["--no-gold", "--no-checks", "--out", out])
             with open(os.path.join(out, "summary.md"), encoding="utf-8") as fh:
                 self.assertIn("Links came from the **matcher**: no answer key was given", fh.read())
 

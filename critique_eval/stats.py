@@ -18,7 +18,7 @@ import random
 from collections import Counter
 from dataclasses import dataclass
 from itertools import combinations
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from .metrics import COMPONENTS, metric_values
 
@@ -50,9 +50,12 @@ def _resampled_total(matrix: List[List[List[float]]], screen_counts: Counter,
 
 
 def paired_bootstrap(base: List[List[List[float]]], cand: List[List[List[float]]], metrics: List[str],
-                     reject_rate: float, iterations: int, seed: int,
-                     ci: float = 0.95) -> Dict[str, Tuple[float, float]]:
-    """metric -> (low, high) interval for candidate - baseline. Inputs are [run][screen] matrices."""
+                     reject_rate: float, iterations: int, seed: int, ci: float = 0.95,
+                     p_values: Optional[Dict[str, float]] = None) -> Dict[str, Tuple[float, float]]:
+    """metric -> (low, high) interval for candidate - baseline. Inputs are [run][screen] matrices.
+
+    If p_values is a dict, it is filled with a two-sided bootstrap p-value per metric:
+    twice the smaller share of resampled differences on either side of zero."""
     rng = random.Random(seed)
     n = len(base[0])
     diffs = {m: [] for m in metrics}
@@ -69,6 +72,21 @@ def paired_bootstrap(base: List[List[List[float]]], cand: List[List[List[float]]
     for m, ds in diffs.items():
         ds.sort()
         out[m] = (_percentile(ds, tail), _percentile(ds, 1 - tail))
+        if p_values is not None:
+            n_ = len(ds)
+            below = sum(1 for d in ds if d <= 0) / n_ if n_ else float("nan")
+            above = sum(1 for d in ds if d >= 0) / n_ if n_ else float("nan")
+            p_values[m] = min(1.0, 2 * min(below, above))
+    return out
+
+
+def holm(p: Dict[str, float]) -> Dict[str, float]:
+    """Holm-adjusted p-values (controls the chance of any false 'better/worse' across the set)."""
+    order = sorted(p, key=lambda k: p[k])
+    out, running, m = {}, 0.0, len(order)
+    for i, k in enumerate(order):
+        running = max(running, min(1.0, (m - i) * p[k]))
+        out[k] = running
     return out
 
 
@@ -93,6 +111,7 @@ class Result:
     cand_gap: float
     runs_separated: bool
     verdict: str          # better | worse | within noise
+    p_value: float = float("nan")
 
 
 def judge(diff_ci: Tuple[float, float], higher_is_better: bool) -> str:

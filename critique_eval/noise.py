@@ -39,8 +39,15 @@ class Themes:
             cfg = json.load(fh)
         self.order: List[str] = cfg["order"]
         self.phrases: Dict[str, List[str]] = cfg["themes"]
+        self._memo: Dict[Tuple[str, str], str] = {}
 
     def theme(self, f: Finding) -> str:
+        key = (f.element, f.problem)
+        if key not in self._memo:
+            self._memo[key] = self._theme(f)
+        return self._memo[key]
+
+    def _theme(self, f: Finding) -> str:
         """The theme whose phrase appears EARLIEST in the problem text (critics state the main
         complaint first); ties go to the earlier theme in 'order'. Falls back to the element text."""
         for text in (norm(f.problem), norm(f.element)):

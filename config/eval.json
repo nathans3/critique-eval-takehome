@@ -1,5 +1,5 @@
 {
-  "_doc": "How prompts are compared. 'budget': findings per list for the equal-budget scope; 'auto' = the smaller of the two prompts' caps (from 'at most N' in prompts/prompt_<name>.md). 'criteria' are the numbers the verdict is based on: each is better/worse only if its 95% bootstrap interval for candidate - baseline excludes zero. Other metrics are reported but do not vote. 'noise': how 'likely rejected' is estimated for findings the designer did not review (critique_eval/noise.py): 'model' is auto (chosen by leave-one-screen-out validation on the reviewed run), flat, theme or screen_type; 'prior_weight' pulls small groups toward the overall reject rate; 'transfer' lets a finding inherit the verdict of a reviewed finding on the same screen and element with the same theme (boxes overlapping by IoU >= 'transfer_iou').",
+  "_doc": "How prompts are compared. 'budget': findings per list for the equal-budget scope; 'auto' = the smaller of the two prompts' caps (from 'at most N' in prompts/prompt_<name>.md). 'criteria' are the numbers the verdict is based on: each is better/worse only if its 95% bootstrap interval for candidate - baseline excludes zero. Other metrics are reported but do not vote. 'noise': how 'likely rejected' is estimated for findings the designer did not review (critique_eval/noise.py): 'model' is auto (chosen by leave-one-screen-out validation on the reviewed run), flat, theme or screen_type; 'prior_weight' pulls small groups toward the overall reject rate; 'transfer' lets a finding inherit the verdict of a reviewed finding on the same screen and element with the same theme (boxes overlapping by IoU >= 'transfer_iou'). 'check_iterations': bootstrap resamples for the calibration, robustness and what-if re-runs (fewer, for speed; the headline uses 'bootstrap').",
   "severity_weights": {
     "P0": 3,
     "P1": 2,
@@ -11,6 +11,7 @@
     "seed": 0,
     "ci": 0.95
   },
+  "check_iterations": 1000,
   "noise": {
     "model": "auto",
     "prior_weight": 10,

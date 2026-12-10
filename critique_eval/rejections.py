@@ -22,12 +22,14 @@ class RejectionHit:
 
 
 class RejectionRules:
-    def __init__(self, rules_path: str, known_rejections: List[dict], dq: DataQuality):
+    def __init__(self, rules_path: str, known_rejections: List[dict], dq: DataQuality, drop=()):
+        """drop: rule ids to leave out (for robustness checks)."""
         with open(rules_path, encoding="utf-8") as fh:
-            self.rules = json.load(fh)["rules"]
+            self.rules = [r for r in json.load(fh)["rules"] if r["id"] not in drop]
+        self._memo: Dict[tuple, List[RejectionHit]] = {}
         rule_ids = {r["id"] for r in self.rules}
         known_ids = {k.get("rejection_id") for k in known_rejections}
-        for missing in sorted(known_ids - rule_ids):
+        for missing in sorted(known_ids - rule_ids - set(drop)):
             dq.add("rejection_without_rule", missing,
                    "known rejection has no rule in config/rejection_rules.json; it is not being checked")
         for orphan in sorted(rule_ids - known_ids):
@@ -40,6 +42,12 @@ class RejectionRules:
                 "all": norm(f.element + " || " + f.problem + " || " + f.fix)}
 
     def check(self, f: Finding) -> List[RejectionHit]:
+        key = (f.finding_id, f.screen, f.element, f.problem, f.fix)
+        if key not in self._memo:
+            self._memo[key] = self._check(f)
+        return list(self._memo[key])
+
+    def _check(self, f: Finding) -> List[RejectionHit]:
         fields = self._fields(f)
         hits = []
         for rule in self.rules:

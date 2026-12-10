@@ -1,10 +1,11 @@
 """Loading must survive messy critic output and say what it repaired."""
 from __future__ import annotations
 
+import copy
 import os
 import unittest
 
-from critique_eval.load import DataQuality, load_labels, load_prompt_runs
+from critique_eval.load import DataQuality, check_quotes, load_labels, load_prompt_runs, screen_text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIX = os.path.join(ROOT, "tests", "fixtures")
@@ -22,6 +23,24 @@ class RealDataLoads(unittest.TestCase):
         self.assertEqual(sum(len(s.issues) for s in labels.screens.values()), 51)
         self.assertEqual(len(labels.reviews), 120)
         self.assertEqual(dq.items, [])
+        for pr in (a, b):                                # every quoted on-screen text exists
+            check_quotes(pr, os.path.join(ROOT, "screens"), dq)
+        self.assertEqual(dq.items, [])
+
+    def test_quote_not_on_screen_is_flagged(self):
+        dq = DataQuality()
+        labels = load_labels(os.path.join(ROOT, "labels"), dq)
+        a = load_prompt_runs(os.path.join(ROOT, "runs", "a"), labels, dq)
+        f = copy.copy(a.runs[1]["s01"][0])
+        f.element = 'the "Delete workspace" button and the "Export..." button'
+        a.runs = {1: {"s01": [f]}}
+        check_quotes(a, os.path.join(ROOT, "screens"), dq)
+        self.assertEqual([(c, w) for c, w, _ in dq.items], [("quote_not_on_screen", f.finding_id)])
+        self.assertIn('"delete workspace"', dq.items[0][2])
+
+    def test_screen_text_reads_text_and_attributes(self):
+        html = '<style>.x{}</style><p>Hello &amp; welcome</p><input placeholder="Search invoices">'
+        self.assertEqual(screen_text(html), "hello & welcome search invoices")
 
 
 class MessyRunsLoad(unittest.TestCase):

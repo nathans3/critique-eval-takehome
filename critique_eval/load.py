@@ -18,9 +18,11 @@ import os
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from html import unescape
 from typing import Dict, List, Optional, Tuple
 
 from .geometry import BBox
+from .text import alnum_len, norm, quoted, strip_ellipsis
 
 PRIORITIES = ("P0", "P1", "hygiene")
 CATEGORIES = ("contrast", "hierarchy", "spacing", "alignment", "consistency",
@@ -217,6 +219,38 @@ def _normalise_finding(raw: dict, prompt: str, run: int, screen: Screen, rank: i
         problem=str(raw.get("problem") or ""), fix=str(raw.get("fix") or ""),
         why=str(raw.get("why") or ""),
     )
+
+
+def screen_text(html: str) -> str:
+    """Normalised visible text of a screen's HTML, plus the attributes a critic may quote
+    (placeholder, alt, aria-label, title, value)."""
+    html = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", html)
+    attrs = re.findall(r'(?i)\b(?:placeholder|alt|aria-label|title|value)\s*=\s*"([^"]*)"', html)
+    text = re.sub(r"<[^>]+>", " ", html)
+    return norm(unescape(text + " " + " ".join(attrs)))
+
+
+def check_quotes(pr: "PromptRuns", screens_dir: str, dq: DataQuality) -> None:
+    """Warn when a finding quotes on-screen text that is not on the screen: the critic may be
+    describing something that isn't there, and text-based matching can't be trusted for it."""
+    texts: Dict[str, Optional[str]] = {}
+    for run, by_screen in sorted(pr.runs.items()):
+        for sid, findings in sorted(by_screen.items()):
+            if sid not in texts:
+                path = os.path.join(screens_dir, f"{sid}.html")
+                texts[sid] = None
+                if os.path.exists(path):
+                    with open(path, encoding="utf-8") as fh:
+                        texts[sid] = screen_text(fh.read())
+            page = texts[sid]
+            if page is None or not findings:
+                continue
+            squashed = page.replace(" ", "")
+            for f in findings:
+                for q in quoted(norm(f.element)):
+                    q = strip_ellipsis(q)
+                    if alnum_len(q) >= 3 and q not in page and q.replace(" ", "") not in squashed:
+                        dq.add("quote_not_on_screen", f.finding_id, f'quotes "{q}", which is not in {sid}.html')
 
 
 def load_prompt_runs(runs_dir: str, labels: Labels, dq: DataQuality,

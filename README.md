@@ -4,7 +4,7 @@ This tool compares two critic prompts on the same screens. It answers whether th
 
 ## Run it
 
-You need Python 3.9 or newer. There is nothing to install: the tool uses only the standard library.
+You need Python 3.9 or newer. There is nothing to install: the tool uses only the standard library. Run the commands from the repository root.
 
 ```bash
 python3 -m critique_eval

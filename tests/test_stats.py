@@ -3,10 +3,12 @@ half of its runs against the other half) has to come out as 'within noise', resu
 must be reproducible, and swapping baseline and candidate must flip the sign."""
 from __future__ import annotations
 
+import io
 import json
 import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 
 from critique_eval.__main__ import evaluate, main
 from critique_eval.load import DataQuality, PromptRuns, load_labels, load_prompt_runs
@@ -85,8 +87,9 @@ class EndToEnd(unittest.TestCase):
     def test_messy_candidate_runs_with_warnings(self):
         fixtures = os.path.join(ROOT, "tests", "fixtures")
         with tempfile.TemporaryDirectory() as out:
-            rc = main(["--candidate", os.path.join(fixtures, "messy_c"), "--out", out,
-                       "--prompts", os.path.join(fixtures, "prompts")])
+            with redirect_stdout(io.StringIO()):
+                rc = main(["--candidate", os.path.join(fixtures, "messy_c"), "--out", out,
+                           "--prompts", os.path.join(fixtures, "prompts")])
             self.assertEqual(rc, 0)
             self.assertEqual(sorted(os.listdir(out)), ["findings_scored.csv", "issue_detection.csv",
                                                        "label_conflicts.csv", "summary.md"])

@@ -24,31 +24,11 @@ The data covers 5 runs per prompt, 20 screens and 51 planted problems. Every num
 
 The intervals come from a bootstrap that resamples screens (paired across prompts) and runs. "Within noise" means the interval includes 0.
 
-**B's list is A's list plus four more slots.** Within its first 6 findings, B matches A on noise:
-
-| First 6 findings, per run | A | B |
-|---|---|---|
-| Known rejections | 13.2 | 12.6 |
-| Likely rejected | 33.8 | 33.7 |
-
-B's findings 7–10 add 71 per run:
-- 3.0 more planted problems;
-- 12.8 known rejections;
-- 54.8 findings that are neither.
-
-Its first 6 findings catch 2 fewer planted problems than A's, so B's net gain is +1 problem per run.
+**B's list is A's list plus four more slots.** In its first 6 findings B is as noisy as A (12.6 vs 13.2 known rejections per run) and finds 2 fewer planted problems. Its findings 7–10 add 71 per run: 3.0 planted problems, 12.8 known rejections and 54.8 that are neither. Net: +1 problem per run.
 
 ## Why this differs from the teammate's first look
 
-Their run-1 numbers reproduce:
-
-| Run 1 | Teammate (by eye) | This tool |
-|---|---|---|
-| Planted problems found, A vs B | 44 vs 47 | 44 vs 48 lenient, 43 vs 47 strict |
-| Total findings, A vs B | 120 vs 190 | 120 vs 190 |
-| Known rejections, A vs B | 17 vs 25 | 16 vs 26 |
-
-The conclusion doesn't reproduce, for four reasons:
+Their run-1 numbers reproduce (this tool: 43 vs 47 found strict, 44 vs 48 lenient; 120 vs 190 findings; 16 vs 26 known rejections, against their 44 vs 47 and 17 vs 25). The conclusion doesn't, for four reasons:
 1. **One run is inside the noise.** Two runs of the same prompt differ by up to 5 found problems (A ranges 40–45). Run 1 was B's best run (47). Over 5 runs the gap is +1.
 2. **B had 10 slots and A had 6.** Given the same 6, B finds 2 fewer.
 3. **A rate hides the count.** 14% vs 13% looks equal. But B adds 12 more items per run that the designer has already turned down, inside 71 more findings to read.
@@ -67,7 +47,7 @@ The conclusion doesn't reproduce, for four reasons:
 | Editor avatars | 0 | 4 |
 | Requests to fill empty space | 28 | 45 |
 
-This is what B's "check every control is self-explanatory" line asks for. B also:
+That is what B's "check that every control is self-explanatory" line asks for. B also:
 - finds the s03 "Notes to client" detached label less often (3/5 runs vs 5/5) and lower in the list (ranks 4–8 vs 3–5);
 - puts more findings on clean screens in every run.
 
@@ -81,22 +61,13 @@ This is what B's "check every control is self-explanatory" line asks for. B also
 
 ## How confident
 
-**High that B is not an improvement as written.**
-- Every B run has more known-rejection findings than every A run.
-- The difference (+12 per run) is about twice the largest gap between two runs of the same prompt (5–6).
-- The verdict is the same with lenient matching and with unweighted severity.
-- The known-rejection count doesn't depend on any estimate.
+**High that B is not an improvement as written.** Every B run has more known-rejection findings than every A run. The +12 per run is about twice the largest gap between two runs of the same prompt (5–6), doesn't depend on any estimate, and survives lenient matching and unweighted severity.
 
-**Low on the size of the recall difference.** It could be anywhere from about −3 to +9 points. There are only 20 synthetic screens, and most problems are found by both prompts in every run.
+**Low on the size of the recall difference** (anywhere from about −3 to +9 points). There are only 20 synthetic screens, and most problems are found by both prompts in every run.
 
-**Medium-low on "likely rejected".** The 33% rate comes from A's findings, and no one has reviewed B's. The honest bounds for B are 25–143 rejected findings per run, against 13–75 for A.
+**Medium-low on "likely rejected".** The 33% rate comes from A's findings; no one has reviewed B's. The honest bounds are 25–143 per run for B and 13–75 for A.
 
-**The labels disagree with each other.** The tool reports these conflicts rather than hiding them:
-- the designer rejected 3 findings that describe planted problems;
-- the designer confirmed 2 findings their own list forbids;
-- the designer review covers only A, so it isn't used to score either prompt.
-
-**The matcher was checked by hand.** The matcher decides whether a finding "found" a planted problem. It agrees with all 92 hand-labelled links in run 1, where it was tuned; one of them is scored a grade weaker or stronger than the hand label. On a held-out sample of 8 lists from runs 2–5 it found 18 of 18 links and added 1 false one.
+**The labels are imperfect, and the tool says so.** The designer rejected 3 findings that describe planted problems and confirmed 2 their own list forbids; these are listed, not silently resolved. The review covers only A, so it isn't used to score either prompt. The matcher that decides "found" agrees with all 92 hand-labelled links in run 1 (where it was tuned; one differs in strength) and, on a held-out sample of 8 lists from runs 2–5, found 18 of 18 links with 1 false one.
 
 **What would change my mind:** designer verdicts on a B run showing that its extra findings are mostly wanted. Even then, the Export P0 would have to be worth 12 known-rejection findings per run.
 

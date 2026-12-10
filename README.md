@@ -224,7 +224,7 @@ These are real times, from commit timestamps. The work was done with Claude Code
 | 22:40–22:53 | v2 plan: an audit of v1's weak spots, my decisions on scope, the plan |
 | 22:53–23:10 | v2: honesty fixes, blind answer key for runs 2–5, key in the tool, the new "likely rejected" estimate |
 | 23:10–23:24 | second-labeller sheets, analysis, robustness and calibration re-runs, review queue |
-| 23:24–23:45 | stored spot-checks, REPORT.md and README.md rewrite, verification |
+| 23:24–23:35 | stored spot-checks, REPORT.md and README.md rewrite, verification (fresh clone reproduces `results/` byte for byte) |
 
 **Where I stopped:** everything in the v2 plan is built. Not done:
 - **The second-person labelling.** The sheets are ready in `labelling/`.

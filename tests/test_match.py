@@ -1,14 +1,15 @@
 """The planted-issue matcher is the part of the evaluation we'd least want to get wrong:
-every recall number in the report depends on it. These tests pin it to a hand-checked
-answer key (tests/fixtures/gold_run1.json), a held-out sample it was not tuned on
-(gold_heldout.json), and the specific traps found in the data."""
+every recall number depends on it whenever a prompt has no hand-labelled answer key (prompt
+C next week). These tests pin it to the answer key (answer_key/gold_links.json): the run-1
+lists it was tuned on, a held-out sample and 136 blind lists it was never tuned on, and the
+specific traps found in the data."""
 from __future__ import annotations
 
-import json
 import os
 import unittest
 
 from critique_eval import geometry as geo
+from critique_eval.gold import compare, load_gold, pool
 from critique_eval.load import DataQuality, Finding, load_labels, load_prompt_runs
 from critique_eval.match import Matcher
 from critique_eval.text import element_keys, has_phrase, norm, truncation_hit
@@ -34,53 +35,48 @@ def matches_of(fid):
     return {m.issue_id: m.tier for m in MATCHER.match_all(f, LABELS.screens[f.screen])}
 
 
-def compare_with_gold(path):
-    """Return (agree, missing, extra, tier_diff) link sets between matcher and gold."""
-    with open(path, encoding="utf-8") as fh:
-        gold = json.load(fh)["matches"]
-    agree, missing, extra, tier_diff = set(), set(), set(), set()
-    for key, issues in gold.items():
-        prompt, run = key[0], int(key[1:])
-        want = {(iid, fid): t for iid, d in issues.items() for fid, t in d.items()}
-        screens = {iid.rsplit("-", 1)[0] for iid in issues}
-        got = {}
-        for sid in screens:
-            for f in RUNS[prompt].runs[run][sid] or []:
-                for m in MATCHER.match_all(f, LABELS.screens[sid]):
-                    if m.issue_id in issues:
-                        got[(m.issue_id, f.finding_id)] = m.tier
-        for link, tier in want.items():
-            if link not in got:
-                missing.add(link)
-            elif got[link] != tier:
-                tier_diff.add(link)
-            else:
-                agree.add(link)
-        extra |= set(got) - set(want)
-    return agree, missing, extra, tier_diff
+GOLD = load_gold(os.path.join(ROOT, "answer_key", "gold_links.json"))
+AGREEMENT = compare(GOLD, list(RUNS.values()), LABELS, MATCHER)
 
 
-class GoldSetAgreement(unittest.TestCase):
-    def test_run1_gold(self):
-        agree, missing, extra, tier_diff = compare_with_gold(os.path.join(FIX, "gold_run1.json"))
-        self.assertEqual(missing, set(), "matcher misses gold links")
-        self.assertEqual(extra, set(), "matcher invents links")
+class AnswerKeyAgreement(unittest.TestCase):
+    """The matcher against the hand-labelled answer key, split by how each list was labelled."""
+
+    def test_tuned_run1(self):
+        # The matcher was built on these lists, so this only shows it still fits them.
+        for p in "ab":
+            a = pool(AGREEMENT, p, ("tuned",))
+            self.assertEqual((a.lists, a.misses, a.extras), (18, [], []), p)
         # Known, explained disagreement: b1-s13-3 says the pricing cards "differ in top
-        # offset" without naming the Pro card. Gold says partial; the matcher sees the
+        # offset" without naming the Pro card. The key says partial; the matcher sees the
         # word "Pro" in its element list plus "offset" and says strong.
-        self.assertEqual(tier_diff, {("s13-p2", "b1-s13-3")})
-        self.assertGreaterEqual(len(agree), 90)
+        self.assertEqual(pool(AGREEMENT, "b", ("tuned",)).tier_diffs,
+                         [("s13-p2", "b1-s13-3", "partial", "strong")])
 
-    def test_heldout_gold(self):
-        agree, missing, extra, tier_diff = compare_with_gold(os.path.join(FIX, "gold_heldout.json"))
-        self.assertEqual(missing, set())
-        # Known error, found on the held-out sample and deliberately not tuned away:
-        # b3-s01-5 (the "Recent transactions" title "sits at a different offset") is
-        # next to the Outstanding card, so it earns a partial s01-p2 link.
-        self.assertEqual(extra, {("s01-p2", "b3-s01-5")})
-        self.assertEqual(tier_diff, set())
-        precision = len(agree) / (len(agree) + len(extra))
-        self.assertGreaterEqual(precision, 0.9)
+    def test_heldout_sample(self):
+        # Known error found on the held-out sample and deliberately not tuned away:
+        # b3-s01-5 (the "Recent transactions" title "sits at a different offset") is next
+        # to the Outstanding card, so it earns a partial s01-p2 link.
+        a, b = pool(AGREEMENT, "a", ("heldout",)), pool(AGREEMENT, "b", ("heldout",))
+        self.assertEqual((a.misses, a.extras, b.misses), ([], [], []))
+        self.assertEqual(b.extras, [("s01-p2", "b3-s01-5", "partial")])
+
+    def test_blind_lists_both_prompts(self):
+        # 136 lists labelled without seeing the matcher's output. Thresholds sit just under
+        # the measured values (A 97.8%/96.8%, B 96.8%/93.3%); a matcher change that drops
+        # below them needs a look at results/summary.md, not a new threshold.
+        for p in "ab":
+            a = pool(AGREEMENT, p)
+            self.assertEqual(a.lists, 72, p)
+            self.assertGreaterEqual(a.recall, 0.95, p)
+            self.assertGreaterEqual(a.precision, 0.92, p)
+            self.assertGreaterEqual(a.detection_agreement, 0.97, p)
+
+    def test_matcher_does_not_favour_either_prompt(self):
+        # The quantity the metrics use is strict detection per (list, problem). If the
+        # matcher's errors leaned toward one prompt, the comparison would inherit them.
+        net = {p: pool(AGREEMENT, p).found_matcher_only - pool(AGREEMENT, p).found_gold_only for p in "ab"}
+        self.assertLessEqual(abs(net["a"] - net["b"]), 6, net)
 
 
 class Traps(unittest.TestCase):

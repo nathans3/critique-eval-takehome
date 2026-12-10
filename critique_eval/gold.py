@@ -52,6 +52,7 @@ class Gold:
     fingerprints: Dict[str, Dict[str, str]]            # list key -> screen -> fingerprint
     links: Dict[str, Dict[str, Dict[str, str]]]        # list key -> issue -> {finding_id: tier}
     notes: Dict[str, str] = field(default_factory=dict)
+    adjudicated: List[dict] = field(default_factory=list)   # labels changed after comparing with the matcher
 
     def source(self, prompt: str, run: int, screen: str) -> Optional[str]:
         return self.sources.get(list_key(prompt, run), {}).get(screen)
@@ -97,7 +98,8 @@ def load_gold(path: str) -> Optional[Gold]:
         return None
     with open(path, encoding="utf-8") as fh:
         doc = json.load(fh)
-    return Gold(path, doc.get("sources", {}), doc.get("fingerprints", {}), doc["matches"], doc.get("notes", {}))
+    return Gold(path, doc.get("sources", {}), doc.get("fingerprints", {}), doc["matches"], doc.get("notes", {}),
+                doc.get("adjudicated", []))
 
 
 class GoldMatcher:
@@ -153,6 +155,8 @@ def compare(gold: Gold, prompts: List[PromptRuns], labels: Labels, matcher) -> D
                 src = gold.source(name, run, sid)
                 if findings is None or not screen.issues or src is None:
                     continue
+                if gold.fingerprints.get(list_key(name, run), {}).get(sid) != fingerprint(findings):
+                    continue                        # findings changed since labelling
                 a = out.setdefault((pr.name, src), Agreement())
                 a.lists += 1
                 want = {(iid, fid): t for iid, d in gold.list_links(name, run, screen).items() for fid, t in d.items()}

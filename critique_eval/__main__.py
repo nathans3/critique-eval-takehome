@@ -1,5 +1,6 @@
 """python3 -m critique_eval [--baseline runs/a] [--candidate runs/b] [--labels labels]
-                          [--config config] [--prompts prompts] [--out results]
+                          [--config config] [--prompts prompts] [--gold answer_key/gold_links.json]
+                          [--no-gold] [--out results]
 
 Compares two prompts' critique runs against the labels and writes results/summary.md
 plus CSVs. Defaults compare runs/a (baseline) with runs/b (candidate).
@@ -14,6 +15,7 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 from .classify import RejectRate, classify_all, reject_rate
+from .gold import Gold, GoldMatcher, compare as compare_with_gold, load_gold
 from .load import DataQuality, Labels, PromptRuns, load_labels, load_prompt_runs
 from .match import Matcher
 from .metrics import Table, issue_detection, pooled
@@ -31,6 +33,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     ap.add_argument("--labels", default=os.path.join(ROOT, "labels"))
     ap.add_argument("--config", default=os.path.join(ROOT, "config"))
     ap.add_argument("--prompts", default=os.path.join(ROOT, "prompts"), help="prompt files, to read each cap")
+    ap.add_argument("--gold", default=os.path.join(ROOT, "answer_key", "gold_links.json"),
+                    help="hand-checked answer key; used only if it covers every list of both prompts")
+    ap.add_argument("--no-gold", action="store_true", help="ignore the answer key; the matcher labels everything")
     ap.add_argument("--out", default=os.path.join(ROOT, "results"))
     return ap.parse_args(argv)
 
@@ -47,12 +52,34 @@ class Evaluation:
     scored: dict
     detection: dict
     reject_rate: RejectRate
+    table: Table
+    link_source: str = "matcher"
+
+
+def choose_links(gold: Optional[Gold], prompts: List[PromptRuns], labels: Labels, config_dir: str,
+                 dq: Optional[DataQuality] = None):
+    """Decide what says which finding addresses which planted problem: (linker, source, reason).
+
+    The answer key is used only if it covers every list of every prompt compared. Otherwise
+    the matcher labels all of them, so both prompts are scored by the same instrument."""
+    matcher = Matcher(os.path.join(config_dir, "kinds.json"))
+    if gold is None:
+        return matcher, "matcher", "no answer key was given"
+    missing = gold.uncovered(prompts, labels, dq)
+    if missing:
+        return matcher, "matcher", (f"the answer key does not cover {len(missing)} lists (e.g. {', '.join(missing[:3])}), "
+                                    f"so the matcher labels both prompts and they are scored alike")
+    n = sum(1 for pr in prompts for r in pr.run_ids() for sid, f in pr.runs[r].items()
+            if f is not None and labels.screens[sid].issues)
+    return GoldMatcher(gold), "answer key", f"the answer key covers all {n} lists of both prompts"
 
 
 def evaluate(base: PromptRuns, cand: PromptRuns, labels: Labels, cfg: dict, config_dir: str,
-             dq: DataQuality) -> Evaluation:
-    """Score both prompts' findings and compare them on the criteria in cfg."""
-    matcher = Matcher(os.path.join(config_dir, "kinds.json"))
+             dq: DataQuality, linker=None, link_source: str = "matcher") -> Evaluation:
+    """Score both prompts' findings and compare them on the criteria in cfg.
+
+    linker decides which findings address which planted problem (default: the matcher)."""
+    matcher = linker or Matcher(os.path.join(config_dir, "kinds.json"))
     rules = RejectionRules(os.path.join(config_dir, "rejection_rules.json"), labels.rejections, dq)
     scored = classify_all([base, cand], labels, matcher, rules)
     rr = reject_rate(scored)
@@ -95,7 +122,7 @@ def evaluate(base: PromptRuns, cand: PromptRuns, labels: Labels, cfg: dict, conf
     results.sort(key=lambda r: order.get((r.criterion.metric, "all" if r.criterion.scope == "all" else "budget"), 99))
     detection = issue_detection([base, cand], scored, labels)
     return Evaluation(base, cand, budget, results, overall(results), per_run, pooled_vals, scored,
-                      detection, rr)
+                      detection, rr, table, link_source)
 
 
 def run(args: argparse.Namespace) -> str:
@@ -107,10 +134,18 @@ def run(args: argparse.Namespace) -> str:
     cand = load_prompt_runs(args.candidate, labels, dq, prompts_dir=args.prompts)
     if cand.name == base.name:                       # e.g. comparing a prompt with itself
         cand.name += "_2"
-    ev = evaluate(base, cand, labels, cfg, args.config, dq)
+    gold = None if args.no_gold else load_gold(args.gold)
+    linker, source, reason = choose_links(gold, [base, cand], labels, args.config, dq)
+    ev = evaluate(base, cand, labels, cfg, args.config, dq, linker, source)
+    ctx = {"link_reason": reason}
+    if gold is not None:
+        matcher = Matcher(os.path.join(args.config, "kinds.json"))
+        ctx["agreement"] = compare_with_gold(gold, [base, cand], labels, matcher)
+        ctx["adjudicated"] = gold.adjudicated
+        if source == "answer key":                   # the same comparison with the matcher's labels
+            ctx["alt"] = evaluate(base, cand, labels, cfg, args.config, DataQuality(), matcher, "matcher")
     os.makedirs(args.out, exist_ok=True)
-    write_summary(os.path.join(args.out, "summary.md"), base, cand, ev.budget, cfg, ev.results, ev.verdict,
-                  ev.per_run, ev.pooled, ev.detection, ev.scored, labels, ev.reject_rate, dq)
+    write_summary(os.path.join(args.out, "summary.md"), ev, cfg, labels, dq, ctx)
     write_findings_csv(os.path.join(args.out, "findings_scored.csv"), ev.scored)
     write_detection_csv(os.path.join(args.out, "issue_detection.csv"), ev.detection, labels, [base.name, cand.name])
     write_conflicts_csv(os.path.join(args.out, "label_conflicts.csv"), ev.scored)

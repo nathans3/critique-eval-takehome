@@ -98,6 +98,8 @@ class EndToEnd(unittest.TestCase):
             for code in ("screen_missing", "file_unparseable", "priority_unknown", "over_cap"):
                 self.assertIn(code, summary)
             self.assertIn("`@4`", summary)       # budget = messy_c's cap of 4 (a's prompt file not given)
+            # messy_c has no answer key, so the matcher labels both prompts.
+            self.assertIn("Links came from the **matcher**: the answer key does not cover", summary)
 
 
 if __name__ == "__main__":

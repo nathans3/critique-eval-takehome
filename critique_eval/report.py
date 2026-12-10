@@ -5,9 +5,10 @@ import csv
 import math
 import os
 from collections import Counter
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
-from .classify import KNOWN_REJECTION, OTHER, PLANTED, RejectRate, Scored
+from .classify import KNOWN_REJECTION, OTHER, PLANTED, RejectRate, Scored, wilson
+from .gold import INDEPENDENT, pool
 from .load import DataQuality, Labels, PromptRuns
 from .metrics import METRICS
 from .stats import Result
@@ -39,11 +40,11 @@ def runs_str(values: List[float], metric: str) -> str:
     return " ".join(fmt(v, metric) for v in values)
 
 
-def write_summary(path: str, base: PromptRuns, cand: PromptRuns, budget: int, cfg: dict,
-                  results: List[Result], overall: str, per_run: Dict[Tuple[str, str], Dict[int, dict]],
-                  pooled: Dict[Tuple[str, str], dict], detection: Dict[str, Dict[str, dict]],
-                  scored: Dict[Tuple[str, int], List[Scored]], labels: Labels, rr: RejectRate,
-                  dq: DataQuality) -> None:
+def write_summary(path: str, ev, cfg: dict, labels: Labels, dq: DataQuality, ctx: Optional[dict] = None) -> None:
+    """ev is an Evaluation; ctx holds the optional extra analyses (see __main__.run)."""
+    ctx = ctx or {}
+    base, cand, budget, results, overall = ev.base, ev.cand, ev.budget, ev.results, ev.verdict
+    per_run, pooled, detection, scored, rr = ev.per_run, ev.pooled, ev.detection, ev.scored, ev.reject_rate
     b, c = base.name, cand.name
     scope_name = {"all": "all", "budget": f"@{budget}"}
     L = []
@@ -68,6 +69,7 @@ def write_summary(path: str, base: PromptRuns, cand: PromptRuns, budget: int, cf
     w(f"\n'{b}/{b} gap' is the largest difference between two runs of the same prompt: how far a one-run "
       f"comparison can move with no prompt change. 'Runs don't overlap' means every {c} run is on the same "
       f"side of every {b} run.\n")
+    _labels_section(w, ev, ctx)
 
     w("## All metrics (pooled over runs; counts are per 20-screen run)\n")
     show = ["findings", "issues_found_strict", "issues_found_lenient", "recall_strict", "recall_lenient",
@@ -196,6 +198,58 @@ def write_summary(path: str, base: PromptRuns, cand: PromptRuns, budget: int, cf
         w("")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))
+
+
+def _pct(k: int, n: int) -> str:
+    lo, hi = wilson(k, n)
+    return f"{100 * k / n:.1f}% ({k}/{n}; 95% CI {100 * lo:.0f}–{100 * hi:.0f}%)" if n else "–"
+
+
+def _labels_section(w, ev, ctx: dict) -> None:
+    """Which findings count as finding a planted problem, and how far to trust that."""
+    w("## How findings were matched to planted problems\n")
+    w(f"Links came from the **{ev.link_source}**: {ctx.get('link_reason', '')}.\n")
+    agreement = ctx.get("agreement")
+    if agreement:
+        w("The answer key (`answer_key/gold_links.json`) is hand-labelled. On the lists labelled without seeing "
+          "the matcher's output ('heldout' and 'blind'), the matcher scores:\n")
+        w("| Prompt | Lists | Links in key | Matcher links | Recall | Precision | Same strict found/not found |")
+        w("|---|---|---|---|---|---|---|")
+        for p in (ev.base.name, ev.cand.name):
+            a = pool(agreement, p, INDEPENDENT)
+            if not a.lists:
+                continue
+            w(f"| {p} | {a.lists} | {a.gold_links} | {a.matcher_links} | {_pct(a.both, a.gold_links)} | "
+              f"{_pct(a.both, a.matcher_links)} | {_pct(a.cells - a.found_gold_only - a.found_matcher_only, a.cells)} |")
+        for p in (ev.base.name, ev.cand.name):
+            a = pool(agreement, p, INDEPENDENT)
+            if a.lists:
+                w(f"\n`{p}`: strict detection the key has and the matcher misses: {a.found_gold_only}; the matcher has "
+                  f"and the key does not: {a.found_matcher_only}. Missed links: "
+                  + (", ".join(f"{fid}→{iid}" for iid, fid, _t in a.misses) or "none") + ". Extra links: "
+                  + (", ".join(f"{fid}→{iid}" for iid, fid, _t in a.extras) or "none") + ".")
+        tuned = {p: pool(agreement, p, ("tuned",)) for p in (ev.base.name, ev.cand.name)}
+        if any(a.lists for a in tuned.values()):
+            w("\nOn the run-1 lists the matcher was tuned on (not an independent check): " + "; ".join(
+                f"`{p}` recall {a.both}/{a.gold_links}, precision {a.both}/{a.matcher_links}"
+                for p, a in tuned.items() if a.lists) + ".")
+        adj = ctx.get("adjudicated") or []
+        w(f"\nAfter comparing, every disagreement was re-read; {len(adj)} label(s) changed and are logged in the "
+          f"key's `adjudicated` list" + (": " + "; ".join(f"{d['finding']}→{d['issue']} {d['before']}→{d['after']}"
+                                                          for d in adj) if adj else "") + ".\n")
+    alt = ctx.get("alt")
+    if alt is not None:
+        w(f"The same comparison with the matcher's links instead of the answer key's:\n")
+        w(f"| Criterion | {alt.base.name} | {alt.cand.name} | difference [95% CI] | verdict (key's verdict) |")
+        w("|---|---|---|---|---|")
+        main = {(r.criterion.metric, r.criterion.scope): r for r in ev.results}
+        for r in alt.results:
+            m = r.criterion.metric
+            k = main.get((m, r.criterion.scope))
+            w(f"| {r.criterion.label.replace('first k', f'first {alt.budget}')} | {fmt(r.base, m)} | {fmt(r.cand, m)} | "
+              f"{fmt_diff(r.diff, m)} [{fmt_diff(r.ci[0], m)}, {fmt_diff(r.ci[1], m)}] | {r.verdict} "
+              f"({k.verdict if k else '–'}) |")
+        w(f"\nOverall with the matcher: **{alt.verdict}**.\n")
 
 
 def write_findings_csv(path: str, scored: Dict[Tuple[str, int], List[Scored]]) -> None:

@@ -249,10 +249,11 @@ def run(args: argparse.Namespace) -> str:
     rules = RejectionRules(os.path.join(args.config, "rejection_rules.json"), labels.rejections, dq)
     ev = evaluate(base, cand, labels, cfg, args.config, dq, linker, source, rules)
     ctx = {"link_reason": reason, "prior_weight": cfg.get("noise", {}).get("prior_weight", 10)}
-    audit_path = os.path.join(os.path.dirname(args.gold), "rule_recall_sample.json")
-    if os.path.exists(audit_path):
-        with open(audit_path, encoding="utf-8") as fh:
-            ctx["rule_audit"] = json.load(fh)
+    for key, name in (("rule_audit", "rule_recall_sample.json"), ("spot_checks", "spot_checks.json")):
+        path = os.path.join(os.path.dirname(args.gold), name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                ctx[key] = json.load(fh)
     ctx["second_labeller"] = score_sheets()
     ctx["recurring_rejections"] = recurring_rejections(
         ev.scored, ev.noise.transfers, (data_name(base), data_name(cand)))

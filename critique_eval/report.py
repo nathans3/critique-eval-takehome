@@ -454,6 +454,20 @@ def _noise_section(w, ev, ctx: dict) -> None:
         w(f"Do the rules miss known rejections? In a hand-checked random sample of {len(audit['items'])} 'other' "
           f"findings ({', '.join(f'{n} from `{q}`' for q, n in sorted(by_p.items()))}), {len(hits)} should have "
           f"matched a known rejection (95% upper bound {100 * hi:.0f}%). Details: `answer_key/rule_recall_sample.json`.\n")
+    spot = ctx.get("spot_checks")
+    if spot:
+        rows = {x.finding.finding_id: x for rr_ in ev.scored.values() for x in rr_}
+        tr, th = spot["transfers"]["items"], spot["themes"]["items"]
+        tv = Counter(i["verdict"] for i in tr)
+        hv = Counter(i["verdict"] for i in th)
+        stale_t = sum(1 for i in tr if i["source"] not in [g for g, _ in ev.noise.transfers.get(i["finding"], [])])
+        stale_h = sum(1 for i in th if i["finding"] not in rows or rows[i["finding"]].theme != i["theme"])
+        w(f"Hand spot-checks (`answer_key/spot_checks.json`, seeded samples of 40): verdict transfers make the same "
+          f"complaint in {tv['same']}/{len(tr)} ({tv['close']} close, {tv['different']} different); the theme tag is "
+          f"right in {hv['correct']}/{len(th)}. Themes only decide which reviewed findings a verdict can transfer "
+          f"from, so the transfer check is the one that bears on the estimate."
+          + (f" Since the check, {stale_t} transfer(s) and {stale_h} theme(s) in the samples have changed; "
+             f"re-check them." if stale_t or stale_h else "") + "\n")
     recur = ctx.get("recurring_rejections") or []
     if recur:
         w("Candidate rules to put to the designer: the reviewed findings they rejected as \"Not an issue on this "

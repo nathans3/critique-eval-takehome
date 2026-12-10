@@ -4,6 +4,7 @@ leave-one-screen-out model choice, and the bookkeeping on the run the designer r
 from __future__ import annotations
 
 import copy
+import json
 import os
 import unittest
 
@@ -35,6 +36,20 @@ class ThemeTags(unittest.TestCase):
                            ("b1-s05-3", "missing_info"),       # no show/hide toggle
                            ("b1-s17-6", "low_contrast")]:      # contrast first, "not tappable" later
             self.assertEqual(THEMES.theme(BY_ID[fid].finding), theme, fid)
+
+
+class SpotChecksStillApply(unittest.TestCase):
+    """answer_key/spot_checks.json judged specific theme tags and transfers by hand. If a change
+    to config/themes.json or the transfer rule alters them, the stored judgments no longer
+    describe the tool: this fails so they get re-checked (and the report's figures updated)."""
+
+    def test_sampled_items_unchanged(self):
+        with open(os.path.join(ROOT, "answer_key", "spot_checks.json"), encoding="utf-8") as fh:
+            spot = json.load(fh)
+        for i in spot["themes"]["items"]:
+            self.assertEqual(BY_ID[i["finding"]].theme, i["theme"], i["finding"])
+        for i in spot["transfers"]["items"]:
+            self.assertIn(i["source"], [g for g, _ in NOISE.transfers.get(i["finding"], [])], i["finding"])
 
 
 class Transfer(unittest.TestCase):

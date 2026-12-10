@@ -1,0 +1,441 @@
+{
+ "_doc": "Hand spot-checks of two steps of the 'likely rejected' estimate, done by Claude Code (not the designer) after the method was fixed and without changing it afterwards. Samples are seeded so they can be redrawn (scratch code: random.Random(seed).sample over the sorted population). verdict is the checker's judgment; notes explain every non-'same'/non-'correct' call so a reader can disagree.",
+ "transfers": {
+  "population": "every (finding, reviewed source) verdict transfer, sorted by finding id; first source shown",
+  "seed": 101,
+  "question": "Do the two findings make the same complaint, so the designer's verdict on one applies to the other?",
+  "items": [
+   {
+    "finding": "b5-s09-5",
+    "source": "a1-s09-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "a4-s14-3",
+    "source": "a1-s14-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "b4-s18-6",
+    "source": "a1-s18-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "b1-s20-2",
+    "source": "a1-s20-3",
+    "verdict": "different",
+    "note": "finding: no item list; reviewed finding: card has no border and faint labels. Matched by box overlap on the whole card."
+   },
+   {
+    "finding": "b3-s15-5",
+    "source": "a1-s15-4",
+    "verdict": "close",
+    "note": "both: faint bars with no percentages or thresholds; the reviewed finding's main point is that the fill lengths are wrong."
+   },
+   {
+    "finding": "a2-s16-2",
+    "source": "a1-s16-2",
+    "verdict": "same"
+   },
+   {
+    "finding": "b4-s08-1",
+    "source": "a1-s08-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "a4-s20-1",
+    "source": "a1-s20-1",
+    "verdict": "same"
+   },
+   {
+    "finding": "b5-s16-4",
+    "source": "a1-s16-5",
+    "verdict": "same"
+   },
+   {
+    "finding": "a5-s02-3",
+    "source": "a1-s02-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "a5-s20-1",
+    "source": "a1-s20-1",
+    "verdict": "same"
+   },
+   {
+    "finding": "b4-s01-5",
+    "source": "a1-s01-5",
+    "verdict": "same"
+   },
+   {
+    "finding": "a4-s19-4",
+    "source": "a1-s19-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "b1-s11-1",
+    "source": "a1-s11-2",
+    "verdict": "same"
+   },
+   {
+    "finding": "b3-s02-9",
+    "source": "a1-s02-5",
+    "verdict": "same"
+   },
+   {
+    "finding": "a3-s02-5",
+    "source": "a1-s02-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "a5-s09-5",
+    "source": "a1-s09-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "a4-s13-3",
+    "source": "a1-s13-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "a4-s05-3",
+    "source": "a1-s05-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "a3-s07-3",
+    "source": "a1-s07-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "b3-s05-4",
+    "source": "a1-s05-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "b4-s16-7",
+    "source": "a1-s16-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s02-8",
+    "source": "a1-s02-6",
+    "verdict": "same"
+   },
+   {
+    "finding": "b3-s15-8",
+    "source": "a1-s15-6",
+    "verdict": "same"
+   },
+   {
+    "finding": "b1-s10-3",
+    "source": "a1-s10-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "a5-s05-4",
+    "source": "a1-s05-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s14-3",
+    "source": "a1-s14-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s17-8",
+    "source": "a1-s17-4",
+    "verdict": "same"
+   },
+   {
+    "finding": "a4-s16-6",
+    "source": "a1-s16-6",
+    "verdict": "same"
+   },
+   {
+    "finding": "a2-s20-1",
+    "source": "a1-s20-1",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s20-3",
+    "source": "a1-s20-3",
+    "verdict": "different",
+    "note": "same source as item 4: missing order details vs a faint card container."
+   },
+   {
+    "finding": "b1-s03-6",
+    "source": "a1-s03-4",
+    "verdict": "close",
+    "note": "both about the totals block's alignment and the empty space below; different specifics (4px indent vs left-aligned under description)."
+   },
+   {
+    "finding": "a3-s12-3",
+    "source": "a1-s12-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "a5-s13-3",
+    "source": "a1-s13-3",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s11-2",
+    "source": "a1-s11-2",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s06-6",
+    "source": "a1-s06-5",
+    "verdict": "same"
+   },
+   {
+    "finding": "a5-s03-6",
+    "source": "a1-s03-6",
+    "verdict": "same"
+   },
+   {
+    "finding": "a3-s03-6",
+    "source": "a1-s03-6",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s15-5",
+    "source": "a1-s15-5",
+    "verdict": "same"
+   },
+   {
+    "finding": "b2-s16-8",
+    "source": "a1-s16-6",
+    "verdict": "same"
+   }
+  ]
+ },
+ "themes": {
+  "population": "every 'other' finding (neither planted nor known rejection), sorted by finding id",
+  "seed": 102,
+  "question": "Is the assigned theme the complaint's main theme?",
+  "items": [
+   {
+    "finding": "a3-s10-5",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b4-s06-4",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s16-1",
+    "theme": "other",
+    "verdict": "wrong",
+    "should_be": "affordance",
+    "note": "dots look like a pre-filled value: a state/clarity complaint (item 11, the same complaint, is tagged affordance)"
+   },
+   {
+    "finding": "b1-s10-8",
+    "theme": "other",
+    "verdict": "wrong",
+    "should_be": "affordance",
+    "note": "icon clarity (Settings looks like a sun)"
+   },
+   {
+    "finding": "a3-s17-5",
+    "theme": "spacing_alignment",
+    "verdict": "wrong",
+    "should_be": "other",
+    "note": "clipped chip at the edge; not a spacing complaint"
+   },
+   {
+    "finding": "b3-s05-10",
+    "theme": "other",
+    "verdict": "wrong",
+    "should_be": "spacing_alignment",
+    "note": "layout: narrow copy block in a large empty area"
+   },
+   {
+    "finding": "b4-s13-10",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b4-s03-8",
+    "theme": "other",
+    "verdict": "wrong",
+    "should_be": "hierarchy",
+    "note": "two buttons styled identically"
+   },
+   {
+    "finding": "b3-s14-8",
+    "theme": "other",
+    "verdict": "wrong",
+    "should_be": "low_contrast",
+    "note": "icons small and light"
+   },
+   {
+    "finding": "a4-s02-4",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b1-s16-1",
+    "theme": "affordance",
+    "verdict": "correct"
+   },
+   {
+    "finding": "a5-s19-4",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s16-3",
+    "theme": "missing_info",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b2-s03-8",
+    "theme": "hierarchy",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s06-8",
+    "theme": "missing_info",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s09-5",
+    "theme": "spacing_alignment",
+    "verdict": "wrong",
+    "should_be": "affordance",
+    "note": "'barely read as dropdown affordances'; the plural is not matched"
+   },
+   {
+    "finding": "a1-s16-3",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b4-s14-9",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s01-2",
+    "theme": "missing_info",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s03-5",
+    "theme": "spacing_alignment",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s16-5",
+    "theme": "missing_info",
+    "verdict": "wrong",
+    "should_be": "affordance",
+    "note": "'doesn't look clickable'; 'has no underline' won as missing_info"
+   },
+   {
+    "finding": "b4-s18-8",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b2-s19-6",
+    "theme": "affordance",
+    "verdict": "correct"
+   },
+   {
+    "finding": "a4-s03-3",
+    "theme": "spacing_alignment",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b4-s16-5",
+    "theme": "spacing_alignment",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b5-s05-6",
+    "theme": "affordance",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b1-s14-9",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b2-s05-7",
+    "theme": "affordance",
+    "verdict": "correct"
+   },
+   {
+    "finding": "a4-s16-5",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b2-s17-9",
+    "theme": "missing_info",
+    "verdict": "wrong",
+    "should_be": "other",
+    "note": "mainly duplicated navigation; the missing badge is secondary"
+   },
+   {
+    "finding": "a3-s04-1",
+    "theme": "affordance",
+    "verdict": "correct"
+   },
+   {
+    "finding": "a2-s09-5",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b5-s09-4",
+    "theme": "missing_info",
+    "verdict": "correct"
+   },
+   {
+    "finding": "a1-s19-6",
+    "theme": "missing_info",
+    "verdict": "wrong",
+    "should_be": "affordance",
+    "note": "'no button affordance, tight tap target'; 'with no padding' won as missing_info"
+   },
+   {
+    "finding": "b4-s08-8",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "a4-s02-6",
+    "theme": "missing_info",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s14-9",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b3-s08-6",
+    "theme": "missing_info",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b2-s16-5",
+    "theme": "low_contrast",
+    "verdict": "correct"
+   },
+   {
+    "finding": "b5-s14-3",
+    "theme": "other",
+    "verdict": "correct"
+   }
+  ]
+ }
+}

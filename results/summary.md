@@ -69,6 +69,8 @@ Reject rate by theme in the reviewed run (themes did not predict better than one
 
 Do the rules miss known rejections? In a hand-checked random sample of 90 'other' findings (30 from `a`, 60 from `b`), 0 should have matched a known rejection (95% upper bound 4%). Details: `answer_key/rule_recall_sample.json`.
 
+Hand spot-checks (`answer_key/spot_checks.json`, seeded samples of 40): verdict transfers make the same complaint in 36/40 (2 close, 2 different); the theme tag is right in 30/40. Themes only decide which reviewed findings a verdict can transfer from, so the transfer check is the one that bears on the estimate.
+
 Candidate rules to put to the designer: the reviewed findings they rejected as "Not an issue on this screen" that come back most often in other runs (counted by verdict transfer). Turning one into a rule would remove that many findings per 5 runs. Recommendations only; not used for scoring.
 
 | Rejected finding | What it says | repeats in `a` | repeats in `b` |

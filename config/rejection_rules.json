@@ -1,0 +1,80 @@
+{
+  "_doc": "One rule per entry in labels/known_rejections.json. A rule fires if ANY of its 'when' alternatives holds; an alternative holds if ALL of its conditions do. A condition looks for any of its phrases in one field: 'element', 'text' (element + problem) or 'all' (element + problem + fix). Phrases match on word boundaries after normalising (hyphens = spaces); a trailing * makes a prefix. 'unless' phrases are searched in 'all' and veto the rule. 'screens' limits a rule to some screens. For icon-type rules the subject is looked for in the 'element' field, i.e. what the finding is ABOUT, so a finding about the hamburger that mentions the tab bar does not fire the tab-bar rule. A rule fires only when the finding asks for what the designer refused (e.g. 'no label', not just the word 'label'). Scope each rule to what the designer actually rejected: e.g. kr-02 rejects flagging the kebab's MEANING, not its hit area, and kr-12 is about page-level empty space, not space inside a card.",
+  "rules": [
+    {"id": "kr-01", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["hamburger", "☰", "three line*"]},
+        {"field": "text", "any": ["no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips", "unclear", "ambiguous", "role", "recogni*", "tooltip*", "what it does", "meaning", "explain*"]}]
+     ]},
+    {"id": "kr-02", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["kebab*", "⋮", "⋯", "•••", "three dot*", "overflow", "more icon", "more menu", "more button", "dots menu"]},
+        {"field": "text", "any": ["no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips", "tooltip*", "unclear", "ambiguous", "duplicat*", "which menu", "what actions", "can't tell", "cannot tell", "no hint", "what it holds", "what they hold", "meaning"]}]
+     ],
+     "unless": ["password"]},
+    {"id": "kr-03", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["share icon*", "share button*", "share glyph", "upload arrow", "upward arrow"]},
+        {"field": "text", "any": ["no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips", "tooltip*", "unclear", "ambiguous", "could mean", "meaning", "recogni*"]}]
+     ]},
+    {"id": "kr-04", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["heart*", "save icon*", "bookmark*"]},
+        {"field": "text", "any": ["no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips", "tooltip*", "unclear", "ambiguous", "no hint", "what it does", "meaning"]}]
+     ]},
+    {"id": "kr-05", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["cart icon*", "basket icon*"]},
+        {"field": "text", "any": ["no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips", "tooltip*", "unclear", "ambiguous", "what it does", "meaning"]}]
+     ]},
+    {"id": "kr-06", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["pagination dot*", "page dot*", "carousel", "page indicator*", "indicator dot*", "dots indicator", "progress dots", "slide dots"]},
+        {"field": "text", "any": ["tiny", "small", "pale", "contrast", "faint", "unclear", "hard to see", "barely visible", "light grey", "light gray", "hard to tell", "discover*", "invisible"]}]
+     ]},
+    {"id": "kr-07", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["formatting toolbar", "toolbar icon*", "formatting control*", "formatting icon*", "toolbar button*"]},
+        {"field": "text", "any": ["no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips", "tooltip*", "small", "tiny", "bigger", "larger", "hit area*", "unclear", "ambiguous", "recogni*"]}]
+     ]},
+    {"id": "kr-08", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["avatar*", "initials circle*"]},
+        {"field": "text", "any": ["explain*", "unexplained", "unclear", "who they are", "who is", "meaning", "ambiguous", "tooltip*", "no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips"]},
+        {"field": "text", "any": ["collaborator*", "header", "top bar", "editor", "viewers", "who is here", "presence"]}]
+     ]},
+    {"id": "kr-09", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["bottom tab*", "bottom nav*", "bottom navigation", "bottom bar"]},
+        {"field": "text", "any": ["contrast", "pale", "grey", "gray", "faint", "light", "unclear", "icon*", "ambiguous"]}]
+     ]},
+    {"id": "kr-10", "screens": ["s01"],
+     "when": [
+       [{"field": "element", "any": ["bar chart", "bars", "chart"]},
+        {"field": "text", "any": ["pale", "faint", "light", "contrast", "vanish*", "barely", "invisible", "washed"]}]
+     ]},
+    {"id": "kr-11", "screens": "any",
+     "when": [
+       [{"field": "text", "any": ["flat colour*", "flat color*", "colour block*", "color block*", "colour placeholder*", "color placeholder*", "instead of product photo*", "instead of images", "instead of photos"]}],
+       [{"field": "text", "any": ["gradient"]},
+        {"field": "text", "any": ["no imagery", "no image*", "no photo*", "without imagery", "no illustration*"]}]
+     ]},
+    {"id": "kr-12", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["empty area", "empty space", "empty lower", "empty region", "blank area", "blank space", "large blank", "unused space", "whitespace", "white space"]}],
+       [{"field": "text", "any": ["empty area", "empty space", "empty lower", "blank area", "blank band", "large blank", "unused gap", "unused space", "unused strip", "content ends", "bottom 40%", "lower 40%"]},
+        {"field": "text", "any": ["page", "screen", "viewport", "on the right", "right side", "footer", "pinned", "sticky", "bottom of the", "lower half", "top heavy", "below the cards", "below the content"]}]
+     ],
+     "unless": ["pagination", "load more", "row count", "in the card", "of the card", "the card's", "within the card", "in the row"]},
+    {"id": "kr-13", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["uppercase", "all caps", "header cell*", "table header*", "column header*", "header row", "header label*"]},
+        {"field": "text", "any": ["contrast", "grey", "gray", "pale", "faint", "light", "hierarchy", "hard to read", "weak contrast", "weak hierarchy"]}]
+     ]},
+    {"id": "kr-14", "screens": "any",
+     "when": [
+       [{"field": "element", "any": ["magnif*", "search icon*", "search glass"]},
+        {"field": "text", "any": ["no label*", "no visible label*", "no text label*", "unlabel*", "without a label", "without label*", "needs a label", "add a label", "lacks a label", "label or tooltip", "labels or tooltips", "unclear", "explain*", "tooltip*", "meaning", "recogni*", "ambiguous"]}]
+     ]}
+  ]
+}

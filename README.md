@@ -160,15 +160,12 @@ Places where its first attempt was wrong and was corrected:
 
 ## Time log and where I stopped
 
-Reading the brief, exploring the data and planning happened before the timed build. The build, from the commit timestamps:
+Real times, from the session log and commit timestamps. The work was done with Claude Code, which writes and runs code far faster than the 6-hour brief assumes.
 
-| Time | Commit |
+| Real time | What |
 |---|---|
-| 22:06 | materials as received, then the brief moved to TASK.md |
-| 22:14 | loader and validation |
-| 22:23 | matcher and gold set (after my review of the hard calls) |
-| 22:29 | known-rejection rules |
-| 22:35 | classification, metrics, bootstrap, report and CLI |
-| then | REPORT.md, this README, final checks (see `git log`) |
+| 21:25–22:06 | reading the brief, exploring the data, planning (about 40 min) |
+| 22:06–22:39 | v1 build: loader, matcher + gold set (with my review of the hard calls), rejection rules, metrics, bootstrap, report, REPORT.md, README.md (about 35 min) |
+| 22:53– | v2: the full blind answer key and the deeper analysis (in progress) |
 
 **Where I stopped:** everything in the plan was built. Not done: verdict transfer, and an independent second labeller for the gold set.

@@ -55,6 +55,8 @@ That is what B's "check that every control is self-explanatory" line asks for. B
 - the s01 Export P0, which A finds in 0 of 5 runs and B in 3 of 5 (B's only P0 gain);
 - the s17 "+" tap target, which A finds in 3 of 5 runs and B in 5 of 5.
 
+With 5 runs per prompt, none of these per-problem differences is significant on its own (Fisher exact test: 0/5 vs 3/5 gives p ≈ 0.17; 3/5 vs 5/5 gives p ≈ 0.44). Read them as where to look, not as proof.
+
 **Shared weaknesses:**
 - Neither prompt ever finds the s04 row-spacing problem or the s08 "Skip" button-shape problem.
 - Both under-call priority. Only 54–57% of found problems get the planted severity. Of the P0s found, 4 of A's 8 per run and 3–4 of B's are labelled P1 or hygiene. The host fixes in priority order, so this matters as much as A vs B.
